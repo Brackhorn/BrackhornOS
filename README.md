@@ -6,7 +6,7 @@
 
 <p align="center">
   A free Linux made from scratch for gaming PCs and handhelds, with a desktop of its own.<br>
-  <a href="https://brackhorn.github.io/Website/"><b>Website</b></a> ·
+  <a href="https://brackhorn.com/"><b>Website</b></a> ·
   <a href="https://discord.gg/9yw4fz28Sy"><b>Discord</b></a> ·
   <a href="https://github.com/Brackhorn/Desktop"><b>Brackhorn Desktop</b></a>
 </p>
