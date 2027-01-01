@@ -21,4 +21,4 @@ If you're on Hearth OS, it keeps working, and you don't have to do anything. It'
 
 ## Where it is
 
-The first version is being made right now. The code moves here as each part is ready. The desktop is first: [Brackhorn/Desktop](https://github.com/Brackhorn/Desktop).
+Brackhorn OS 1.0 is out for testing, and the download for everyone comes next. The code moves here as each part is ready. The desktop is first: [Brackhorn/Desktop](https://github.com/Brackhorn/Desktop).
