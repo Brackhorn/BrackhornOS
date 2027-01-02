@@ -1,0 +1,5 @@
+# The one program that talks to this PC's lights (hearth-lightsd); Lights and Settings ask it. Nothing waits for it.
+if = /usr/bin/hearth-lightsd
+after = devices
+run = /usr/bin/hearth-lightsd
+restart = on-failure
