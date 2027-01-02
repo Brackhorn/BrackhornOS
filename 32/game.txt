@@ -1,0 +1,13 @@
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+size 640 400
+on llvmpipe (LLVM 22.1.2, 256 bits)
+drawing
+press 50 60 in its part
+char 97
+size 898 560
+command 9
+ALL RIGHT
