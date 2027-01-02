@@ -1,0 +1,1 @@
+notepad++.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)

@@ -1,0 +1,430 @@
+6 gdi32 StartPage · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+6 gdi32 EndPage · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+6 gdi32 EndDoc · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+5 gdi32 StartDocW · jpegview notepad++ notepad2 sumatrapdf winmerge
+4 kernel32 InitOnceComplete · jpegview lazpaint notepad++ sumatrapdf
+4 kernel32 InitOnceBeginInitialize · jpegview lazpaint notepad++ sumatrapdf
+3 winspool.drv DeviceCapabilitiesW · jpegview lazpaint sumatrapdf
+3 shlwapi PathRemoveFileSpecW · notepad++ notepad2 winmerge
+3 shlwapi PathMatchSpecW · notepad++ notepad2 winmerge
+3 shlwapi PathFindFileNameW · notepad++ notepad2 winmerge
+3 shlwapi PathFindExtensionW · notepad++ notepad2 winmerge
+3 shell32 SHAddToRecentDocs · notepad2 sumatrapdf winmerge
+3 ole32 CreateStreamOnHGlobal · jpegview sumatrapdf winmerge
+3 kernel32 TerminateThread · jpegview lazpaint notepad++
+3 kernel32 SuspendThread · lazpaint sumatrapdf winmerge
+3 kernel32 GetThreadLocale · jpegview lazpaint winmerge
+3 gdi32 AbortDoc · lazpaint sumatrapdf winmerge
+3 comdlg32 PrintDlgW · lazpaint notepad++ notepad2
+3 comctl32 ImageList_EndDrag · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_DragMove · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_DragEnter · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_BeginDrag · lazpaint notepad++ sumatrapdf
+2 winspool.drv DocumentPropertiesW · lazpaint sumatrapdf
+2 winspool.drv ClosePrinter · lazpaint sumatrapdf
+2 uxtheme GetThemePartSize · notepad++ winmerge
+2 uxtheme GetThemeFont · notepad++ winmerge
+2 uxtheme DrawThemeBackground · notepad++ winmerge
+2 user32 UnpackDDElParam · sumatrapdf winmerge
+2 user32 TranslateMDISysAccel · lazpaint winmerge
+2 user32 ReuseDDElParam · sumatrapdf winmerge
+2 user32 NotifyWinEvent · notepad++ notepad2
+2 user32 DefMDIChildProcW · lazpaint winmerge
+2 user32 DefFrameProcW · lazpaint winmerge
+2 shlwapi StrTrimW · notepad2 winmerge
+2 shlwapi StrFormatByteSizeW · notepad2 winmerge
+2 shlwapi StrCmpLogicalW · jpegview winmerge
+2 shlwapi StrCmpIW · notepad2 winmerge
+2 shlwapi StrChrW · notepad2 winmerge
+2 shlwapi SHAutoComplete · notepad2 winmerge
+2 shlwapi PathStripToRootW · notepad2 winmerge
+2 shlwapi PathIsUNCW · notepad2 winmerge
+2 shlwapi PathIsDirectoryW · notepad2 winmerge
+2 shlwapi PathGetDriveNumberW · notepad++ notepad2
+2 shlwapi PathCompactPathExW · notepad++ notepad2
+2 shlwapi PathAppendW · notepad++ notepad2
+2 shlwapi AssocQueryStringW · lazpaint notepad++
+2 shell32 #155 · jpegview winmerge
+2 oleaut32 #277 · jpegview winmerge
+2 kernel32 SetThreadLocale · lazpaint winmerge
+2 kernel32 SetThreadContext · lazpaint sumatrapdf
+2 kernel32 ReplaceFileW · notepad++ winmerge
+2 kernel32 OpenThread · lazpaint sumatrapdf
+2 kernel32 Module32NextW · lazpaint sumatrapdf
+2 kernel32 Module32FirstW · lazpaint sumatrapdf
+2 kernel32 GetThreadGroupAffinity · jpegview sumatrapdf
+2 kernel32 GetThreadContext · lazpaint sumatrapdf
+2 kernel32 GetSystemTimeAdjustment · lazpaint winmerge
+2 kernel32 GetStringTypeExW · notepad++ winmerge
+2 imm32 ImmSetCompositionStringW · notepad++ notepad2
+2 imm32 ImmEscapeW · notepad++ notepad2
+2 gdiplus GdiplusStartup · jpegview winmerge
+2 gdiplus GdiplusShutdown · jpegview winmerge
+2 gdiplus GdipGetImageWidth · jpegview winmerge
+2 gdiplus GdipGetImagePixelFormat · jpegview winmerge
+2 gdiplus GdipGetImageHeight · jpegview winmerge
+2 gdiplus GdipGetImageGraphicsContext · jpegview winmerge
+2 gdiplus GdipGetImageEncodersSize · jpegview winmerge
+2 gdiplus GdipGetImageEncoders · jpegview winmerge
+2 gdiplus GdipFree · jpegview winmerge
+2 gdiplus GdipFillRectangleI · jpegview winmerge
+2 gdiplus GdipDrawImageRectI · jpegview winmerge
+2 gdiplus GdipDisposeImage · jpegview winmerge
+2 gdiplus GdipDeleteGraphics · jpegview winmerge
+2 gdiplus GdipDeleteBrush · jpegview winmerge
+2 gdiplus GdipCreateSolidFill · jpegview winmerge
+2 gdiplus GdipCreateBitmapFromStream · jpegview winmerge
+2 gdiplus GdipCreateBitmapFromScan0 · jpegview winmerge
+2 gdiplus GdipCloneImage · jpegview winmerge
+2 gdiplus GdipCloneBrush · jpegview winmerge
+2 gdiplus GdipBitmapUnlockBits · jpegview winmerge
+2 gdiplus GdipBitmapLockBits · jpegview winmerge
+2 gdiplus GdipAlloc · jpegview winmerge
+2 comdlg32 PrintDlgExW · jpegview sumatrapdf
+2 comdlg32 PageSetupDlgW · lazpaint notepad2
+2 comdlg32 ChooseFontW · lazpaint notepad2
+2 comdlg32 ChooseColorW · notepad++ notepad2
+2 comctl32 _TrackMouseEvent · lazpaint notepad++
+2 comctl32 ImageList_DrawIndirect · lazpaint winmerge
+2 comctl32 ImageList_DragShowNolock · lazpaint notepad++
+2 comctl32 ImageList_Copy · lazpaint winmerge
+2 advapi32 RegSetKeySecurity · jpegview sumatrapdf
+2 advapi32 IsTextUnicode · notepad++ notepad2
+2 advapi32 CryptHashData · notepad++ sumatrapdf
+2 advapi32 CryptGetHashParam · notepad++ sumatrapdf
+2 advapi32 CryptDestroyHash · notepad++ sumatrapdf
+2 advapi32 CryptCreateHash · notepad++ sumatrapdf
+1 ws2_32 WSADuplicateSocketW · lazpaint
+1 wintrust WinVerifyTrust · notepad++
+1 winspool.drv WritePrinter · lazpaint
+1 winspool.drv StartPagePrinter · lazpaint
+1 winspool.drv StartDocPrinterA · lazpaint
+1 winspool.drv GetPrinterW · sumatrapdf
+1 winspool.drv GetPrinterA · lazpaint
+1 winspool.drv EndPagePrinter · lazpaint
+1 winspool.drv EndDocPrinter · lazpaint
+1 winspool.drv DeviceCapabilitiesA · lazpaint
+1 winspool.drv AbortPrinter · lazpaint
+1 winspool.drv #203 · sumatrapdf
+1 uxtheme GetThemeTransitionDuration · notepad++
+1 uxtheme GetThemeMargins · winmerge
+1 uxtheme GetThemeInt · winmerge
+1 uxtheme GetThemeColor · winmerge
+1 uxtheme GetThemeBackgroundContentRect · notepad++
+1 uxtheme EndBufferedAnimation · notepad++
+1 uxtheme DrawThemeTextEx · notepad++
+1 uxtheme DrawThemeText · winmerge
+1 uxtheme BufferedPaintStopAllAnimations · notepad++
+1 uxtheme BufferedPaintRenderAnimation · notepad++
+1 uxtheme BeginBufferedAnimation · notepad++
+1 user32 mouse_event · notepad++
+1 user32 WinHelpW · winmerge
+1 user32 SetSysColors · lazpaint
+1 user32 SendInput · sumatrapdf
+1 user32 RealChildWindowFromPoint · winmerge
+1 user32 GetMenuBarInfo · notepad++
+1 user32 EnumPropsA · lazpaint
+1 user32 DrawAnimatedRects · notepad2
+1 user32 DdeUninitialize · sumatrapdf
+1 user32 DdeInitializeW · sumatrapdf
+1 user32 DdeFreeStringHandle · sumatrapdf
+1 user32 DdeFreeDataHandle · sumatrapdf
+1 user32 DdeDisconnect · sumatrapdf
+1 user32 DdeCreateStringHandleW · sumatrapdf
+1 user32 DdeConnect · sumatrapdf
+1 user32 DdeClientTransaction · sumatrapdf
+1 user32 CharToOemBuffW · sumatrapdf
+1 shlwapi UrlUnescapeW · notepad2
+1 shlwapi UrlIsW · winmerge
+1 shlwapi UrlEscapeW · notepad2
+1 shlwapi StrTrimA · notepad2
+1 shlwapi StrStrW · notepad2
+1 shlwapi StrStrIW · notepad2
+1 shlwapi StrStrIA · notepad2
+1 shlwapi StrStrA · notepad2
+1 shlwapi StrRetToBufW · notepad2
+1 shlwapi StrRChrW · notepad2
+1 shlwapi StrNCatW · notepad2
+1 shlwapi StrDupW · notepad2
+1 shlwapi StrDupA · notepad2
+1 shlwapi StrCpyW · notepad2
+1 shlwapi StrCpyNW · notepad2
+1 shlwapi StrCmpW · notepad2
+1 shlwapi StrCmpNIW · notepad2
+1 shlwapi StrCmpNIA · notepad2
+1 shlwapi StrCmpNA · notepad2
+1 shlwapi StrChrIW · notepad2
+1 shlwapi StrChrIA · notepad2
+1 shlwapi StrChrA · notepad2
+1 shlwapi StrCatW · notepad2
+1 shlwapi StrCatBuffW · notepad2
+1 shlwapi StrCatBuffA · notepad2
+1 shlwapi SHStrDupW · winmerge
+1 shlwapi PathUnquoteSpacesW · notepad2
+1 shlwapi PathUnExpandEnvStringsW · notepad2
+1 shlwapi PathStripPathW · notepad++
+1 shlwapi PathRenameExtensionW · notepad2
+1 shlwapi PathRemoveExtensionW · notepad++
+1 shlwapi PathRelativePathToW · notepad2
+1 shlwapi PathQuoteSpacesW · notepad2
+1 shlwapi PathIsRootW · notepad2
+1 shlwapi PathIsPrefixW · notepad2
+1 shlwapi PathIsNetworkPathW · notepad++
+1 shlwapi PathIsContentTypeW · winmerge
+1 shlwapi PathGetCharTypeW · winmerge
+1 shlwapi PathCreateFromUrlW · winmerge
+1 shlwapi PathCompactPathW · winmerge
+1 shlwapi PathCommonPrefixW · notepad2
+1 shlwapi PathCombineW · notepad++
+1 shlwapi PathCanonicalizeW · notepad2
+1 shlwapi PathAddExtensionW · notepad++
+1 shlwapi ColorRGBToHLS · notepad++
+1 shlwapi ColorHLSToRGB · notepad++
+1 shlwapi ColorAdjustLuma · notepad++
+1 shlwapi #2 · winmerge
+1 shlwapi #12 · winmerge
+1 shell32 SetCurrentProcessExplicitAppUserModelID · winmerge
+1 shell32 SHParseDisplayName · winmerge
+1 shell32 SHOpenFolderAndSelectItems · jpegview
+1 shell32 SHGetPropertyStoreFromParsingName · winmerge
+1 shell32 SHGetDataFromIDListW · notepad2
+1 shell32 SHCreateShellItem · winmerge
+1 shell32 SHCreateItemFromParsingName · notepad++
+1 shell32 SHBindToParent · sumatrapdf
+1 shell32 SHAppBarMessage · notepad2
+1 shell32 #701 · winmerge
+1 shell32 #190 · jpegview
+1 shell32 #180 · notepad2
+1 shell32 #165 · notepad++
+1 sensapi IsNetworkAlive · notepad++
+1 sensapi IsDestinationReachableW · notepad++
+1 oleaut32 SafeArrayRedim · lazpaint
+1 oleaut32 SafeArrayPtrOfIndex · lazpaint
+1 oleaut32 #40 · winmerge
+1 oleaut32 #202 · winmerge
+1 oleaut32 #186 · winmerge
+1 oleaut32 #185 · winmerge
+1 oleaut32 #184 · winmerge
+1 oleaut32 #163 · winmerge
+1 oleaut32 #162 · winmerge
+1 oleaut32 #161 · winmerge
+1 oleaut32 #114 · winmerge
+1 oleacc LresultFromObject · winmerge
+1 oleacc CreateStdAccessibleObject · winmerge
+1 oleacc AccessibleObjectFromWindow · winmerge
+1 ole32 OleTranslateAccelerator · winmerge
+1 ole32 OleRun · winmerge
+1 ole32 OleIsCurrentClipboard · winmerge
+1 ole32 OleGetClipboard · winmerge
+1 ole32 OleFlushClipboard · winmerge
+1 ole32 OleDuplicateData · winmerge
+1 ole32 OleDestroyMenuDescriptor · winmerge
+1 ole32 OleCreateMenuDescriptor · winmerge
+1 ole32 IsAccelerator · winmerge
+1 ole32 CoSetProxyBlanket · sumatrapdf
+1 ole32 CoRegisterMessageFilter · winmerge
+1 ole32 CoLockObjectExternal · winmerge
+1 ole32 CoGetObject · winmerge
+1 ole32 CoCreateFreeThreadedMarshaler · winmerge
+1 msvcp140 _Thrd_join · jpegview
+1 msvcp140 _Thrd_id · jpegview
+1 msvcp140 _Thrd_hardware_concurrency · jpegview
+1 msvcp140 _Mtx_unlock · jpegview
+1 msvcp140 _Mtx_lock · jpegview
+1 msvcp140 _Mtx_init_in_situ · jpegview
+1 msvcp140 _Mtx_destroy_in_situ · jpegview
+1 msvcp140 _Cnd_wait · jpegview
+1 msvcp140 _Cnd_unregister_at_thread_exit · jpegview
+1 msvcp140 _Cnd_signal · jpegview
+1 msvcp140 _Cnd_register_at_thread_exit · jpegview
+1 msvcp140 _Cnd_init_in_situ · jpegview
+1 msvcp140 _Cnd_do_broadcast_at_thread_exit · jpegview
+1 msvcp140 _Cnd_destroy_in_situ · jpegview
+1 msvcp140 _Cnd_broadcast · jpegview
+1 msvcp140 ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z · jpegview
+1 msvcp140 ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z · jpegview
+1 msvcp140 ?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@PEBD_J@Z · jpegview
+1 msvcp140 ?unshift@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEAD1AEAPEAD@Z · jpegview
+1 msvcp140 ?uncaught_exception@std@@YA_NXZ · jpegview
+1 msvcp140 ?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ · jpegview
+1 msvcp140 ?tellg@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA?AV?$fpos@U_Mbstatet@@@2@XZ · jpegview
+1 msvcp140 ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ · jpegview
+1 msvcp140 ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z · jpegview
+1 msvcp140 ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z · jpegview
+1 msvcp140 ?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ · jpegview
+1 msvcp140 ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ · jpegview
+1 msvcp140 ?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ · jpegview
+1 msvcp140 ?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z · jpegview
+1 msvcp140 ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z · jpegview
+1 msvcp140 ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z · jpegview
+1 msvcp140 ?seekg@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@_JH@Z · jpegview
+1 msvcp140 ?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ · jpegview
+1 msvcp140 ?read@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@PEAD_J@Z · jpegview
+1 msvcp140 ?out@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEAD3AEAPEAD@Z · jpegview
+1 msvcp140 ?in@?$codecvt@DDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEAD3AEAPEAD@Z · jpegview
+1 msvcp140 ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z · jpegview
+1 msvcp140 ?id@?$codecvt@DDU_Mbstatet@@@std@@2V0locale@2@A · jpegview
+1 msvcp140 ?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEBA?AVlocale@2@XZ · jpegview
+1 msvcp140 ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ · jpegview
+1 msvcp140 ?cout@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A · jpegview
+1 msvcp140 ?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A · jpegview
+1 msvcp140 ?always_noconv@codecvt_base@std@@QEBA_NXZ · jpegview
+1 msvcp140 ?__ExceptionPtrToBool@@YA_NPEBX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrRethrow@@YAXPEBX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrDestroy@@YAXPEAX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrCurrentException@@YAXPEAX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrCreate@@YAXPEAX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrCopy@@YAXPEAXPEBX@Z · jpegview
+1 msvcp140 ?__ExceptionPtrAssign@@YAXPEAXPEBX@Z · jpegview
+1 msvcp140 ?_Xout_of_range@std@@YAXPEBD@Z · jpegview
+1 msvcp140 ?_Xlength_error@std@@YAXPEBD@Z · jpegview
+1 msvcp140 ?_Xbad_function_call@std@@YAXXZ · jpegview
+1 msvcp140 ?_Xbad_alloc@std@@YAXXZ · jpegview
+1 msvcp140 ?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ · jpegview
+1 msvcp140 ?_Throw_future_error@std@@YAXAEBVerror_code@1@@Z · jpegview
+1 msvcp140 ?_Throw_Cpp_error@std@@YAXH@Z · jpegview
+1 msvcp140 ?_Throw_C_error@std@@YAXH@Z · jpegview
+1 msvcp140 ?_Syserror_map@std@@YAPEBDH@Z · jpegview
+1 msvcp140 ?_Schedule_chore@details@Concurrency@@YAHPEAU_Threadpool_chore@12@@Z · jpegview
+1 msvcp140 ?_Rethrow_future_exception@std@@YAXVexception_ptr@1@@Z · jpegview
+1 msvcp140 ?_Reset@_ContextCallback@details@Concurrency@@AEAAXXZ · jpegview
+1 msvcp140 ?_ReportUnobservedException@details@Concurrency@@YAXXZ · jpegview
+1 msvcp140 ?_Release_chore@details@Concurrency@@YAXPEAU_Threadpool_chore@12@@Z · jpegview
+1 msvcp140 ?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAPEADXZ · jpegview
+1 msvcp140 ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ · jpegview
+1 msvcp140 ?_LogWorkItemStarted@_TaskEventLogger@details@Concurrency@@QEAAXXZ · jpegview
+1 msvcp140 ?_LogWorkItemCompleted@_TaskEventLogger@details@Concurrency@@QEAAXXZ · jpegview
+1 msvcp140 ?_LogTaskExecutionCompleted@_TaskEventLogger@details@Concurrency@@QEAAXXZ · jpegview
+1 msvcp140 ?_LogTaskCompleted@_TaskEventLogger@details@Concurrency@@QEAAXXZ · jpegview
+1 msvcp140 ?_LogScheduleTask@_TaskEventLogger@details@Concurrency@@QEAAX_N@Z · jpegview
+1 msvcp140 ?_LogCancelTask@_TaskEventLogger@details@Concurrency@@QEAAXXZ · jpegview
+1 msvcp140 ?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ · jpegview
+1 msvcp140 ?_Ipfx@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA_N_N@Z · jpegview
+1 msvcp140 ?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXXZ · jpegview
+1 msvcp140 ?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ · jpegview
+1 msvcp140 ?_Getcat@?$codecvt@DDU_Mbstatet@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z · jpegview
+1 msvcp140 ?_Fiopen@std@@YAPEAU_iobuf@@PEB_WHH@Z · jpegview
+1 msvcp140 ?_Capture@_ContextCallback@details@Concurrency@@AEAAXXZ · jpegview
+1 msvcp140 ?_CallInContext@_ContextCallback@details@Concurrency@@QEBAXV?$function@$$A6AXXZ@std@@_N@Z · jpegview
+1 msvcp140 ?ReportUnhandledError@_ExceptionHolder@details@Concurrency@@AEAAXXZ · jpegview
+1 msvcp140 ?GetCurrentThreadId@platform@details@Concurrency@@YAJXZ · jpegview
+1 msvcp140 ??Bid@locale@std@@QEAA_KXZ · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_N@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_K@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@PEBX@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAVios_base@1@AEAV21@@Z@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@I@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z · jpegview
+1 msvcp140 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@G@Z · jpegview
+1 msvcp140 ??1_Lockit@std@@QEAA@XZ · jpegview
+1 msvcp140 ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ · jpegview
+1 msvcp140 ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ · jpegview
+1 msvcp140 ??1?$basic_istream@DU?$char_traits@D@std@@@std@@UEAA@XZ · jpegview
+1 msvcp140 ??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ · jpegview
+1 msvcp140 ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ · jpegview
+1 msvcp140 ??0task_continuation_context@Concurrency@@AEAA@XZ · jpegview
+1 msvcp140 ??0_Lockit@std@@QEAA@H@Z · jpegview
+1 msvcp140 ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ · jpegview
+1 msvcp140 ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z · jpegview
+1 msvcp140 ??0?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z · jpegview
+1 msvcp140 ??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z · jpegview
+1 msvcp140 ??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ · jpegview
+1 kernel32 UnregisterApplicationRestart · notepad++
+1 kernel32 Thread32Next · sumatrapdf
+1 kernel32 Thread32First · sumatrapdf
+1 kernel32 SignalObjectAndWait · jpegview
+1 kernel32 SetThreadUILanguage · winmerge
+1 kernel32 SetThreadExecutionState · sumatrapdf
+1 kernel32 SetSearchPathMode · winmerge
+1 kernel32 RegisterApplicationRestart · notepad++
+1 kernel32 QueueUserWorkItem · winmerge
+1 kernel32 QueryActCtxW · winmerge
+1 kernel32 LCMapStringA · notepad++
+1 kernel32 K32GetModuleFileNameExW · winmerge
+1 kernel32 HeapQueryInformation · winmerge
+1 kernel32 GetSystemWow64DirectoryW · winmerge
+1 kernel32 GetSystemDefaultUILanguage · winmerge
+1 kernel32 GetStringTypeExA · notepad++
+1 kernel32 GetLogicalProcessorInformation · lazpaint
+1 kernel32 GetEnvironmentStringsA · lazpaint
+1 kernel32 GetApplicationRestartSettings · notepad++
+1 kernel32 FreeEnvironmentStringsA · lazpaint
+1 kernel32 FoldStringW · sumatrapdf
+1 kernel32 FindActCtxSectionStringW · winmerge
+1 kernel32 EnumResourceTypesA · lazpaint
+1 kernel32 EnumResourceLanguagesA · lazpaint
+1 kernel32 EnumCalendarInfoA · lazpaint
+1 kernel32 DeactivateActCtx · winmerge
+1 kernel32 CreateMutexExW · winmerge
+1 kernel32 CreateActCtxW · winmerge
+1 kernel32 ActivateActCtx · winmerge
+1 gdiplus GdipStartPathFigure · winmerge
+1 gdiplus GdipSetSmoothingMode · winmerge
+1 gdiplus GdipSetInterpolationMode · winmerge
+1 gdiplus GdipSaveImageToStream · winmerge
+1 gdiplus GdipSaveImageToFile · jpegview
+1 gdiplus GdipImageSelectActiveFrame · jpegview
+1 gdiplus GdipImageGetFrameDimensionsList · jpegview
+1 gdiplus GdipImageGetFrameDimensionsCount · jpegview
+1 gdiplus GdipImageGetFrameCount · jpegview
+1 gdiplus GdipGetPropertyItemSize · jpegview
+1 gdiplus GdipGetPropertyItem · jpegview
+1 gdiplus GdipGetImageRawFormat · jpegview
+1 gdiplus GdipGetImagePaletteSize · winmerge
+1 gdiplus GdipGetImagePalette · winmerge
+1 gdiplus GdipFillPath · winmerge
+1 gdiplus GdipDrawPath · winmerge
+1 gdiplus GdipDrawLinesI · winmerge
+1 gdiplus GdipDrawLineI · winmerge
+1 gdiplus GdipDrawImageRectRectI · winmerge
+1 gdiplus GdipDrawImageI · winmerge
+1 gdiplus GdipDrawBezierI · winmerge
+1 gdiplus GdipDeletePen · winmerge
+1 gdiplus GdipDeletePath · winmerge
+1 gdiplus GdipCreatePen1 · winmerge
+1 gdiplus GdipCreatePath · winmerge
+1 gdiplus GdipCreateHBITMAPFromBitmap · winmerge
+1 gdiplus GdipCreateFromHDC · winmerge
+1 gdiplus GdipCreateBitmapFromStreamICM · jpegview
+1 gdiplus GdipCreateBitmapFromHBITMAP · winmerge
+1 gdiplus GdipCreateBitmapFromGdiDib · jpegview
+1 gdiplus GdipCreateBitmapFromFileICM · jpegview
+1 gdiplus GdipCreateBitmapFromFile · jpegview
+1 gdiplus GdipClosePathFigure · winmerge
+1 gdiplus GdipAddPathLineI · winmerge
+1 gdiplus GdipAddPathBezierI · winmerge
+1 gdiplus GdipAddPathArcI · winmerge
+1 gdi32 StartDocA · lazpaint
+1 gdi32 SetWorldTransform · sumatrapdf
+1 gdi32 SetArcDirection · lazpaint
+1 gdi32 SetAbortProc · winmerge
+1 gdi32 ScaleWindowExtEx · winmerge
+1 gdi32 ScaleViewportExtEx · winmerge
+1 gdi32 ResetDCW · lazpaint
+1 gdi32 Escape · winmerge
+1 gdi32 CopyMetaFileW · winmerge
+1 dbghelp ImageNtHeader · notepad++
+1 crypt32 CryptQueryObject · notepad++
+1 crypt32 CryptMsgGetParam · notepad++
+1 crypt32 CryptMsgClose · notepad++
+1 comdlg32 ChooseColorA · lazpaint
+1 comctl32 ImageList_DragLeave · lazpaint
+1 comctl32 #8 · notepad2
+1 comctl32 #345 · sumatrapdf
+1 api-ms-win-crt-utility-l1-1-0 _swab · jpegview
+1 api-ms-win-crt-stdio-l1-1-0 _get_stream_buffer_pointers · jpegview
+1 api-ms-win-crt-math-l1-1-0 copysignf · jpegview
+1 api-ms-win-crt-math-l1-1-0 cbrtf · jpegview
+1 api-ms-win-core-winrt-string-l1-1-0 WindowsStringHasEmbeddedNull · winmerge
+1 api-ms-win-core-winrt-string-l1-1-0 WindowsIsStringEmpty · winmerge
+1 api-ms-win-core-winrt-string-l1-1-0 WindowsGetStringRawBuffer · winmerge
+1 api-ms-win-core-winrt-error-l1-1-0 RoOriginateErrorW · winmerge
+1 api-ms-win-core-winrt-error-l1-1-0 RoOriginateError · winmerge
+1 advapi32 RegSetValueW · winmerge
+1 advapi32 RegQueryValueW · winmerge
+1 advapi32 RegGetKeySecurity · jpegview
+1 advapi32 GetAclInformation · jpegview
+1 advapi32 GetAce · jpegview
+1 advapi32 AddAce · jpegview
+1 advapi32 AddAccessAllowedAce · jpegview

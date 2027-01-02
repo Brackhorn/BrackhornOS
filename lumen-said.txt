@@ -1,0 +1,89 @@
+what most of them ask for:
+6 gdi32 StartPage · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+6 gdi32 EndPage · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+6 gdi32 EndDoc · jpegview lazpaint notepad++ notepad2 sumatrapdf winmerge
+5 gdi32 StartDocW · jpegview notepad++ notepad2 sumatrapdf winmerge
+4 kernel32 InitOnceComplete · jpegview lazpaint notepad++ sumatrapdf
+4 kernel32 InitOnceBeginInitialize · jpegview lazpaint notepad++ sumatrapdf
+3 winspool.drv DeviceCapabilitiesW · jpegview lazpaint sumatrapdf
+3 shlwapi PathRemoveFileSpecW · notepad++ notepad2 winmerge
+3 shlwapi PathMatchSpecW · notepad++ notepad2 winmerge
+3 shlwapi PathFindFileNameW · notepad++ notepad2 winmerge
+3 shlwapi PathFindExtensionW · notepad++ notepad2 winmerge
+3 shell32 SHAddToRecentDocs · notepad2 sumatrapdf winmerge
+3 ole32 CreateStreamOnHGlobal · jpegview sumatrapdf winmerge
+3 kernel32 TerminateThread · jpegview lazpaint notepad++
+3 kernel32 SuspendThread · lazpaint sumatrapdf winmerge
+3 kernel32 GetThreadLocale · jpegview lazpaint winmerge
+3 gdi32 AbortDoc · lazpaint sumatrapdf winmerge
+3 comdlg32 PrintDlgW · lazpaint notepad++ notepad2
+3 comctl32 ImageList_EndDrag · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_DragMove · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_DragEnter · lazpaint notepad++ sumatrapdf
+3 comctl32 ImageList_BeginDrag · lazpaint notepad++ sumatrapdf
+2 winspool.drv DocumentPropertiesW · lazpaint sumatrapdf
+2 winspool.drv ClosePrinter · lazpaint sumatrapdf
+2 uxtheme GetThemePartSize · notepad++ winmerge
+2 uxtheme GetThemeFont · notepad++ winmerge
+2 uxtheme DrawThemeBackground · notepad++ winmerge
+2 user32 UnpackDDElParam · sumatrapdf winmerge
+2 user32 TranslateMDISysAccel · lazpaint winmerge
+2 user32 ReuseDDElParam · sumatrapdf winmerge
+2 user32 NotifyWinEvent · notepad++ notepad2
+2 user32 DefMDIChildProcW · lazpaint winmerge
+2 user32 DefFrameProcW · lazpaint winmerge
+2 shlwapi StrTrimW · notepad2 winmerge
+2 shlwapi StrFormatByteSizeW · notepad2 winmerge
+2 shlwapi StrCmpLogicalW · jpegview winmerge
+2 shlwapi StrCmpIW · notepad2 winmerge
+2 shlwapi StrChrW · notepad2 winmerge
+2 shlwapi SHAutoComplete · notepad2 winmerge
+2 shlwapi PathStripToRootW · notepad2 winmerge
+2 shlwapi PathIsUNCW · notepad2 winmerge
+2 shlwapi PathIsDirectoryW · notepad2 winmerge
+2 shlwapi PathGetDriveNumberW · notepad++ notepad2
+2 shlwapi PathCompactPathExW · notepad++ notepad2
+2 shlwapi PathAppendW · notepad++ notepad2
+2 shlwapi AssocQueryStringW · lazpaint notepad++
+2 shell32 #155 · jpegview winmerge
+2 oleaut32 #277 · jpegview winmerge
+2 kernel32 SetThreadLocale · lazpaint winmerge
+2 kernel32 SetThreadContext · lazpaint sumatrapdf
+2 kernel32 ReplaceFileW · notepad++ winmerge
+2 kernel32 OpenThread · lazpaint sumatrapdf
+2 kernel32 Module32NextW · lazpaint sumatrapdf
+2 kernel32 Module32FirstW · lazpaint sumatrapdf
+2 kernel32 GetThreadGroupAffinity · jpegview sumatrapdf
+2 kernel32 GetThreadContext · lazpaint sumatrapdf
+2 kernel32 GetSystemTimeAdjustment · lazpaint winmerge
+2 kernel32 GetStringTypeExW · notepad++ winmerge
+2 imm32 ImmSetCompositionStringW · notepad++ notepad2
+2 imm32 ImmEscapeW · notepad++ notepad2
+-- programs
+dbus-daemon[12138]: [session uid=1001 pid=12138] Activating service name='org.freedesktop.portal.Documents' requested by ':1.6' (uid=1001 pid=12183 comm="/usr/libexec/xdg-desktop-portal -v" label="unconfined")
+dbus-daemon[12138]: [session uid=1001 pid=12138] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.7' (uid=1001 pid=12192 comm="/usr/libexec/xdg-document-portal" label="unconfined")
+dbus-daemon[12138]: [session uid=1001 pid=12138] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[12138]: [session uid=1001 pid=12138] Successfully activated service 'org.freedesktop.portal.Documents'
+Ignoring invalid max threads value 4294967295 > max (100000).
+dbus-daemon[12138]: [session uid=1001 pid=12138] Activating service name='org.freedesktop.impl.portal.desktop.brackhorn' requested by ':1.6' (uid=1001 pid=12183 comm="/usr/libexec/xdg-desktop-portal -v" label="unconfined")
+dbus-daemon[12138]: [session uid=1001 pid=12138] Successfully activated service 'org.freedesktop.impl.portal.desktop.brackhorn'
+WRONG notepad++: it opens · (120, [], "notepad++.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)\n")
+WRONG notepad++: and is still there · notepad++.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+WRONG sumatrapdf: it opens · (127, [], 'SumatraPDF-3.5.2-64.exe stopped working: error 0xc06d007f (SumatraPDF-3.5.2-64.exe+0x58cb20)\n')
+WRONG sumatrapdf: and is still there · SumatraPDF-3.5.2-64.exe stopped working: error 0xc06d007f (SumatraPDF-3.5.2-64.exe+0x58cb20)
+
+WRONG winmerge: it opens · (120, [], "icu.dll isn't here\nWinMergeU.exe asked for something our runner doesn't have yet: SetThreadLocale (KERNEL32.dll)\n")
+WRONG winmerge: and is still there · icu.dll isn't here
+WinMergeU.exe asked for something our runner doesn't have yet: SetThreadLocale (KERNEL32.dll)
+
+WRONG notepad2: it opens · (120, [], "Notepad2.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)\n")
+WRONG notepad2: and is still there · Notepad2.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+WRONG jpegview: it opens · (120, [], "JPEGView.exe asked for something our runner doesn't have yet: GdiplusStartup (gdiplus.dll)\n")
+WRONG jpegview: and is still there · JPEGView.exe asked for something our runner doesn't have yet: GdiplusStartup (gdiplus.dll)
+
+WRONG lazpaint: it opens · (120, [], "lazpaint.exe asked for something our runner doesn't have yet: SetThreadLocale (kernel32.dll)\n")
+WRONG lazpaint: and is still there · lazpaint.exe asked for something our runner doesn't have yet: SetThreadLocale (kernel32.dll)
+
+WRONG: notepad++: it opens, notepad++: and is still there, sumatrapdf: it opens, sumatrapdf: and is still there, winmerge: it opens, winmerge: and is still there, notepad2: it opens, notepad2: and is still there, jpegview: it opens, jpegview: and is still there, lazpaint: it opens, lazpaint: and is still there

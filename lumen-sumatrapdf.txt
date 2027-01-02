@@ -1,0 +1,1 @@
+SumatraPDF-3.5.2-64.exe stopped working: error 0xc06d007f (SumatraPDF-3.5.2-64.exe+0x58cb20)

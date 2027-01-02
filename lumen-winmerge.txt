@@ -1,0 +1,2 @@
+icu.dll isn't here
+WinMergeU.exe asked for something our runner doesn't have yet: SetThreadLocale (KERNEL32.dll)

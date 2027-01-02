@@ -1,0 +1,1 @@
+lazpaint.exe asked for something our runner doesn't have yet: SetThreadLocale (kernel32.dll)
