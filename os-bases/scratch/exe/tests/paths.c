@@ -83,6 +83,7 @@ int main(void) {
     for (IP_ADAPTER_ADDRESSES *x = all; x; x = x->Next) { CHECK(x->Length == sizeof *x && x->AdapterName[0] == '{' && x->FriendlyName[0] && x->Mtu); if (x->IfType == IF_TYPE_SOFTWARE_LOOPBACK) { struct sockaddr_in *sa = (void *)x->FirstUnicastAddress->Address.lpSockaddr; own = sa->sin_family == AF_INET && sa->sin_addr.S_un.S_un_b.s_b1 == 127 && x->OperStatus == IfOperStatusUp && x->FirstUnicastAddress->OnLinkPrefixLength == 8; } }
     CHECK(own); free(all);
     UUID id; RPC_WSTR said = 0; RPC_STATUS st2; CHECK(!UuidFromStringW((RPC_WSTR)L"00112233-4455-6677-8899-aabbccddeeff", &id) && id.Data1 == 0x112233 && id.Data4[7] == 0xff && !UuidToStringW(&id, &said)); if (said) { IS((WCHAR *)said, L"00112233-4455-6677-8899-aabbccddeeff"); RpcStringFreeW(&said); } CHECK(!said && !UuidIsNil(&id, &st2) && UuidCompare(&id, &id, &st2) == 0);
+    CHECK(*(volatile ULONG *)0x7ffe0008 && *(volatile ULONG *)0x7ffe0014); OSVERSIONINFOEXW ov = { sizeof ov }; CHECK(GetVersionExW((OSVERSIONINFOW *)&ov) && ov.wProductType == VER_NT_WORKSTATION && !ov.wServicePackMajor);
     WSADATA wd; CHECK(!WSAStartup(0x202, &wd)); DWORD pr = 0; WSAPROTOCOL_INFOW info[8]; CHECK(WSAEnumProtocolsW(0, 0, &pr) == SOCKET_ERROR && WSAGetLastError() == WSAENOBUFS && pr == 4 * sizeof *info); pr = sizeof info; CHECK(WSAEnumProtocolsW(0, info, &pr) == 4 && info[0].iProtocol == IPPROTO_TCP && info[0].dwServiceFlags1 & XP1_IFS_HANDLES && info[3].iAddressFamily == AF_INET6 && info[3].iSocketType == SOCK_DGRAM);
     printf("network cards, ids\n");
 

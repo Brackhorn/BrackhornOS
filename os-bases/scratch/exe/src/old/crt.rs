@@ -20,10 +20,10 @@ pub fn also(n: &str) -> &str {
 }
 
 /// What programs read straight from the library.
-pub const DATA: &[&str] = &["_iob", "_fmode", "_commode", "_acmdln", "_wcmdln", "__initenv", "__winitenv", "_adjust_fdiv", "_environ", "_wenviron", "__argc", "__argv", "__wargv", "__mb_cur_max", "_pctype", "_osver", "_winver", "_winmajor", "_winminor", "_HUGE", "_timezone", "_daylight", "_tzname"];
+pub const DATA: &[&str] = &["_iob", "_fmode", "_commode", "_acmdln", "_wcmdln", "_pgmptr", "_wpgmptr", "__initenv", "__winitenv", "_adjust_fdiv", "_environ", "_wenviron", "__argc", "__argv", "__wargv", "__mb_cur_max", "_pctype", "_osver", "_winver", "_winmajor", "_winminor", "_HUGE", "_timezone", "_daylight", "_tzname"];
 pub fn data(n: &str) -> Option<usize> {
     let n = also(n);
-    if let "_environ" | "_wenviron" | "_iob" | "_fmode" | "_commode" | "_acmdln" | "_wcmdln" | "__initenv" | "__winitenv" = n { return crt::other(n) }
+    if let "_environ" | "_wenviron" | "_iob" | "_fmode" | "_commode" | "_acmdln" | "_wcmdln" | "_pgmptr" | "_wpgmptr" | "__initenv" | "__winitenv" = n { return crt::other(n) }
     if let "_timezone" | "_daylight" | "_tzname" = n { return crate::crt_more::find(n) }
     let v: u64 = match n {
         "__argc" => lists().argc as u64, "__argv" => lists().argv as u64, "__wargv" => lists().wargv as u64,

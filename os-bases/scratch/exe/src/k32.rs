@@ -180,6 +180,8 @@ pub fn filetime(t: SystemTime) -> u64 { t.duration_since(UNIX_EPOCH).map_or(0, |
 pub fn from_filetime(t: u64) -> SystemTime { UNIX_EPOCH + Duration::from_nanos(t.saturating_sub(TO_1970).saturating_mul(100)) }
 pub type Parts = [u16; 8];      // SYSTEMTIME: year, month, weekday, day, hour, minute, second, ms
 fn parts(tm: &libc::tm, ms: u32) -> Parts { [tm.tm_year as u16 + 1900, tm.tm_mon as u16 + 1, tm.tm_wday as u16, tm.tm_mday as u16, tm.tm_hour as u16, tm.tm_min as u16, tm.tm_sec as u16, ms as u16] }
+/// What the longer kind has behind it (OSVERSIONINFOEX): no service pack, Pro, somebody's own PC.
+unsafe fn edition(p: *mut u32, at: usize) { if *p as usize >= at + 8 { let q = (p as *mut u8).add(at) as *mut u16; for (i, v) in [0, 0, 0x100, 1].into_iter().enumerate() { q.add(i).write_unaligned(v); } } }
 unsafe fn split(local: bool, ft: u64) -> Parts {
     let t = (ft / 10_000_000) as i64 - 11_644_473_600;
     let mut tm: libc::tm = std::mem::zeroed();
@@ -568,8 +570,8 @@ win! {
     fn DecodePointer(p: usize) -> usize { p }
 
     fn GetVersion() -> u32 { 22631 << 16 | 10 }
-    fn GetVersionExW(p: *mut u32) -> i32 { *p.add(1) = 10; *p.add(2) = 0; *p.add(3) = 22631; *p.add(4) = 2; *(p.add(5) as *mut u16) = 0; 1 }
-    fn GetVersionExA(p: *mut u32) -> i32 { *p.add(1) = 10; *p.add(2) = 0; *p.add(3) = 22631; *p.add(4) = 2; *(p.add(5) as *mut u8) = 0; 1 }
+    fn GetVersionExW(p: *mut u32) -> i32 { *p.add(1) = 10; *p.add(2) = 0; *p.add(3) = 22631; *p.add(4) = 2; *(p.add(5) as *mut u16) = 0; edition(p, 276); 1 }
+    fn GetVersionExA(p: *mut u32) -> i32 { *p.add(1) = 10; *p.add(2) = 0; *p.add(3) = 22631; *p.add(4) = 2; *(p.add(5) as *mut u8) = 0; edition(p, 148); 1 }
     fn RtlGetVersion(p: *mut u32) -> i32 { GetVersionExW(p); 0 }
     // (what programs made with Go ask for; the number of the build says in its highest bits that it's a finished one)
     fn RtlGetNtVersionNumbers(a: *mut u32, b: *mut u32, build: *mut u32) { for (p, v) in [(a, 10), (b, 0), (build, 0xf000_0000 | 22631)] { if !p.is_null() { p.write_unaligned(v); } } }

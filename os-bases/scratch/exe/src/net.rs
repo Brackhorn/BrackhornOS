@@ -227,6 +227,46 @@ unsafe fn receive(s: Handle, b: usize, n: u32, got: *mut u32, f: *mut u32, from:
     0
 }
 
+/// The ones a program gets by asking a socket for them, by their ids.
+fn extra(g: &crate::com::Guid) -> Option<usize> {
+    let n = match (g.0, g.1) { (0xb536_7df1, 0xcbac) => "AcceptEx", (0xb536_7df2, 0xcbac) => "GetAcceptExSockaddrs", (0xb536_7df0, 0xcbac) => "TransmitFile", (0x25a2_07b9, 0xddf3) => "ConnectEx", (0x7fda_2e11, 0x8630) => "DisconnectEx", _ => return None };
+    if old() { crate::old::stub(n) } else { find(n) }
+}
+/// How a connection that's made in the background failed, as Windows' other functions say it.
+fn why_not(e: i32) -> u32 { match e { libc::ECONNREFUSED => 1225, libc::ETIMEDOUT => 121, libc::ENETUNREACH => 1231, libc::EHOSTUNREACH => 1232, libc::EADDRINUSE => 1227, libc::EISCONN => facts::WSAEISCONN, _ => 64 } }
+fn errno() -> i32 { std::io::Error::last_os_error().raw_os_error().unwrap_or(0) }
+fn port_of(s: Handle) -> Option<(std::sync::Arc<later::Port>, usize)> { match k32::get(s).as_deref() { Some(Thing::File(f)) => f.port.lock().unwrap().clone(), _ => None } }
+unsafe fn put_address(d: RawFd, far: bool, to: usize, room: u32) {
+    let (mut b, mut k) = ([0u8; 128], 128u32);
+    let r = if far { libc::getpeername(d, b.as_mut_ptr() as _, &mut k) } else { libc::getsockname(d, b.as_mut_ptr() as _, &mut k) };
+    let mut n = room as i32;
+    if r == 0 { to_windows(&b, k, to as *mut u8, &mut n); }
+}
+unsafe fn send_all(d: RawFd, mut b: &[u8]) -> Result<(), i32> {
+    while !b.is_empty() { let r = libc::send(d, b.as_ptr() as _, b.len(), libc::MSG_NOSIGNAL); if r < 0 { let e = errno(); if e == libc::EAGAIN { poll(&mut [libc::pollfd { fd: d, events: libc::POLLOUT, revents: 0 }], -1); continue } if e == libc::EINTR { continue } return Err(e) } b = &b[r as usize..]; }
+    Ok(())
+}
+
+/// SERVENT and PROTOENT, in a place of ours that the next question writes over: its name, no others, then its number and the protocol (where those two are
+/// depends on how long an address is).
+unsafe fn entry(name: &str, number: i32, proto: Option<&str>) -> usize {
+    static AT: Mutex<usize> = Mutex::new(0);
+    let mut p = AT.lock().unwrap();
+    if *p == 0 { *p = crate::old::malloc(256); }
+    let (p, l) = (*p, if old() { 4 } else { 8 });
+    std::ptr::write_bytes(p as *mut u8, 0, 256);
+    put(name.as_bytes(), (p + 64) as *mut u8, 64);
+    set_long(p, 0, p + 64);
+    set_long(p, 1, p + 48);
+    match proto {
+        None => *((p + 2 * l) as *mut i16) = number as i16,
+        Some(t) => { put(t.as_bytes(), (p + 128) as *mut u8, 64); if old() { *((p + 8) as *mut i16) = number as i16; set_long(p, 3, p + 128); } else { set_long(p, 2, p + 128); *((p + 24) as *mut i16) = number as i16; } }
+    }
+    p
+}
+unsafe fn service(e: &libc::servent) -> usize { entry(&narrow(e.s_name as _), e.s_port, Some(&narrow(e.s_proto as _))) }
+unsafe fn protocol(n: i32) -> usize { let t = match n { 0 => "ip", 1 => "icmp", 6 => "tcp", 17 => "udp", 58 => "ipv6-icmp", _ => { set_error(11004); return 0 } }; entry(t, n, None) }
+
 unsafe fn protocols(which: *const i32, to: *mut u8, room: *mut u32, two: bool) -> i32 {
     let wanted = |n: i32| { let mut p = which; if p.is_null() { return true } while *p != 0 { if *p == n { return true } p = p.add(1); } false };
     let all: Vec<(u32, u32, u32, u32, &str)> = [(2, 16, 1, 6, "MSAFD Tcpip [TCP/IP]"), (2, 16, 2, 17, "MSAFD Tcpip [UDP/IP]"), (23, 28, 1, 6, "MSAFD Tcpip [TCP/IPv6]"), (23, 28, 2, 17, "MSAFD Tcpip [UDP/IPv6]")].into_iter().filter(|p| wanted(p.3 as i32)).collect();
@@ -291,7 +331,8 @@ win! {
     fn setsockopt(s: Handle, level: i32, name: i32, v: *const u8, n: i32) -> i32 {
         let Some(d) = fd(s) else { return -1 };
         // (only one may have a port: that's how Linux is anyway)
-        if (level, name) == (0xffff, !4) { return 0 }
+        // (0x700b, 0x7010: a connection that AcceptEx or ConnectEx made is like any other: it is)
+        if matches!((level, name), (0xffff, -5 | 0x700b | 0x7010)) { return 0 }
         let Some((l, o)) = setting(level, name) else { set_error(facts::WSAENOPROTOOPT); return -1 };
         let mut b = [0u8; 64];
         let n = (n.max(0) as usize).min(64);
@@ -320,7 +361,7 @@ win! {
         0
     }
     fn ioctlsocket(s: Handle, what: u32, v: *mut u32) -> i32 { let Some(d) = fd(s) else { return -1 }; match what { 0x8004_667e => { let f = libc::fcntl(d, libc::F_GETFL); or_bad(libc::fcntl(d, libc::F_SETFL, if *v != 0 { f | libc::O_NONBLOCK } else { f & !libc::O_NONBLOCK }) as isize) } 0x4004_667f => { let mut n = 0i32; let r = or_bad(libc::ioctl(d, libc::FIONREAD, &mut n) as isize); *v = n as u32; r } _ => { set_error(BAD_ARG); -1 } } }
-    fn WSAIoctl(s: Handle, what: u32, from: *mut u32, n: u32, to: usize, room: u32, got: *mut u32, o: usize, c: usize) -> i32 { if !got.is_null() { *got = 0; } if matches!(what, 0x8004_667e) { return ioctlsocket(s, what, from) } if what == facts::SIO_BASE_HANDLE && to != 0 && room as usize >= if old() { 4 } else { 8 } { if fd(s).is_none() { return -1 } set_long(to, 0, s); if !got.is_null() { *got = if old() { 4 } else { 8 }; } return 0 } set_error(facts::WSAEOPNOTSUPP); -1 }
+    fn WSAIoctl(s: Handle, what: u32, from: *mut u32, n: u32, to: usize, room: u32, got: *mut u32, o: usize, c: usize) -> i32 { if !got.is_null() { *got = 0; } if matches!(what, 0x8004_667e) { return ioctlsocket(s, what, from) } if what == facts::SIO_BASE_HANDLE && to != 0 && room as usize >= if old() { 4 } else { 8 } { if fd(s).is_none() { return -1 } set_long(to, 0, s); if !got.is_null() { *got = if old() { 4 } else { 8 }; } return 0 } if what == 0xc800_0006 && n >= 16 && to != 0 { if let Some(f) = extra(&(from as *const crate::com::Guid).read_unaligned()) { set_long(to, 0, f); if !got.is_null() { *got = if old() { 4 } else { 8 }; } return 0 } set_error(BAD_ARG); return -1 } set_error(facts::WSAEOPNOTSUPP); -1 }
     fn select(n: i32, r: usize, wr: usize, e: usize, t: *const [i32; 2]) -> i32 {
         let all = [(set_of(r), libc::POLLIN | libc::POLLRDHUP), (set_of(wr), libc::POLLOUT), (set_of(e), libc::POLLPRI)];
         let mut p = Vec::new();
@@ -350,6 +391,93 @@ win! {
     fn WSAWaitForMultipleEvents(n: u32, h: *const Handle, every: i32, ms: u32, alert: i32) -> u32 { sync::WaitForMultipleObjectsEx(n, h, every, ms, alert) }
     fn WSAEventSelect(s: Handle, event: Handle, want: u32) -> i32 { look_at(s, event, None, if event == 0 { 0 } else { want }) }
     fn WSAAsyncSelect(s: Handle, h: Handle, m: u32, want: i32) -> i32 { look_at(s, 0, Some((h, m)), want as u32) }
+    // ---- mswsock: connections made and taken in the background
+    fn AcceptEx(s: Handle, into: Handle, b: usize, first: u32, near: u32, far: u32, got: *mut u32, o: *mut later::Over) -> i32 {
+        if fd(s).is_none() || fd(into).is_none() { return 0 }
+        if o.is_null() || near < 32 || far < 32 { set_error(BAD_ARG); return 0 }
+        if !got.is_null() { *got = 0; }
+        let (t, taken) = (k32::get(s), k32::get(into));
+        let Some(Thing::File(f)) = t.as_deref() else { return 0 };
+        let listens = t.clone();
+        let r = later::begin(f, o, move |stop| {
+            let (Some(Thing::File(l)), Some(Thing::File(a))) = (listens.as_deref(), taken.as_deref()) else { return Err(err::HANDLE) };
+            let d = loop {
+                later::until(&l.file, libc::POLLIN, stop)?;
+                let d = libc::accept4(l.file.as_raw_fd(), std::ptr::null_mut(), std::ptr::null_mut(), libc::SOCK_CLOEXEC);
+                if d >= 0 { break d }
+                // (somebody else took it, or they changed their mind)
+                if !matches!(errno(), libc::EAGAIN | libc::EINTR | libc::ECONNABORTED) { return Err(why_not(errno())) }
+            };
+            // (the program's own socket becomes this connection, with how it waits kept)
+            let own = a.file.as_raw_fd();
+            let how = libc::fcntl(own, libc::F_GETFL);
+            libc::dup3(d, own, libc::O_CLOEXEC);
+            libc::close(d);
+            if how & libc::O_NONBLOCK != 0 { libc::fcntl(own, libc::F_SETFL, libc::O_RDWR | libc::O_NONBLOCK); }
+            put_address(own, false, b + first as usize, near);
+            put_address(own, true, b + (first + near) as usize, far);
+            if first == 0 { return Ok(0) }
+            later::until(&a.file, libc::POLLIN, stop)?;
+            let n = libc::recv(own, b as _, first as usize, 0);
+            if n < 0 { Err(why_not(errno())) } else { Ok(n as usize) }
+        });
+        match r { Ok(n) => { if !got.is_null() { *got = n as u32; } 1 } Err(e) => { set_error(e); 0 } }
+    }
+    fn GetAcceptExSockaddrs(b: usize, first: u32, near: u32, far: u32, a: *mut usize, an: *mut i32, c: *mut usize, cn: *mut i32) {
+        let size = |p: usize| if *(p as *const u16) == 23 { 28 } else { 16 };
+        let (x, y) = (b + first as usize, b + (first + near) as usize);
+        (*a, *an, *c, *cn) = (x, size(x), y, size(y));
+    }
+    fn ConnectEx(s: Handle, a: *const u8, n: i32, b: usize, k: u32, sent: *mut u32, o: *mut later::Over) -> i32 {
+        let (Some(_), Some((to, n))) = (fd(s), to_linux(a, n)) else { return 0 };
+        if o.is_null() { set_error(BAD_ARG); return 0 }
+        let t = k32::get(s);
+        let Some(Thing::File(f)) = t.as_deref() else { return 0 };
+        let mine = t.clone();
+        let r = later::begin(f, o, move |stop| {
+            let Some(Thing::File(f)) = mine.as_deref() else { return Err(err::HANDLE) };
+            let d = f.file.as_raw_fd();
+            let how = libc::fcntl(d, libc::F_GETFL);
+            libc::fcntl(d, libc::F_SETFL, how | libc::O_NONBLOCK);
+            let r = (|| {
+                if libc::connect(d, to.as_ptr() as _, n) < 0 {
+                    if errno() != libc::EINPROGRESS { return Err(why_not(errno())) }
+                    later::until(&f.file, libc::POLLOUT, stop)?;
+                    let (mut e, mut z) = (0i32, 4u32);
+                    libc::getsockopt(d, libc::SOL_SOCKET, libc::SO_ERROR, &raw mut e as _, &mut z);
+                    if e != 0 { return Err(why_not(e)) }
+                }
+                if b != 0 && k != 0 { send_all(d, std::slice::from_raw_parts(b as *const u8, k as usize)).map_err(why_not)?; return Ok(k as usize) }
+                Ok(0)
+            })();
+            libc::fcntl(d, libc::F_SETFL, how);
+            r
+        });
+        match r { Ok(n) => { if !sent.is_null() { *sent = n as u32; } 1 } Err(e) => { set_error(e); 0 } }
+    }
+    fn DisconnectEx(s: Handle, o: *mut later::Over, how: u32, zero: u32) -> i32 { let Some(d) = fd(s) else { return 0 }; libc::shutdown(d, libc::SHUT_RDWR); if !o.is_null() { later::done(o, Ok(0), port_of(s)); } 1 }
+    // (the program's file, with what it puts before and behind it: TRANSMIT_FILE_BUFFERS)
+    fn TransmitFile(s: Handle, file: Handle, n: u32, each: u32, o: *mut later::Over, more: usize, how: u32) -> i32 {
+        let Some(d) = fd(s) else { return 0 };
+        let part = |i: usize| if more == 0 || long_at(more, i) == 0 { &[][..] } else { std::slice::from_raw_parts(long_at(more, i) as *const u8, long_at(more, i + 1) as u32 as usize) };
+        let mut all = part(0).len() + part(2).len();
+        let r = (|| {
+            send_all(d, part(0))?;
+            if let Some(Thing::File(f)) = k32::get(file).as_deref() {
+                use std::io::{Read, Seek, SeekFrom};
+                let mut f = &f.file;
+                if !o.is_null() { let _ = f.seek(SeekFrom::Start(later::from(o))); }
+                let (mut left, mut b) = (if n == 0 { u64::MAX } else { n as u64 }, vec![0u8; 1 << 16]);
+                while left > 0 { let k = f.read(&mut b[..left.min(1 << 16) as usize]).map_err(|e| e.raw_os_error().unwrap_or(libc::EIO))?; if k == 0 { break } send_all(d, &b[..k])?; left -= k as u64; all += k; }
+            }
+            send_all(d, part(2))
+        })();
+        match r { Ok(()) => { if !o.is_null() { later::done(o, Ok(all), port_of(s)); } 1 } Err(e) => { set_error(why_not(e)); 0 } }
+    }
+    fn getservbyname(n: *const u8, p: *const u8) -> usize { let e = libc::getservbyname(n as _, p as _); if e.is_null() { set_error(11004); return 0 } service(&*e) }
+    fn getservbyport(n: i32, p: *const u8) -> usize { let e = libc::getservbyport(n, p as _); if e.is_null() { set_error(11004); return 0 } service(&*e) }
+    fn getprotobyname(n: *const u8) -> usize { let t = narrow(n).to_lowercase(); protocol(match t.as_str() { "tcp" => 6, "udp" => 17, "icmp" => 1, "ipv6-icmp" => 58, "ip" => 0, _ => -1 }) }
+    fn getprotobynumber(n: i32) -> usize { protocol(n) }
     // WSAPROTOCOL_INFOW: TCP and UDP, in both kinds of address. (its first number: 0x20000 files and these are the same kind of handle)
     fn WSAEnumProtocolsW(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, true) }
     fn WSAEnumProtocolsA(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, false) }

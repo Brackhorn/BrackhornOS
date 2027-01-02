@@ -188,6 +188,7 @@ pub fn other(n: &str) -> Option<usize> {
         // (these two change when the program changes its surroundings, so they're only filled once)
         "_environ" => { unsafe { let p = word(6) as *mut usize; if *p == 0 && run::ABOUT.get().is_some() { *p = lists().env; } } Some(word(6)) }
         "_wenviron" => { unsafe { let p = word(8) as *mut usize; if *p == 0 && run::ABOUT.get().is_some() { *p = lists().wenv; } } Some(word(8)) }
+        "_pgmptr" | "_wpgmptr" => { let i = (n == "_wpgmptr") as usize; static P: std::sync::OnceLock<[usize; 2]> = std::sync::OnceLock::new(); Some(P.get_or_init(|| { let p = [crate::old::malloc(8), crate::old::malloc(8)]; if run::ABOUT.get().is_some() { unsafe { *(p[0] as *mut u64) = *(lists().argv as *const usize) as u64 & if crate::old::on() { u32::MAX as u64 } else { u64::MAX }; *(p[1] as *mut u64) = *(lists().wargv as *const usize) as u64 & if crate::old::on() { u32::MAX as u64 } else { u64::MAX }; } } p })[i]) }
         "__argc" => Some(if run::ABOUT.get().is_some() { unsafe { __p___argc() } } else { word(7) }),
         "__argv" => { unsafe { *(word(7) as *mut usize) = if run::ABOUT.get().is_some() { lists().argv } else { 0 }; } Some(word(7)) }
         _ => find_many(n),

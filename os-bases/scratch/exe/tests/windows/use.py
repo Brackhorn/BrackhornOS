@@ -117,7 +117,12 @@ class Program:
             with open(f, "w") as o:
                 subprocess.run(["timeout", "60", "gdb", "-batch", "-nx", "-ex", "set width 200", "-ex", "handle SIGSEGV SIG32 SIG33 SIG34 SIG35 SIG36 SIG37 SIG38 SIG39 nostop noprint pass", "-ex", "set env LD_PRELOAD libc_malloc_debug.so.0", "-ex", "set env GLIBC_TUNABLES glibc.malloc.check=3",
                                 "-ex", "run", "-ex", "bt 30", "--args", runner, self.exe, *self.args], stdout=o, stderr=o, stdin=subprocess.DEVNULL, cwd=folder, env={**os.environ, **self.env})
-            print("It fell over:", open(f).read()[-3000:], flush=True)
+            try:
+                r = subprocess.run([runner, self.exe, *self.args], capture_output=True, stdin=subprocess.DEVNULL, timeout=60, cwd=folder, env={**os.environ, **self.env, "BRACKHORN_EXE_TRACE": "1", "LD_PRELOAD": "libc_malloc_debug.so.0", "GLIBC_TUNABLES": "glibc.malloc.check=3"})
+                calls = (r.stdout + r.stderr).decode(errors="replace")[-2200:]
+            except subprocess.TimeoutExpired:
+                calls = "it didn't fall then"
+            print("It fell over:", "\n".join(l for l in open(f).read().splitlines() if l.startswith("#"))[-500:], "\nWhat it asked for last:", calls, flush=True)
 
     def end(self, code=0, wait=5):
         try:

@@ -6,18 +6,19 @@ r=$1; out=$2; here=$(cd "$(dirname "$0")" && pwd); had=/tmp/had2; w=$(mktemp -d 
 export BRACKHORN_SPACE=$w/space
 : > "$out/needs.txt"; : > "$out/wrong.txt"
 get() { [ -s "$had/$1" ] && return 0; curl -fsSL --retry 2 -m 200 -o "$had/$1.part" "$2" && mv "$had/$1.part" "$had/$1" || { echo "- $1 couldn't be had: $2" >> "$out/needs.txt"; return 1; }; }
-needs() { n=$1; shift; for f in "$@"; do $r --can "$f" > can.txt 2>&1 || echo "- $n, $(basename "$f"): $(awk '{if ($1 != d) {printf "%s%s: ", (d ? " | " : ""), $1; d = $1} printf "%s ", $2}' can.txt)"; done >> "$out/needs.txt"; }
+needs() { local n=$1 f; shift; for f in "$@"; do $r --can "$f" > can.txt 2>&1 || echo "- $n, $(basename "$f"): $(awk '{if ($1 != d) {printf "%s%s: ", (d ? " | " : ""), $1; d = $1} printf "%s ", $2}' can.txt)"; done >> "$out/needs.txt"; }
 # try NAME WHAT-IT-SAYS COMMAND…
 try() { t=$1; want=$2; shift 2; in=${IN:-/dev/null}; timeout -k 5 ${T:-60} "$@" > o.txt 2>&1 < "$in"; c=$?; if [ $c = ${OK:-0} ] && tr -d '\r\0' < o.txt | grep -qE -- "$want"; then good="$good $t,"; return 0; fi
   bad="$bad $t"; { echo "== $t ended with $c, not ${OK:-0} with '$want'"; tail -c 1500 o.txt | tr -d '\0'; echo; } >> "$out/wrong.txt"; cp o.txt "$out/$t.txt"
   BRACKHORN_EXE_LOG=1 BRACKHORN_EXE_TRACE=1 timeout -k 5 20 "$@" 2>&1 < "$in" | tail -n 400 | cut -c1-300 | tr -d '\0' > "$out/$t.trace.txt"
+  if grep -q 'stopped working' o.txt && [ -z "$shown" ]; then shown=1; for x in $(grep -o '(0x[0-9a-f]*, in our runner' o.txt | grep -o '0x[0-9a-f]*' | head -2); do echo "-- in our runner: $(addr2line -fCie "${r%% *}" "$x" | tr '\n' ' ')" >> "$out/wrong.txt"; done; echo "-- asked for last: $(tail -n 14 "$out/$t.trace.txt")" >> "$out/wrong.txt"; fi
   if [ $c = 124 ] || [ $c = 137 ]; then timeout -k 1 90 "$@" > /dev/null 2>&1 < "$in" & sleep 12; p=$(pgrep -n -f "$r"); [ -z "$p" ] || { sudo timeout 60 gdb -batch -nx -p $p -ex 'set width 250' -ex 'thread apply all bt 25' 2>&1 | grep -v '^\[New\|^warning\|debuginfod' > "$out/$t.where.txt"; kill -9 $p; }; fi 2>/dev/null
   return 1; }
 
 # ---- Go
 for a in amd64 386; do (cd "$here/go" && GOOS=windows GOARCH=$a go build -o "$w/go-$a.exe" .) > o.txt 2>&1 || { cat o.txt; cp o.txt "$out/go-build.txt"; cat o.txt >> "$out/wrong.txt"; bad="$bad go-build"; continue; }
   needs go go-$a.exe; try go-$a-quick '^quick' $r go-$a.exe quick; T=120 try go-$a 'ALL RIGHT' $r go-$a.exe; OK=2 try go-$a-panics 'as it should' $r go-$a.exe panics; n=0; for i in $(seq 1 20); do timeout 20 $r go-$a.exe quick > /dev/null 2>&1 || n=$((n+1)); done; [ $n = 0 ] || { bad="$bad go-$a-again"; echo "== go-$a quick went wrong $n of 20 times" >> "$out/wrong.txt"; }; done
-if get gh.zip https://github.com/cli/cli/releases/download/v2.63.2/gh_2.63.2_windows_amd64.zip && unzip -qoj $had/gh.zip '*gh.exe'; then needs gh gh.exe; try gh-version '^gh version 2' $r gh.exe --version; OK=4 try gh-not-signed-in 'gh auth login' env -u GH_TOKEN -u GITHUB_TOKEN $r gh.exe repo list; fi
+if get gh.zip https://github.com/cli/cli/releases/download/v2.63.2/gh_2.63.2_windows_amd64.zip && unzip -qoj $had/gh.zip '*gh.exe'; then needs gh gh.exe; try gh-version '^gh version 2' $r gh.exe --version; OK=4 try gh-not-signed-in 'gh auth login' env -u GH_TOKEN -u GITHUB_TOKEN -u GITHUB_ACTIONS -u CI $r gh.exe repo list; fi
 
 # ---- Python
 if get python.zip https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip && mkdir -p py && unzip -qo $had/python.zip -d py; then p="$r py/python.exe"; needs python py/python.exe py/*.pyd

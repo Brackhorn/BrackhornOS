@@ -82,6 +82,10 @@ def ours(bits, dll):
     at = s.c("Program Files (x86)/North Star/Sketcher")
     # (the space as it is before anything)
     s.msiexec("/?")
+    # (the registry is written down once something is in it)
+    with open(f"{work}/seed.bat", "w") as f:
+        f.write("@reg add HKCU\\Software\\Seed /f\r\n@reg add HKLM\\Software\\Seed /f\r\n@reg delete HKCU\\Software\\Seed /f\r\n@reg delete HKLM\\Software\\Seed /f\r\n")
+    s.run(f"{work}/seed.bat")
     empty, blank = s.files(), s.registry()
     n = lambda t: f"{bits} bit: {t}"
     check(n("one that isn't there"), s.msiexec("/x", ONE, "/qn") == 1605, s.last())
@@ -140,7 +144,7 @@ def ours(bits, dll):
     c = s.msiexec(f"/i loose{bits}\\one.msi /qn INSTALLDIR=C:\\Elsewhere")
     check(n("its files beside it, and another folder"), c == 0 and os.path.exists(s.c("Elsewhere/More/extra.txt")) and '"Where"="C:\\\\Elsewhere\\\\"' in s.registry(), (c, s.last()))
     c = s.msiexec(f"/x loose{bits}\\one.msi /passive")
-    check(n("taken off by its file"), c == 0 and not os.path.exists(s.c("Elsewhere")), (c, s.last()))
+    check(n("taken off by its file"), c == 0 and not os.path.exists(s.c("Elsewhere")), (c, [os.path.join(a, x) for a, b, d in os.walk(s.c("Elsewhere")) for x in b + d], s.last()))
 
 
 def compared(name, program, *use, says="", code=0):

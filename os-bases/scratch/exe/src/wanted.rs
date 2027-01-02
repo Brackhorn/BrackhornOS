@@ -130,7 +130,7 @@ win! {
     fn QueryActCtxW(f: u32, h: usize, part: usize, k: u32, to: usize, n: usize, need: *mut usize) -> i32 { let z = 2 * long(); if !need.is_null() { *need = z; } if k != 1 || to == 0 || n < z { set_error(if k != 1 { err::PARAMETER } else { err::ROOM }); return 0 } set_word(to, 0); set_word(to + long(), 0); 1 }
 
     // ---- advapi32, bcrypt
-    fn BCryptOpenAlgorithmProvider(out: *mut usize, n: *const u16, who: *const u16, f: u32) -> i32 { *out = 0; match named_hash(&wide(n)) { Some(k) if f & 8 == 0 => { *out = k as usize; 0 } _ => NO_SUCH } }
+    fn BCryptOpenAlgorithmProvider(out: *mut usize, n: *const u16, who: *const u16, f: u32) -> i32 { *out = 0; match if wide(n) == "RNG" { Some(1) } else { named_hash(&wide(n)) } { Some(k) if f & 8 == 0 => { *out = k as usize; 0 } _ => NO_SUCH } }
     fn BCryptCloseAlgorithmProvider(h: usize, f: u32) -> i32 { 0 }
     fn BCryptGetProperty(h: usize, n: *const u16, to: *mut u32, room: u32, need: *mut u32, f: u32) -> i32 {
         let kind = hashes(|a| a.get(&h).map(|x| x.kind)).unwrap_or(h as u32);
@@ -166,6 +166,24 @@ win! {
 
     fn ProcessIdToSessionId(pid: u32, out: *mut u32) -> i32 { *out = 1; 1 }
     fn SetLocalTime(t: usize) -> i32 { set_error(err::DENIED); 0 }
+    fn GetVolumeInformationByHandleW(h: Handle, name: *mut u16, room: u32, no: *mut u32, longest: *mut u32, flags: *mut u32, kind: *mut u16, room2: u32) -> i32 { let Some(p) = crate::file::with(h, None, |f| Some(f.path.clone())) else { return 0 }; let p = if p.is_dir() { p } else { p.parent().map(PathBuf::from).unwrap_or(p) }; let mut t = w(&path::show(&p)); t.push(0); crate::system::GetVolumeInformationW(t.as_ptr(), name, room, no, longest, flags, kind, room2) }
+    // (one group of processors, one bank of memory: as on nearly every PC)
+    fn GetProcessGroupAffinity(h: Handle, n: *mut u16, to: *mut u16) -> i32 { let had = std::mem::replace(&mut *n, 1); if had < 1 || to.is_null() { set_error(err::ROOM); return 0 } *to = 0; 1 }
+    fn GetActiveProcessorGroupCount() -> u16 { 1 }
+    fn GetMaximumProcessorGroupCount() -> u16 { 1 }
+    fn GetMaximumProcessorCount(g: u16) -> u32 { k32::GetActiveProcessorCount(g) }
+    fn GetNumaProcessorNodeEx(p: usize, n: *mut u16) -> i32 { *n = 0; 1 }
+    fn GetThreadIdealProcessorEx(h: Handle, p: *mut u32) -> i32 { *p = 0; 1 }
+    fn SetThreadIdealProcessorEx(h: Handle, p: *const u32, was: *mut u32) -> i32 { if !was.is_null() { *was = 0; } 1 }
+    fn VirtualAllocExNuma(h: Handle, at: usize, size: usize, how: u32, p: u32, n: u32) -> usize { crate::devices::VirtualAllocEx(h, at, size, how, p) }
+    fn VirtualLock(p: usize, n: usize) -> i32 { (libc::mlock(p as _, n) == 0) as i32 }
+    fn VirtualUnlock(p: usize, n: usize) -> i32 { (libc::munlock(p as _, n) == 0) as i32 }
+    fn GetProcessHeaps(n: u32, to: *mut usize) -> u32 { if n > 0 { *to = k32::HEAP; } 1 }
+    fn GetEnabledXStateFeatures() -> u64 { 3 }
+    fn QueryUnbiasedInterruptTime(t: *mut u64) -> i32 { let mut s: libc::timespec = std::mem::zeroed(); libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut s); *t = s.tv_sec as u64 * 10_000_000 + s.tv_nsec as u64 / 100; 1 }
+    fn CoGetContextToken(out: *mut usize) -> Hr { *out = 1; OK }
+    fn CoRegisterInitializeSpy(p: usize, c: *mut u64) -> Hr { *c = 1; OK }
+    fn CoRevokeInitializeSpy(c: u64) -> Hr { OK }
     fn WerGetFlags(p: Handle, f: *mut u32) -> Hr { *f = 0; OK }
     fn WerSetFlags(f: u32) -> Hr { OK }
     fn CopyFile2(a: *const u16, b: *const u16, p: *const u32) -> Hr { if crate::filing::CopyFileExW(a, b, 0, 0, 0, if p.is_null() { 0 } else { *p.add(1) & 1 }) != 0 { OK } else { bad(0x8007_0000 | last_error() & 0xffff) } }
