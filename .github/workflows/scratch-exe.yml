@@ -380,7 +380,7 @@ jobs:
       - name: Programs
         run: |
           one() { sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}'; }
-          bash os-bases/scratch/exe/tests/people/run.sh $PWD/os-bases/scratch/exe/target/release/brackhorn-exe /tmp/out > /tmp/out/said.txt 2>&1; c=$?
+          bash os-bases/scratch/exe/tests/people/run.sh $PWD/os-bases/scratch/exe/target/release/brackhorn-exe /tmp/out > /tmp/out/said.txt 2>&1 && c=0 || c=$?; cat /tmp/out/said.txt
           echo "::notice title=People's programs::$(tail -n 2 /tmp/out/said.txt | one)"; echo "::notice title=What they still need::$(head -c 3800 /tmp/out/needs.txt | one)"
           [ $c = 0 ] || { echo "::error title=People's programs::$(head -c 3600 /tmp/out/wrong.txt | one)"; exit 1; }
       # Everything said, and the last calls of what went wrong: on a branch of its own, which holds only the newest.
