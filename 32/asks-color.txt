@@ -1,0 +1,3 @@
+hook begins with 1
+color 1 3366cc own cc6633
+ALL RIGHT

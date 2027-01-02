@@ -1,0 +1,2 @@
+asks.exe, line 540: no window named 'Asks'; there are []. Its last words: 'malloc(): invalid size (unsorted)\n'
+asks.exe, line 540: no window named 'Asks'; there are []. Its last words: ''

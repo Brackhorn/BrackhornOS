@@ -1,0 +1,12 @@
+created
+three times
+link more
+choice 202
+open 1
+check 1
+button 101
+second page
+button 7
+destroyed
+task 0 button 7 choice 0 check 0
+ALL RIGHT

@@ -1,0 +1,43 @@
+WRONG line 97: S(month, MCM_SETMAXSELCOUNT, 10, 0) && S(month, MCM_SETSELRANGE, 0, two)
+WRONG line 97: S(month, MCM_GETSELRANGE, 0, two) && two[0].wDay == 12 && two[1].wDay == 15
+the 20th at 608 156
+net 4 c0a80001
+WRONG line 104: S(b, BCM_GETNOTELENGTH, 0, 0) == 44
+checked
+day 2027-02-28 15:07:09
+day 2027-02-14 15:07:09
+day 2027-02-15 15:07:09
+day drops
+day 2027-02-16 15:07:09
+day 2027-02-23 15:07:09
+day shuts
+day drops
+day 2027-03-23 15:07:09
+day 2027-02-23 15:07:09
+day shuts
+hour 2027-01-31 16:07:09
+hour 2027-01-31 16:30:09
+hour 2027-01-31 04:30:09
+hour 2027-01-31 16:30:09
+maybe 2027-01-02 13:31:57
+maybe none
+moved 1/20 to 1/20
+picked 1/20 to 1/20
+moved 1/20 to 1/21
+picked 1/20 to 1/21
+moved 1/20 to 1/22
+picked 1/20 to 1/22
+picked 1/20 to 1/22
+keys 0
+keys 24a
+keys 64a
+part 0 is 192
+net 3 c0a80000
+net 4 c0a80002
+net 4 c0a80019
+net 4 c0a800fa
+net 4 c0a80063
+part 3 is 99
+link 0 book 
+link 1  https://brackhorn.example/fields
+NOT RIGHT

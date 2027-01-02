@@ -1,0 +1,7 @@
+printer Office
+printer Save as PDF
+usual Office
+print 1 on Office, upright, paper 1, pages all 1 to 3, copies 2
+begun yes
+ended 1
+ALL RIGHT
