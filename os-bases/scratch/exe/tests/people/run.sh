@@ -11,7 +11,7 @@ needs() { local n=$1 f; shift; for f in "$@"; do $r --can "$f" > can.txt 2>&1 ||
 try() { t=$1; want=$2; shift 2; in=${IN:-/dev/null}; timeout -k 5 ${T:-60} "$@" > o.txt 2>&1 < "$in"; c=$?; if [ $c = ${OK:-0} ] && tr -d '\r\0' < o.txt | grep -qE -- "$want"; then good="$good $t,"; return 0; fi
   bad="$bad $t"; { echo "== $t ended with $c, not ${OK:-0} with '$want'"; tail -c 1500 o.txt | tr -d '\0'; echo; } >> "$out/wrong.txt"; cp o.txt "$out/$t.txt"
   BRACKHORN_EXE_LOG=1 BRACKHORN_EXE_TRACE=1 timeout -k 5 20 "$@" 2>&1 < "$in" | tail -n 400 | cut -c1-300 | tr -d '\0' > "$out/$t.trace.txt"
-  if grep -q 'stopped working' o.txt && [ -z "$shown" ]; then shown=1; for x in $(grep -o '(0x[0-9a-f]*, in our runner' o.txt | grep -o '0x[0-9a-f]*' | head -2); do echo "-- in our runner: $(addr2line -fCie "${r%% *}" "$x" | tr '\n' ' ')" >> "$out/wrong.txt"; done; echo "-- asked for last: $(tail -n 14 "$out/$t.trace.txt")" >> "$out/wrong.txt"; fi
+  if grep -q 'stopped working' o.txt && ! [[ " $shown " = *" ${t%%-*} "* ]]; then shown="$shown ${t%%-*}"; for x in $(grep -o '(0x[0-9a-f]*, in our runner' o.txt | grep -o '0x[0-9a-f]*' | head -2); do echo "-- in our runner: $(addr2line -fCie "${r%% *}" "$x" | tr '\n' ' ')" >> "$out/wrong.txt"; done; echo "-- asked for last: $(grep -v "Heap[AFRS]\|CriticalSection\|TlsGetValue\|FlsGetValue\|LastError" "$out/$t.trace.txt" | tail -n 16)" >> "$out/wrong.txt"; fi
   if [ $c = 124 ] || [ $c = 137 ]; then timeout -k 1 90 "$@" > /dev/null 2>&1 < "$in" & sleep 12; p=$(pgrep -n -f "$r"); [ -z "$p" ] || { sudo timeout 60 gdb -batch -nx -p $p -ex 'set width 250' -ex 'thread apply all bt 25' 2>&1 | grep -v '^\[New\|^warning\|debuginfod' > "$out/$t.where.txt"; kill -9 $p; }; fi 2>/dev/null
   return 1; }
 

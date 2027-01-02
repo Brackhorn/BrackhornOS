@@ -83,7 +83,7 @@ impl Work {
     fn dir_off(&mut self, d: &str) {
         // (never one of Windows' own, which other programs have as well)
         let low = d.trim_end_matches('\\').to_lowercase();
-        if low.matches('\\').count() < 2 || ["\\start menu", "\\programs", "\\startup", "\\desktop", "\\common files", "\\roaming", "\\local", "\\temp", "\\documents", "\\system32", "\\syswow64", "\\fonts", "\\installer"].iter().any(|e| low.ends_with(e)) { return }
+        if low.matches('\\').count() < 1 || ["c:\\windows", "c:\\users", "c:\\program files", "c:\\program files (x86)", "c:\\programdata"].contains(&low.as_str()) || low.strip_prefix("c:\\users\\").is_some_and(|r| !r.contains('\\')) || ["\\start menu", "\\programs", "\\startup", "\\desktop", "\\common files", "\\roaming", "\\local", "\\temp", "\\documents", "\\system32", "\\syswow64", "\\fonts", "\\installer"].iter().any(|e| low.ends_with(e)) { return }
         let p = path::real(d);
         if fs::remove_dir(&p).is_ok() { self.undo.push(Undo::DirOff(p)); if let Some((up, _)) = d.trim_end_matches('\\').rsplit_once('\\') { self.dir_off(up); } }
     }

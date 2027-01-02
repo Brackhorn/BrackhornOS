@@ -267,6 +267,23 @@ unsafe fn entry(name: &str, number: i32, proto: Option<&str>) -> usize {
 unsafe fn service(e: &libc::servent) -> usize { entry(&narrow(e.s_name as _), e.s_port, Some(&narrow(e.s_proto as _))) }
 unsafe fn protocol(n: i32) -> usize { let t = match n { 0 => "ip", 1 => "icmp", 6 => "tcp", 17 => "udp", 58 => "ipv6-icmp", _ => { set_error(11004); return 0 } }; entry(t, n, None) }
 
+/// "1.2.3.4:80", "[::1%3]:80" or without a port, as an address of Windows'.
+unsafe fn from_words(t: &str, f: i32, to: *mut u8, room: *mut i32) -> i32 {
+    use std::net::{SocketAddr, SocketAddrV6};
+    let bare = t.split('%').next().unwrap_or("");
+    let zone = t.split_once('%').map_or(0, |z| z.1.trim_end_matches(|c: char| !c.is_ascii_digit()).split(']').next().unwrap_or("").parse().unwrap_or(0));
+    let a: Option<SocketAddr> = if f == 2 { t.parse().ok().or_else(|| Some(SocketAddr::new(t.parse().ok()?, 0))) } else { t.parse().ok().or_else(|| Some(SocketAddr::V6(SocketAddrV6::new(bare.trim_start_matches('[').trim_end_matches(']').parse().ok()?, 0, 0, zone)))) };
+    let b = match a {
+        Some(SocketAddr::V4(a)) if f == 2 => [&[2, 0][..], &a.port().to_be_bytes(), &a.ip().octets(), &[0; 8]].concat(),
+        Some(SocketAddr::V6(a)) if f == 23 => [&[23, 0][..], &a.port().to_be_bytes(), &[0; 4], &a.ip().octets(), &a.scope_id().to_le_bytes()].concat(),
+        _ => { set_error(BAD_ARG); return -1 }
+    };
+    let had = std::mem::replace(&mut *room, b.len() as i32);
+    if had < b.len() as i32 { set_error(facts::WSAEFAULT); return -1 }
+    std::ptr::copy_nonoverlapping(b.as_ptr(), to, b.len());
+    0
+}
+
 unsafe fn protocols(which: *const i32, to: *mut u8, room: *mut u32, two: bool) -> i32 {
     let wanted = |n: i32| { let mut p = which; if p.is_null() { return true } while *p != 0 { if *p == n { return true } p = p.add(1); } false };
     let all: Vec<(u32, u32, u32, u32, &str)> = [(2, 16, 1, 6, "MSAFD Tcpip [TCP/IP]"), (2, 16, 2, 17, "MSAFD Tcpip [UDP/IP]"), (23, 28, 1, 6, "MSAFD Tcpip [TCP/IPv6]"), (23, 28, 2, 17, "MSAFD Tcpip [UDP/IPv6]")].into_iter().filter(|p| wanted(p.3 as i32)).collect();
@@ -478,6 +495,8 @@ win! {
     fn getservbyport(n: i32, p: *const u8) -> usize { let e = libc::getservbyport(n, p as _); if e.is_null() { set_error(11004); return 0 } service(&*e) }
     fn getprotobyname(n: *const u8) -> usize { let t = narrow(n).to_lowercase(); protocol(match t.as_str() { "tcp" => 6, "udp" => 17, "icmp" => 1, "ipv6-icmp" => 58, "ip" => 0, _ => -1 }) }
     fn getprotobynumber(n: i32) -> usize { protocol(n) }
+    fn WSAStringToAddressW(t: *const u16, f: i32, i: usize, to: *mut u8, room: *mut i32) -> i32 { from_words(&wide(t), f, to, room) }
+    fn WSAStringToAddressA(t: *const u8, f: i32, i: usize, to: *mut u8, room: *mut i32) -> i32 { from_words(&narrow(t), f, to, room) }
     // WSAPROTOCOL_INFOW: TCP and UDP, in both kinds of address. (its first number: 0x20000 files and these are the same kind of handle)
     fn WSAEnumProtocolsW(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, true) }
     fn WSAEnumProtocolsA(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, false) }

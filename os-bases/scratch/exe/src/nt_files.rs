@@ -46,7 +46,29 @@ fn entry(kind: u32, name: &str, p: &PathBuf) -> Option<Vec<u8>> {
     Some(b)
 }
 
+/// Opens by ntdll's kind of name: a whole one (\\??\\C:\\...), or one inside a folder that's open. `what`: OBJECT_ATTRIBUTES.
+pub unsafe fn opened(to: *mut Handle, access: u32, what: usize, io: usize, attrs: u32, how: u32, options: u32) -> i32 {
+    let (root, name) = (crate::com::word(what + long()), crate::com::word(what + 2 * long()));
+    let n = if name == 0 { String::new() } else { String::from_utf16_lossy(std::slice::from_raw_parts(crate::com::word(name + long()) as *const u16, *(name as *const u16) as usize / 2)) };
+    let n = if root == 0 { match n.strip_prefix("\\??\\").or_else(|| n.strip_prefix("\\DosDevices\\")) { Some(r) => if let Some(r) = r.strip_prefix("UNC\\") { format!("\\\\{r}") } else { r.to_string() }, None => return done(io, 0xc000_003bu32 as i32, 0) } }
+        else { let Some(p) = file::with(root, None, |f| Some(f.path.clone())) else { return done(io, BAD_HANDLE, 0) }; if n.is_empty() { crate::path::show(&p) } else { format!("{}\\{n}", crate::path::show(&p).trim_end_matches('\\')) } };
+    let p = crate::path::real(&n);
+    let was = p.symlink_metadata().is_ok();
+    // (1: a folder is wanted, 0x40: anything but one; 0x200000: a link itself, 0x1000: gone when it's closed)
+    let link = options & 0x20_0000 != 0 && p.symlink_metadata().is_ok_and(|m| m.is_symlink());
+    if was && !link { if options & 1 != 0 && !p.is_dir() { return done(io, 0xc000_0103u32 as i32, 0) } if options & 0x40 != 0 && p.is_dir() { return done(io, 0xc000_00bau32 as i32, 0) } }
+    let how = match how { 0 | 5 => 2, 1 => 3, 2 => 1, 3 => 4, 4 => 5, _ => return done(io, 0xc000_000du32 as i32, 0) };
+    set_error(0);
+    let mut way = how;
+    if options & 1 != 0 && how != 3 { if was { if how == 1 { return done(io, 0xc000_0035u32 as i32, 0) } } else if file::done(&p, fs::create_dir(&p)) == 0 { return done(io, status(), 0) } way = 3; }
+    let h = file::open(&n, access, way, attrs & 0xffff | 0x0200_0000 | options & 0x20_0000 | if options & 0x1000 != 0 { 0x0400_0000 } else { 0 } | if options & 0x30 == 0 { 0x4000_0000 } else { 0 });
+    if h == BAD { return done(io, match status() { 0 => 0xc000_0001u32 as i32, s => s }, 0) }
+    *to = h;
+    done(io, 0, if was { 1 } else { 2 })
+}
+
 win! {
+    fn NtOpenFile(to: *mut Handle, access: u32, what: usize, io: usize, share: u32, options: u32) -> i32 { opened(to, access, what, io, 0, 1, options) }
     fn NtQueryInformationFile(h: Handle, io: usize, to: usize, n: u32, what: u32) -> i32 {
         let Some(basic) = about(h, 0, 40) else { return done(io, BAD_HANDLE, 0) };
         let standard = about(h, 1, 24).unwrap_or_default();

@@ -100,8 +100,7 @@ win! {
         // (OBJECT_ATTRIBUTES: how long, a folder, and the name as a UNICODE_STRING)
         let name = Is(room::get(what + 2 * room::word()), "UNICODE_STRING");
         let t = String::from_utf16_lossy(std::slice::from_raw_parts(name.word("Buffer") as *const u16, name.two("Length") as usize / 2));
-        // (files have their own functions, which go by another way)
-        if !t.get(..NAME.len()).is_some_and(|n| n.eq_ignore_ascii_case(NAME)) { return STATUS_NOT_SUPPORTED as u32 }
+        if !t.get(..NAME.len()).is_some_and(|n| n.eq_ignore_ascii_case(NAME)) { return crate::nt_files::opened(to, access, what, state, attrs, how, options) as u32 }
         let Ok(nothing) = std::fs::File::open("/dev/null") else { return STATUS_NO_MEMORY as u32 };
         *to = k32::add(Thing::File(Open::of(nothing, PathBuf::from(NAME))));
         if state != 0 { *(state as *mut u32) = 0; }

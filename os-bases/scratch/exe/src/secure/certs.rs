@@ -267,6 +267,8 @@ win! {
     fn CertVerifyTimeValidity(at: *const u64, info: usize) -> i32 { let now = if at.is_null() { k32::filetime(SystemTime::now()) } else { at.read_unaligned() }; let i = Is(info, "CERT_INFO"); let t = |p: &str| (i.at(p) as *const u64).read_unaligned(); if now < t("NotBefore") { -1 } else { (now > t("NotAfter")) as i32 } }
     fn CertCompareCertificateName(kind: u32, a: usize, b: usize) -> i32 { let of = |p: usize| { let b = Is(p, "CRYPT_INTEGER_BLOB"); slice(b.word("pbData"), b.four("cbData") as usize) }; (of(a) == of(b)) as i32 }
     fn CertGetEnhancedKeyUsage(c: usize, flags: u32, to: usize, n: *mut u32) -> i32 {
+        // (4: only what somebody set beside it, and nobody sets that here. Python asks so, and takes this for "good for everything")
+        if flags & 4 != 0 { return no(CRYPT_E_NOT_FOUND, 0) }
         let uses = trust::read(der(c)).and_then(|s| s.uses());
         let (w, all) = (room::word(), uses.clone().unwrap_or_default());
         let head = room::long("CTL_USAGE").next_multiple_of(8);

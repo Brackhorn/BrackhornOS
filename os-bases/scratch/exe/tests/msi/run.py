@@ -172,6 +172,13 @@ def compared(name, program, *use, says="", code=0):
     shutil.rmtree(d, ignore_errors=True)
     e = s.c(program)
     c = s.run(e, *use)
+    if c != code:
+        try:
+            t = subprocess.run(["timeout", "15", runner, e, *use], capture_output=True, stdin=subprocess.DEVNULL, env={**os.environ, "BRACKHORN_SPACE": s.at, "BRACKHORN_EXE_TRACE": "1"})
+            lines = [l for l in (t.stdout + t.stderr).decode(errors="replace").splitlines() if not re.search("Heap(Alloc|Free|ReAlloc)|CriticalSection|[TF]lsGetValue|LastError", l)]
+            print(f"{name}: what it asked for last:", " | ".join(l[:150] for l in lines[-25:]), flush=True)
+        except OSError as x:
+            print(x)
     check(f"{name}: {os.path.basename(program)} runs", c == code and re.search(says, s.said), (c, s.last()))
     code_of = re.search(r"UninstallString\"=\"MsiExec.exe /X(\{[^}]*\})", s.registry())
     c = s.msiexec(f"/x {code_of[1]} /qn") if code_of else None
