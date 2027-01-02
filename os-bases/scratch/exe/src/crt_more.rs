@@ -252,7 +252,7 @@ mod rest {
         // (one that holds part of a file is the only one that does, as far as LockFile goes here)
         fn _locking(n: i32, how: i32, size: i32) -> i32 { if crate::fds::_get_osfhandle(n) == -1 { -1 } else { 0 } }
         fn _wgetdcwd(d: i32, p: *mut u16, n: i32) -> *mut u16 { if d == 0 || d == _getdrive() { return _wgetcwd(p, n) } let t = format!("{}:\\", (b'A' + (d.clamp(1, 26) - 1) as u8) as char); if p.is_null() { return given_w(&t) } put(&w(&t), p, n as usize); p }
-        fn _splitpath_s(t: *const u8, d: *mut u8, dn: usize, f: *mut u8, fnn: usize, n: *mut u8, nn: usize, e: *mut u8, en: usize) -> i32 { let p = split_name(&narrow(t)); for (t, to, k) in [(p[0], d, dn), (p[1], f, fnn), (p[2], n, nn), (p[3], e, en)] { if !to.is_null() { if t.len() >= k { return 34 } put(t.as_bytes(), to, k); } } 0 }
+        fn _splitpath_s(t: *const u8, d: *mut u8, dn: usize, f: *mut u8, fnn: usize, n: *mut u8, nn: usize, e: *mut u8, en: usize) -> i32 { let t = narrow(t); let p = split_name(&t); for (t, to, k) in [(p[0], d, dn), (p[1], f, fnn), (p[2], n, nn), (p[3], e, en)] { if !to.is_null() { if t.len() >= k { return 34 } put(t.as_bytes(), to, k); } } 0 }
         fn wcscoll(a: *const u16, b: *const u16) -> i32 { crt::wcscmp(a, b) }
         fn _wcsicoll(a: *const u16, b: *const u16) -> i32 { crt::_wcsicmp(a, b) }
         fn _stricoll(a: *const u8, b: *const u8) -> i32 { crt::_stricmp(a, b) }
