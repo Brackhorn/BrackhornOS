@@ -285,7 +285,7 @@ win! {
     }
     fn PathCreateFromUrlW(t: *const u16, to: *mut u16, n: *mut u32, zero: u32) -> i32 { match from_file_url(&said(t)) { Some(p) => give(&p, to, n), None => 0x8007_0057u32 as i32 } }
     fn UrlCreateFromPathW(t: *const u16, to: *mut u16, n: *mut u32, zero: u32) -> i32 { let t = said(t); if scheme(&t).is_some() { return if give(&t, to, n) == 0 { 1 } else { 0x8000_4003u32 as i32 } } let p = escaped(&t.replace('\\', "/").replace('%', "%25"), 0x0200_0000).replace('#', "%23").replace('?', "%3F"); give(&if p.starts_with("//") { format!("file:{p}") } else { format!("file:///{p}") }, to, n) }
-    fn UrlIsW(t: *const u16, k: u32) -> i32 { let t = said(t); let s = scheme(&t); match k { 0 | 4 => s.is_some(), 1 => s.is_some_and(|s| matches!(s.to_lowercase().as_str(), "mailto" | "about" | "javascript" | "data" | "news")), 3 => s.is_some_and(|s| s.eq_ignore_ascii_case("file")), 5 => t.ends_with('/'), 6 => t.contains('?'), _ => false } as i32 }
+    fn UrlIsW(t: *const u16, k: u32) -> i32 { let t = said(t); let s = scheme(&t); (match k { 0 | 4 => s.is_some(), 1 => s.is_some_and(|s| matches!(s.to_lowercase().as_str(), "mailto" | "about" | "javascript" | "data" | "news")), 3 => s.is_some_and(|s| s.eq_ignore_ascii_case("file")), 5 => t.ends_with('/'), 6 => t.contains('?'), _ => false }) as i32 }
     fn UrlEscapeW(t: *const u16, to: *mut u16, n: *mut u32, f: u32) -> i32 { give(&escaped(&said(t), f), to, n) }
     fn UrlUnescapeW(t: *mut u16, to: *mut u16, n: *mut u32, f: u32) -> i32 { let v = String::from_utf8_lossy(&opened(&said(t))).into_owned(); if f & 0x0010_0000 != 0 { let v = w(&v); put(&v, t, v.len() + 1); return 0 } give(&v, to, n) }
 

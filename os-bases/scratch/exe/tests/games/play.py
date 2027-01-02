@@ -1,6 +1,6 @@
 """Plays real games as a person does, on a desktop without a screen, and pictures them.
 play.py RUNNER HAND FOLDER OUT PART"""
-import array, glob, json, os, statistics, subprocess, sys, time
+import array, glob, json, os, re, statistics, subprocess, sys, time
 
 runner, hand, folder, out, part_of = sys.argv[1:6]
 wrong = []
@@ -54,6 +54,13 @@ class Game:
         if not self.w:
             self.bad("there's no window")
             self.where()
+            for x in re.findall(r"\((0x[0-9a-f]+), in our runner", self.said())[:2]:
+                print("In our runner:", subprocess.run(["addr2line", "-fCie", runner, x], capture_output=True, text=True).stdout.replace("\n", " ")[:600], flush=True)
+            if self.p.poll() == 5:
+                # It stopped in a way we said: what it asked for last.
+                with open(f"{out}/{name}-calls.txt", "w") as f:
+                    r = subprocess.run(["timeout", "60", *([runner] if runner else []), f"{folder}/{exe}", *args], capture_output=True, cwd=os.path.dirname(f"{folder}/{exe}"), env={**os.environ, **env, "BRACKHORN_EXE_TRACE": "1"})
+                    f.write((r.stdout + r.stderr)[-60000:].decode(errors="replace"))
             if (self.p.poll() or 0) < 0:
                 # It crashed: once more, watched.
                 with open(f"{out}/{name}-crash.txt", "w") as f:

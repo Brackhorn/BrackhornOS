@@ -134,7 +134,7 @@ unsafe fn file_name(p: *mut u8, save: bool, two: bool) -> i32 {
 }
 /// One file to write into, asked for the same way.
 pub unsafe fn save_as(owner: usize, title: &str, name: &str, kind: (&str, &str)) -> Option<PathBuf> {
-    let a = Ask { save: true, folder: false, many: false, title: title.into(), name: name.into(), at: None, kinds: vec![(kind.0.into(), vec![kind.1.into()])], kind: 0 };
+    let a = Ask { save: true, folder: false, many: false, title: title.into(), name: name.into(), at: None, kinds: vec![(kind.0.into(), vec![kind.1.into()])], kind: 0, ..Ask::default() };
     let f = ask_for(if owner != 0 { owner } else { user::us(|u| u.active) }, a)?.files.into_iter().next()?;
     Some(if f.extension().is_none() { f.with_extension(kind.1.trim_start_matches("*.")) } else { f })
 }

@@ -14,6 +14,11 @@ static int wrong = 0;
 #define CHECK(x) do { SetLastError(0); if (!(x)) { wrong++; printf("WRONG line %d: %s (error %lu)\n", __LINE__, #x, GetLastError()); } } while (0)
 #define IS(a, b) do { if (wcscmp(a, b)) { wrong++; printf("WRONG line %d: %s is \"%ls\"\n", __LINE__, #a, (wchar_t *)(a)); } } while (0)
 
+#ifdef _WIN64
+static RUNTIME_FUNCTION note;
+static PRUNTIME_FUNCTION CALLBACK asked(DWORD64 pc, void *with) { (*(int *)with)++; return pc == 0x7000000010 ? &note : 0; }
+#endif
+
 int main(void) {
     WCHAR b[MAX_PATH], c[MAX_PATH];
     IS(PathFindExtensionW(L"C:\\a.b\\file.tar.gz"), L".gz"); IS(PathFindExtensionW(L"C:\\a.b\\file"), L""); IS(PathFindFileNameW(L"C:\\x\\y.txt"), L"y.txt");
@@ -51,6 +56,12 @@ int main(void) {
     CHECK(me == 1); CloseHandle(p);
     LPITEMIDLIST i = ILCreateFromPathW(L"C:\\"), j = i ? ILClone(i) : 0; CHECK(i && j && ILIsEqual(i, j) && SHGetPathFromIDListW(j, b)); IS(b, L"C:\\"); ILFree(i); ILFree(j);
     printf("sums, threads, places\n");
+#ifdef _WIN64
+    // (Mono and .NET, whose code is made while they run)
+    DWORD64 base = 0; int times = 0; CHECK(RtlInstallFunctionTableCallback(0x7000000003, 0x7000000000, 0x1000, asked, &times, 0)); CHECK(!RtlInstallFunctionTableCallback(0x7000000000, 0x7000000000, 0x1000, asked, &times, 0));
+    CHECK(RtlLookupFunctionEntry(0x7000000010, &base, 0) == &note && base == 0x7000000000 && times == 1); CHECK(!RtlLookupFunctionEntry(0x7000000020, &base, 0) && times == 2); CHECK(!RtlLookupFunctionEntry(0x7000001000, &base, 0) && times == 2);
+    CHECK(RtlDeleteFunctionTable((PRUNTIME_FUNCTION)0x7000000003) && !RtlLookupFunctionEntry(0x7000000010, &base, 0) && times == 2);
+#endif
     if (wrong) { printf("%d WRONG\n", wrong); return 1; }
     printf("ALL RIGHT\n"); return 78;
 }

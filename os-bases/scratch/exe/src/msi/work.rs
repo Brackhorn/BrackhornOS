@@ -3,8 +3,8 @@
 
 use std::{collections::BTreeMap, fs, io, path::{Path, PathBuf}, sync::atomic::Ordering::SeqCst};
 
-use super::{cab, own::{self, Call}, steps::wide, version, Done, Fail, Session, FAILED, OFF};
-use crate::{file, k32, path, registry::{self, Do}, run, said, user::res};
+use super::{cab, own::{self, Call}, steps::wide, Done, Fail, Session, FAILED, OFF};
+use crate::{file, k32, path, registry::{self, Do}, said, user::res};
 
 #[derive(Clone, PartialEq, Debug)]
 pub enum Op {

@@ -2,7 +2,7 @@
 
 use std::{fs::File, os::unix::fs::FileExt, sync::{Arc, Mutex}};
 
-use crate::{com::{self, bad, long, word, Guid, Hr, ARGUMENT, FAIL, NO, OK, POINTER}, facts::{IID_ISequentialStream, IID_IStream}, k32, path, win::*};
+use crate::{com::{self, bad, long, Hr, ARGUMENT, FAIL, NO, OK, POINTER}, facts::{IID_ISequentialStream, IID_IStream}, k32, path, win::*};
 
 const WRONG_WAY: Hr = bad(0x8003_0001);
 const NO_FILE: Hr = bad(0x8003_0002);

@@ -3,7 +3,7 @@
 
 use std::{collections::HashMap, path::PathBuf, sync::{atomic::{AtomicUsize, Ordering::SeqCst}, Mutex}};
 
-use crate::{com::{bad, long, set_word, word, Hr, NOT_DONE, OK}, facts, gdi::region::Rect, k32, links, path, pe, registry, user::{self, input, look}, win::*};
+use crate::{com::{bad, long, set_word, word, Hr, OK}, facts, gdi::region::Rect, k32, links, path, registry, user::{self, input, look}, win::*};
 
 // ---- hashes (the old CryptoAPI, and bcrypt's)
 fn md5(b: &[u8]) -> [u8; 16] {
