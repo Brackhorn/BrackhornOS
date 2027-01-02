@@ -123,7 +123,7 @@ mod tests {
             assert_eq!(ask!(s, 5, (i64, u32, usize) -> Hr, -1, 0, 0), WRONG_WAY);
             let (mut c, mut h) = (0usize, 0);
             assert_eq!((ask!(s, 13, (*mut usize) -> Hr, &mut c), GetHGlobalFromStream(c, &mut h)), (OK, OK));
-            assert!(h != 0 && word(s) != 0);
+            assert!(h != 0 && com::word(s) != 0);
             assert_eq!((ask!(s, 2, () -> u32,), ask!(c, 2, () -> u32,)), (0, 0));
         }
     }

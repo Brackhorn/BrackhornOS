@@ -268,5 +268,5 @@ mod tests {
         ] { assert_eq!(changed(had, v, off, new), r, "{had:?} {v:?} {off}"); }
     }
     #[test]
-    fn versions_of_files() { assert!(version_said("24.9.0.0") == Some(24 << 48 | 9 << 32) && version_said("1033").is_some() && version_said("other_file").is_none() && version("1.2") == [1, 2, 0]); }
+    fn versions_of_files() { assert!(version_said("24.9.0.0") == Some(24 << 48 | 9 << 32) && version_said("1033").is_some() && version_said("other_file").is_none() && super::super::version("1.2") == [1, 2, 0]); }
 }
