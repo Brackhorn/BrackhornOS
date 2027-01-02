@@ -1,0 +1,31 @@
+ready
+pressed 0
+enter files may 3 keys 1
+over, where the mouse is
+drop, keys 0
+file C:\dragged é.txt with dragged
+dragged 40100 effect 1, looked 1, asked 1, button 0
+pressed 1
+enter text may 3 keys 1
+over, where the mouse is
+drop, keys 0
+text Dragged text, café^$and its second line
+dragged 40100 effect 2, looked 1, asked 1, button 0
+pressed 2
+enter ours may 4 keys 1
+over, where the mouse is
+drop, keys 0
+note ours alone
+dragged 40100 effect 4, looked 1, asked 1, button 0
+pressed 0
+enter files may 3 keys 1
+leave
+dragged 40100 effect 1, looked 1, asked 1, button 0
+message with 1, in the field
+file C:\dragged é.txt with dragged
+pressed 0
+enter files may 3 keys 1
+over, where the mouse is
+leave
+dragged 40101 effect 0, looked 1, asked 0, button 0
+revoked 0 80040100

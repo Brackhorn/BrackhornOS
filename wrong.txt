@@ -1,0 +1,2 @@
+asks.exe, line 547: no window named 'Asks'; there are []. Its last words: ''
+asks.exe, line 547: no window named 'Asks'; there are []. Its last words: 'malloc(): unaligned fastbin chunk detected\n'

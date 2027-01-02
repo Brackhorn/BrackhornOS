@@ -1,0 +1,2 @@
+font 1 Liberation Sans -24 weight 700 italic 1 under 1 size 180 type 2300 color 008000
+ALL RIGHT

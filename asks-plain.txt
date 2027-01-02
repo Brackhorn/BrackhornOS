@@ -1,0 +1,2 @@
+plain 0 button 6
+ALL RIGHT

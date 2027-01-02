@@ -1,0 +1,6 @@
+printer Save as PDF
+usual Save as PDF
+print 1 on Save as PDF, sideways, paper 1, pages from 2 to 5, copies 1
+begun yes
+ended 1
+ALL RIGHT
