@@ -1,0 +1,65 @@
+Doom, Direct3D 9 by DXVK, here by comm,dso
+    22.13%  llvmpipe-0     [JIT] tid 20635            
+    22.10%  llvmpipe-1     [JIT] tid 20635            
+    21.11%  llvmpipe-2     [JIT] tid 20635            
+    21.02%  llvmpipe-3     [JIT] tid 20635            
+     1.83%  brackhorn-exe  [JIT] tid 20635            
+     1.80%  llvmpipe-0     libvulkan_lvp.so           
+     1.77%  llvmpipe-1     libvulkan_lvp.so           
+     1.71%  llvmpipe-3     libvulkan_lvp.so           
+     1.62%  llvmpipe-2     libvulkan_lvp.so           
+     1.13%  brackhorn-exe  [kernel.kallsyms]          
+     0.81%  brackhorn-exe  libvulkan_lvp.so           
+     0.60%  brackhorn-exe  libc.so.6                  
+     0.51%  llvmpipe-3     [kernel.kallsyms]          
+     0.43%  llvmpipe-2     [kernel.kallsyms]          
+     0.41%  llvmpipe-1     [kernel.kallsyms]          
+     0.40%  llvmpipe-0     [kernel.kallsyms]          
+9C7D683E3C50}
+winevulkan.dll isn't here
+wineopenxr.dll isn't here
+DEHACKED:549: warning: Cheat sequence longer than supported by Vanilla dehacked
+warn:  DXVK: No state cache file found
+timed 7117 gametics in 1413 realtics (176.288040 fps)
+
+nobody has the class {529A9E6B-6587-4F23-AB9E-9C7D683E3C50}
+
+
+Doom, Direct3D 9 by DXVK, here by dso,sym
+     5.78%  [JIT] tid 20635              [.] 0x00007f2affb0b2a2
+     4.31%  [JIT] tid 20635              [.] 0x00007f2affaf514f
+     4.26%  [JIT] tid 20635              [.] 0x00007f2affaf70c1
+     3.57%  [JIT] tid 20635              [.] 0x00007f2affaebab7
+     2.56%  [JIT] tid 20635              [.] 0x00007f2affaf515d
+     2.41%  libvulkan_lvp.so             [.] 0x00000000001bda3a
+     2.30%  [JIT] tid 20635              [.] 0x00007f2affaf5184
+     2.07%  [JIT] tid 20635              [.] 0x00007f2affaf517a
+     1.87%  [JIT] tid 20635              [.] 0x00007f2affaeb770
+     1.21%  [JIT] tid 20635              [.] [chocolate-doom.exe] 
+     1.00%  [kernel.kallsyms]            [k] _raw_spin_unlock_irqrestore
+     0.90%  [JIT] tid 20635              [.] 0x00007f2affaeba42
+     0.89%  [kernel.kallsyms]            [k] finish_task_switch.isra.0
+     0.84%  [JIT] tid 20635              [.] 0x00007f2affaebb62
+     0.81%  [JIT] tid 20635              [.] 0x00007f2affaeb971
+     0.76%  [JIT] tid 20635              [.] 0x00007f2affb118d9
+     0.75%  [JIT] tid 20635              [.] 0x00007f2affb117cf
+     0.67%  [JIT] tid 20635              [.] 0x00007f2affb11ad9
+     0.67%  [JIT] tid 20635              [.] 0x00007f2affb0b2e3
+     0.63%  [JIT] tid 20635              [.] 0x00007f2affaf52a8
+     0.62%  [JIT] tid 20635              [.] 0x00007f2affaf711a
+     0.53%  [JIT] tid 20635              [.] 0x00007f2affaeb784
+     0.51%  [JIT] tid 20635              [.] 0x00007f2affaeb7be
+     0.50%  [JIT] tid 20635              [.] 0x00007f2affaeba46
+     0.43%  [JIT] tid 20635              [.] 0x00007f2affaebb6c
+     0.41%  [JIT] tid 20635              [.] 0x00007f2affaeb90c
+     0.40%  [JIT] tid 20635              [.] 0x00007f2affaeb755
+9C7D683E3C50}
+winevulkan.dll isn't here
+wineopenxr.dll isn't here
+DEHACKED:549: warning: Cheat sequence longer than supported by Vanilla dehacked
+warn:  DXVK: No state cache file found
+timed 7117 gametics in 1413 realtics (176.288040 fps)
+
+nobody has the class {529A9E6B-6587-4F23-AB9E-9C7D683E3C50}
+
+

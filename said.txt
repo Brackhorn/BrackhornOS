@@ -1,0 +1,46 @@
+TIMED Doom, opengl, here, a picture: 3.364 ms in the middle of 3, the best 3.356, half of them between 3.356 and 3.416
+TIMED Doom, opengl, here, of it the processor's work: 10.244 ms in the middle of 3, the best 10.235, half of them between 10.235 and 10.282
+TIMED Doom, opengl, Linux, a picture: 3.388 ms in the middle of 3, the best 3.332, half of them between 3.332 and 3.396
+TIMED Doom, opengl, Linux, of it the processor's work: 10.256 ms in the middle of 3, the best 10.228, half of them between 10.228 and 10.281
+TIMED Doom, software, here, a picture: 0.823 ms in the middle of 3, the best 0.823, half of them between 0.823 and 0.827
+TIMED Doom, software, here, of it the processor's work: 0.697 ms in the middle of 3, the best 0.694, half of them between 0.694 and 0.700
+TIMED Doom, software, Linux, a picture: 3.396 ms in the middle of 3, the best 3.348, half of them between 3.348 and 3.416
+TIMED Doom, software, Linux, of it the processor's work: 10.260 ms in the middle of 3, the best 10.219, half of them between 10.219 and 10.289
+TIMED Doom, Direct3D 9 by DXVK, here, a picture: 5.564 ms in the middle of 3, the best 5.500, half of them between 5.500 and 5.572
+TIMED Doom, Direct3D 9 by DXVK, here, of it the processor's work: 18.110 ms in the middle of 3, the best 18.009, half of them between 18.009 and 18.169
+TIMED Doom, opengl, here in 32 bit, a picture: 3.436 ms in the middle of 3, the best 3.392, half of them between 3.392 and 3.440
+TIMED Doom, opengl, here in 32 bit, of it the processor's work: 10.379 ms in the middle of 3, the best 10.363, half of them between 10.363 and 10.416
+TIMED Doom, software, here in 32 bit, a picture: 1.020 ms in the middle of 3, the best 1.020, half of them between 1.020 and 1.032
+TIMED Doom, software, here in 32 bit, of it the processor's work: 0.899 ms in the middle of 3, the best 0.898, half of them between 0.898 and 0.908
+TIMED Doom, Direct3D 9 by DXVK, here in 32 bit, a picture: 5.693 ms in the middle of 3, the best 5.576, half of them between 5.576 and 5.697
+TIMED Doom, Direct3D 9 by DXVK, here in 32 bit, of it the processor's work: 18.438 ms in the middle of 3, the best 18.228, half of them between 18.228 and 18.443
+TIMED only pictures, DXVK, here, a picture: 4.377 ms in the middle of 3, the best 4.323, half of them between 4.323 and 4.416
+TIMED only pictures, DXVK, here, of it the processor's work: 15.170 ms in the middle of 3, the best 14.915, half of them between 14.915 and 15.255
+TIMED only pictures, DXVK, Linux, a picture: 4.405 ms in the middle of 3, the best 4.353, half of them between 4.353 and 4.406
+TIMED only pictures, DXVK, Linux, of it the processor's work: 15.220 ms in the middle of 3, the best 15.062, half of them between 15.062 and 15.262
+TIMED only pictures, DXVK, here in 32 bit, a picture: 4.394 ms in the middle of 3, the best 4.380, half of them between 4.380 and 4.445
+TIMED only pictures, DXVK, here in 32 bit, of it the processor's work: 15.195 ms in the middle of 3, the best 15.155, half of them between 15.155 and 15.330
+TIMED 5000 draws, DXVK, here, a picture: 104.756 ms in the middle of 3, the best 103.814, half of them between 103.814 and 105.020
+TIMED 5000 draws, DXVK, here, of it the processor's work: 122.500 ms in the middle of 3, the best 121.625, half of them between 121.625 and 123.625
+TIMED 5000 draws, DXVK, Linux, a picture: 98.315 ms in the middle of 3, the best 96.913, half of them between 96.913 and 111.940
+TIMED 5000 draws, DXVK, Linux, of it the processor's work: 115.807 ms in the middle of 3, the best 114.736, half of them between 114.736 and 129.637
+TIMED 5000 draws, DXVK, here in 32 bit, a picture: 52.838 ms in the middle of 3, the best 52.838, half of them between 52.838 and 52.973
+TIMED 5000 draws, DXVK, here in 32 bit, of it the processor's work: 74.375 ms in the middle of 3, the best 74.375, half of them between 74.375 and 74.625
+TIMED 5000 draws outside, DXVK, here, a picture: 11.239 ms in the middle of 21, the best 10.754, half of them between 11.051 and 11.399
+TIMED 5000 draws outside, DXVK, here, of it the processor's work: 23.533 ms in the middle of 21, the best 22.933, half of them between 23.133 and 23.833
+TIMED 5000 draws outside, DXVK, Linux, a picture: 11.094 ms in the middle of 21, the best 10.545, half of them between 10.882 and 11.362
+TIMED 5000 draws outside, DXVK, Linux, of it the processor's work: 23.618 ms in the middle of 21, the best 22.163, half of them between 22.928 and 24.123
+TIMED 5000 draws outside, DXVK, here in 32 bit, a picture: 14.253 ms in the middle of 21, the best 13.576, half of them between 14.055 and 14.376
+TIMED 5000 draws outside, DXVK, here in 32 bit, of it the processor's work: 32.167 ms in the middle of 21, the best 30.767, half of them between 31.767 and 32.367
+BESIDE LINUX 5000 draws outside, here, a picture: 0.996 times Linux' in the middle of 21 pairs, half of them between 0.972 and 1.029
+BESIDE LINUX 5000 draws outside, here, the processor's work: 0.986 times Linux' in the middle of 21 pairs, half of them between 0.974 and 1.040
+BESIDE LINUX 5000 draws outside, here in 32 bit, a picture: 1.267 times Linux' in the middle of 21 pairs, half of them between 1.236 and 1.303
+BESIDE LINUX 5000 draws outside, here in 32 bit, the processor's work: 1.360 times Linux' in the middle of 21 pairs, half of them between 1.329 and 1.394
+COUNTED 3315835 calls of 309 functions: memcpy 953065, AcquireSRWLockExclusive 430302, ReleaseSRWLockExclusive 430296, toupper 172127, _strnicmp 145007, strcmp 125020, WakeAllConditionVariable 85882, GetCurrentThreadId 85682, memset 84489, QueryPerformanceCounter 83397, vkCmdPipelineBarrier2 64413, SleepConditionVariableSRW 37837, memmove 34055, memcmp 31234, WakeConditionVariable 28639, vkCmdSetViewportWithCount 28626, vkCmdSetScissorWithCount 28626, vkCmdEndRendering 28626, vkCmdBeginRendering 28626, malloc 26330, free 25817, vkBeginCommandBuffer 21476, vkEndCommandBuffer 21475, vkQueueSubmit2 21472, vkUpdateDescriptorSets 21469, vkCmdPushConstants 21469, vkCmdDraw 21469, vkCmdBindPipeline 21469, vkCmdBindDescriptorSets 21469, vkWaitSemaphores 14314, vkResetCommandPool 14313, vkCmdSetFrontFace 14312, vkCmdSetCullMode 14312, vkCmdBindVertexBuffers2 14312, PeekMessageW 14240, GetTickCount 14240, strlen 12346, strncpy 7437, GetClientRect 7173, vkQueuePresentKHR 7157, vkCmdCopyBufferToImage2 7157, vkAcquireNextImageKHR 7157, vkWaitForFences 7152, vkResetFences 7152, strchr 5206, isspace 4027, _stricmp 2135, fseek 2116, fread 2114, strxfrm 1753, Sleep 1026, ___lc_codepage_func 768, MultiByteToWideChar 574, putchar 319, calloc 275, WideCharToMultiByte 264, vkGetDeviceProcAddr 228, __stdio_common_vsprintf 170, MapVirtualKeyW 117, strstr 111
+OURS Doom, Direct3D 9 by DXVK, here: 0.05% of the processor's time is in our own code. brackhorn-exe [.] brackhorn_exe::sync::SleepConditionVariableSRW 0.02%, brackhorn-exe [.] brackhorn_exe::vulkan::outgrown 0.01%, brackhorn-exe [.] brackhorn_exe::user::desk::run 0.01%, brackhorn-exe [.] brackhorn_exe::sync::AcquireSRWLockExclusive 0.01%, brackhorn-exe [.] wayland_sys::client::wayland_client_handle 0.0%
+OURS Doom, Direct3D 9 by DXVK, here in 32 bit: 0.27% of the processor's time is in our own code. [JIT] tid 20738 [.] [ours] in 32 bit 0.17%, brackhorn-exe [.] brackhorn_exe::vulkan::small::widen_one 0.03%, brackhorn-exe [.] brackhorn_exe::vulkan::small::go 0.02%, brackhorn-exe [.] brackhorn_exe::sync::SleepConditionVariableSRW 0.02%, brackhorn-exe [.] brackhorn_exe::user::desk::run 0.01%
+OURS 5000 draws, DXVK, here: 0.41% of the processor's time is in our own code. brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdBindDescriptorSets 0.2%, brackhorn-exe [.] brackhorn_exe::sync::ReleaseSRWLockExclusive 0.06%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdDraw 0.04%, brackhorn-exe [.] brackhorn_exe::sync::AcquireSRWLockExclusive 0.02%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkUpdateDescriptorSets 0.01%
+OURS 5000 draws, DXVK, here in 32 bit: 4.47% of the processor's time is in our own code. [JIT] tid 20847 [.] [ours] in 32 bit 4.14%, brackhorn-exe [.] brackhorn_exe::vulkan::small::go 0.05%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdBindDescriptorSets 0.05%, brackhorn-exe [.] brackhorn_exe::old::go 0.05%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkUpdateDescriptorSetWithTemplate 0.04%
+OURS 5000 draws outside, DXVK, here: 1.91% of the processor's time is in our own code. brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdBindDescriptorSets 1.43%, brackhorn-exe [.] brackhorn_exe::sync::ReleaseSRWLockExclusive 0.18%, brackhorn-exe [.] brackhorn_exe::sync::AcquireSRWLockExclusive 0.07%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkAllocateDescriptorSets 0.03%, brackhorn-exe [.] wayland_sys::client::wayland_client_handle 0.02%
+OURS 5000 draws outside, DXVK, here in 32 bit: 10.12% of the processor's time is in our own code. [JIT] tid 20949 [.] [ours] in 32 bit 9.45%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdDraw 0.1%, brackhorn-exe [.] brackhorn_exe::vulkan::small::go 0.08%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkUpdateDescriptorSetWithTemplate 0.08%, brackhorn-exe [.] brackhorn_exe::vulkan::calls::turned::vkCmdBindDescriptorSets 0.08%
+ALL RIGHT

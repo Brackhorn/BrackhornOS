@@ -1,0 +1,63 @@
+5000 draws outside, DXVK, Linux by comm,dso
+    28.17%  pictures-linux  libvulkan_lvp.so           
+    12.09%  dxvk-cs         libvulkan_lvp.so           
+     7.52%  llvmpipe-3      [JIT] tid 20920            
+     7.33%  llvmpipe-2      [JIT] tid 20920            
+     7.25%  llvmpipe-1      [JIT] tid 20920            
+     6.61%  llvmpipe-0      [JIT] tid 20920            
+     4.33%  dxvk-cs         [kernel.kallsyms]          
+     4.16%  dxvk-cs         libc.so.6                  
+     3.54%  dxvk-cs         libdxvk_d3d9.so.0.20503    
+     3.52%  pictures-linux  [JIT] tid 20920            
+     2.78%  pictures-linux  libdxvk_d3d9.so.0.20503    
+     2.49%  pictures-linux  libc.so.6                  
+     2.07%  dxvk-queue      libc.so.6                  
+     1.77%  dxvk-queue      libvulkan_lvp.so           
+     0.86%  llvmpipe-3      libvulkan_lvp.so           
+     0.86%  pictures-linux  [kernel.kallsyms]          
+     0.83%  llvmpipe-0      libvulkan_lvp.so           
+     0.74%  llvmpipe-2      libvulkan_lvp.so           
+     0.68%  llvmpipe-1      libvulkan_lvp.so           
+     0.61%  dxvk-queue      libdxvk_d3d9.so.0.20503    
+warn:  DXVK: No state cache file found
+
+
+5000 draws outside, DXVK, Linux by dso,sym
+     6.83%  [JIT] tid 20920              [.] 0x00007fee293372a2
+     6.22%  libvulkan_lvp.so             [.] 0x00000000000e9b90
+     3.49%  libc.so.6                    [.] _int_malloc
+     2.71%  libvulkan_lvp.so             [.] 0x00000000003c5cf3
+     2.24%  libvulkan_lvp.so             [.] 0x00000000000f1402
+     1.76%  libvulkan_lvp.so             [.] 0x000000000038effb
+     1.71%  [JIT] tid 20920              [.] 0x00007fee4c35b8e6
+     1.67%  libvulkan_lvp.so             [.] 0x00000000001bda3a
+     1.47%  libvulkan_lvp.so             [.] 0x00000000000f19d9
+     1.31%  libvulkan_lvp.so             [.] 0x00000000000f422a
+     1.15%  libvulkan_lvp.so             [.] 0x0000000000079d2c
+     1.05%  libc.so.6                    [.] cfree@GLIBC_2.2.5
+     1.05%  libvulkan_lvp.so             [.] 0x00000000000f132a
+     1.03%  libc.so.6                    [.] _int_free
+     1.02%  libvulkan_lvp.so             [.] 0x00000000003b7002
+     0.96%  libc.so.6                    [.] malloc
+     0.91%  libvulkan_lvp.so             [.] 0x00000000003c5634
+     0.80%  libvulkan_lvp.so             [.] 0x00000000000f13ed
+     0.75%  libvulkan_lvp.so             [.] 0x000000000009e7f8
+     0.69%  libvulkan_lvp.so             [.] 0x000000000009d53d
+     0.68%  [JIT] tid 20920              [.] 0x00007fee294edad9
+     0.67%  libc.so.6                    [.] pthread_mutex_lock@@GLIBC_2.2.5
+     0.66%  libvulkan_lvp.so             [.] 0x000000000038b886
+     0.65%  [kernel.kallsyms]            [k] _raw_spin_unlock_irqrestore
+     0.64%  libdxvk_d3d9.so.0.20503      [.] 0x000000000010d9b2
+     0.64%  libvulkan_lvp.so             [.] 0x00000000003c5cf6
+     0.60%  libvulkan_lvp.so             [.] 0x0000000000091f94
+     0.59%  libc.so.6                    [.] pthread_mutex_unlock@@GLIBC_2.2.5
+     0.56%  [JIT] tid 20920              [.] 0x00007fee293372e3
+     0.56%  [JIT] tid 20920              [.] 0x00007fee294ed8d9
+     0.53%  libvulkan_lvp.so             [.] 0x00000000000e9bbe
+     0.51%  [JIT] tid 20920              [.] 0x00007fee294ed7cf
+     0.46%  libvulkan_lvp.so             [.] 0x00000000003c5625
+     0.45%  libvulkan_lvp.so             [.] 0x00000000001ef6a9
+     0.43%  [kernel.kallsyms]            [k] do_user_addr_fault
+warn:  DXVK: No state cache file found
+
+
