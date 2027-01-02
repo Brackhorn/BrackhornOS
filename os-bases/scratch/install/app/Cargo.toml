@@ -1,0 +1,30 @@
+# The installer: what the USB stick opens with. The install itself is hearth-install (init/src/install.rs).
+[package]
+name = "hearth-install-app"
+version = "0.0.0"  # the owner picks version numbers; this one isn't shipped
+edition = "2021"
+description = "Install Brackhorn"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[dependencies]
+hearth-ui = { path = "../../../../hosts/hearth-ui" }
+iced = { version = "0.14", default-features = false, features = ["wgpu", "tiny-skia", "wayland", "x11", "canvas", "crisp", "smol", "advanced", "image"] }
+serde_json = "1"
+futures = "0.3"
+libc = "0.2"
+
+# (the tests lay the pages out and use them without a screen)
+[dev-dependencies]
+iced_runtime = "0.14"
+
+[patch.crates-io]
+softbuffer = { path = "../../../../hosts/hearth-ui/vendor/softbuffer" }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
+panic = "abort"
