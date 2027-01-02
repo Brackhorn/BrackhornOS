@@ -1,0 +1,35 @@
+[package]
+name = "brackhorn-exe"
+version = "0.0.0"  # the owner picks version numbers
+description = "Runs Windows programs on Brackhorn: our own layer, in Rust"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+publish = false
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki = { package = "rustls-webpki", version = "0.103", default-features = false, features = ["ring", "std"] }
+ring = "0.17"
+flate2 = "1"
+ab_glyph = "0.2"
+ab_glyph_rasterizer = "0.1"
+fontdb = "0.23"
+png = "0.17"
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-backend = { version = "0.3", features = ["client_system", "dlopen"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
+xkbcommon = { version = "0.8", features = ["wayland"] }
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+
+# A mouse and a keyboard for the tests (examples/hand.rs).
+[dev-dependencies]
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
