@@ -1,0 +1,3 @@
+Mono path[0] = 'Z:/tmp/games/unity/DaggerfallUnity_Data/Managed'
+Mono config path = 'Z:/tmp/games/unity/MonoBleedingEdge/etc'
+DaggerfallUnity.exe asked for something our runner doesn't have yet: RtlInstallFunctionTableCallback (KERNEL32.dll)

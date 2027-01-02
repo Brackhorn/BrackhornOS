@@ -1,0 +1,197 @@
+total 111160
+-rw-r--r-- 1 runner runner 104473088 Jan  2 14:48 shooter.exe
+-rw-r--r-- 1 runner runner   9348884 Jan  2 14:48 shooter.pck
+taisei.exe needs: everything: it 
+shooter.exe needs: dxgi: CreateDXGIFactory1  | iphlpapi: GetAdaptersAddresses GetBestInterfaceEx  | kernel32: TerminateThread  | shell32: SHCreateItemFromParsingName  | shlwapi: QISearch SHStrDupW  | uiautomationcore: UiaRaiseAutomationPropertyChangedEvent 
+DaggerfallUnity.exe needs: kernel32: ChangeTimerQueueTimer CreateTimerQueue CreateTimerQueueTimer DeleteTimerQueueTimer RegisterWaitForSingleObject Thread32First Thread32Next UnregisterWait UnregisterWaitEx  | shlwapi: PathCanonicalizeW SHDeleteKeyW  | user32: GetUserObjectInformationA  | ws2_32: #53 
+UnityCrashHandler64.exe needs: kernel32: ChangeTimerQueueTimer CreateTimerQueue CreateTimerQueueTimer DeleteTimerQueueTimer RegisterWaitForSingleObject TerminateThread Thread32First Thread32Next UnregisterWait UnregisterWaitEx 
+UnityPlayer.dll needs: kernel32: ChangeTimerQueueTimer CreateTimerQueue CreateTimerQueueTimer DeleteTimerQueueTimer RegisterWaitForSingleObject Thread32First Thread32Next UnregisterWait UnregisterWaitEx  | shlwapi: PathCanonicalizeW SHDeleteKeyW  | user32: GetUserObjectInformationA  | ws2_32: #53 
+MonoPosixHelper.dll needs: everything: it 
+mono-2.0-bdwgc.dll needs: kernel32: RtlInstallFunctionTableCallback  | oleaut32: #148  | ws2_32: #53 
+jumpy.exe needs: iphlpapi: CancelMibChangeNotify2 FreeMibTable GetAdaptersAddresses GetIfEntry2 GetIfTable2 Icmp6CreateFile Icmp6SendEcho2 IcmpCloseHandle IcmpCreateFile IcmpSendEcho2 NotifyRouteChange2 NotifyUnicastIpAddressChange SendARP  | uiautomationcore: UiaRaiseAutomationPropertyChangedEvent 
+doom-direct3d11: the mouse turns the player (0.168 of the picture)
+doom-direct3d11: sound for 12.6 s of 13.5, 0.32 at the loudest
+PLAYS NOW doom_d3d11
+doom-direct3d12: the mouse turns the player (0.168 of the picture)
+doom-direct3d12: sound for 13.2 s of 13.6, 0.33 at the loudest
+PLAYS NOW doom_d3d12
+taisei: 1280x800, 30209 colors
+taisei: menu, 0.813 of the picture is another one
+taisei: one, 0.765 of the picture is another one
+taisei: two, 0.072 of the picture is another one
+taisei: three, 0.061 of the picture is another one
+taisei: four, 0.014 of the picture is another one
+taisei: five, 0.064 of the picture is another one
+taisei: shooting, 0.027 of the picture is another one
+taisei: more, 0.040 of the picture is another one
+taisei: end, 0.019 of the picture is another one
+taisei: sound for 27.4 s of 29.1, 0.83 at the loudest
+PLAYS NOW taisei
+godot-vulkan: 640x360, 75 colors
+godot-vulkan: walked, 0.000 of the picture is another one
+WRONG godot-vulkan: walked: only 0.000 of the picture is another one. Ended: None. Its last words: Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+Failed to enable screen_keep_on.
+wintab32.dll isn't here
+Vulkan 1.4.318 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+cfgmgr32.dll isn't here
+
+godot-vulkan: turned, 0.999 of the picture is another one
+godot-vulkan: back, 0.000 of the picture is another one
+WRONG godot-vulkan: back: only 0.000 of the picture is another one. Ended: None. Its last words: Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+Failed to enable screen_keep_on.
+wintab32.dll isn't here
+Vulkan 1.4.318 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+
+godot-vulkan: shot, 0.517 of the picture is another one
+godot-vulkan: jumped, 0.400 of the picture is another one
+godot-vulkan: end, 0.450 of the picture is another one
+godot-vulkan: sound for 0.8 s of 7.1, 0.35 at the loudest
+WRONG godot-vulkan: nothing was heard. Ended: -15. Its last words: Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+Failed to enable screen_keep_on.
+wintab32.dll isn't here
+Vulkan 1.4.318 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+cfgmgr32.dll isn't here
+
+NOT YET godot
+godot-opengl: 640x360, 1429 colors
+godot-opengl: walked, 0.479 of the picture is another one
+godot-opengl: turned, 0.486 of the picture is another one
+godot-opengl: back, 0.270 of the picture is another one
+godot-opengl: shot, 0.352 of the picture is another one
+godot-opengl: jumped, 0.426 of the picture is another one
+godot-opengl: end, 0.377 of the picture is another one
+godot-opengl: sound for 1.1 s of 7.1, 0.33 at the loudest
+PLAYS NOW godot_opengl
+godot-direct3d12: 640x360, 1764 colors
+godot-direct3d12: walked, 0.614 of the picture is another one
+godot-direct3d12: turned, 0.616 of the picture is another one
+godot-direct3d12: back, 0.431 of the picture is another one
+godot-direct3d12: shot, 0.234 of the picture is another one
+godot-direct3d12: jumped, 0.336 of the picture is another one
+godot-direct3d12: end, 0.411 of the picture is another one
+godot-direct3d12: sound for 2.1 s of 7.2, 0.36 at the loudest
+PLAYS NOW godot_d3d12
+WRONG unity: there's no window. Ended: 120. Its last words: Mono path[0] = 'Z:/tmp/games/unity/DaggerfallUnity_Data/Managed'
+Mono config path = 'Z:/tmp/games/unity/MonoBleedingEdge/etc'
+DaggerfallUnity.exe asked for something our runner doesn't have yet: RtlInstallFunctionTableCallback (KERNEL32.dll)
+
+unity: sound for 0.0 s of 0.3, 0.00 at the loudest
+WRONG unity: nothing was heard. Ended: 120. Its last words: Mono path[0] = 'Z:/tmp/games/unity/DaggerfallUnity_Data/Managed'
+Mono config path = 'Z:/tmp/games/unity/MonoBleedingEdge/etc'
+DaggerfallUnity.exe asked for something our runner doesn't have yet: RtlInstallFunctionTableCallback (KERNEL32.dll)
+
+NOT YET unity
+jumpy-vulkan: 1280x720, 60 colors
+jumpy-vulkan: menu, 0.000 of the picture is another one
+jumpy-vulkan: one, 0.000 of the picture is another one
+jumpy-vulkan: two, 0.000 of the picture is another one
+jumpy-vulkan: three, 0.000 of the picture is another one
+jumpy-vulkan: moved, 0.000 of the picture is another one
+jumpy-vulkan: jumped, 0.000 of the picture is another one
+jumpy-vulkan: sound for 0.0 s of 12.6, 0.00 at the loudest
+WRONG jumpy-vulkan: nothing was heard. Ended: -15. Its last words: nobody has the class {56FDF344-FD6D-11D0-958A-006097C9A090}
+Windows.Gaming.Input.dll isn't here
+Windows.Gaming.dll isn't here
+Windows.dll isn't here
+[2m2027-01-02T14:49:51.508210Z[0m [31mERROR[0m [2mbevy_gilrs[0m[2m:[0m Failed to start Gilrs. Error 2147746132. (0x80040154)
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+
+NOT YET jumpy
+jumpy-direct3d12: 1280x720, 9 colors
+WRONG jumpy-direct3d12: its picture has only 9 colors. Ended: 5. Its last words: K_EXT_mutable_descriptor_type.
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR support enabled.
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR 1.1 support enabled.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Remapping VKD3D_SHADER_CACHE to: vkd3d-proton.cache.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Attempting to load disk cache from: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Performing async setup of stream archive ...
+31b7:info:vkd3d_pipeline_library_disk_cache_merge: No write cache exists. No need to merge any disk caches.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Merging pipeline libraries took 0.133 ms.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Failed to map read-only cache: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Done performing async setup of stream archive.
+dxil.dll isn't here
+3196:info:dxgi_vk_swap_chain_init: Creating swapchain (1280 x 720), BufferCount = 3.
+3196:info:dxgi_vk_swap_chain_init_sync_objects: Enabling frame latency handles.
+3196:info:dxgi_vk_swap_chain_init_sleep_state: Timer interval is 0.1 ms.
+warn:  DXGI: MakeWindowAssociation: Ignoring flags
+rax 1 rbx 7fa017ef0010 rcx 1 rdx 0 rsi 0 rdi 1 r8 0 r12 7fa03411ad90 r13 8cb; 2538b10 f89a3 e7d82 15ca06b 2538b10
+jumpy.exe stopped working: it used memory at 0x1 that isn't there (0x19b91c, in our runner)
+
+WRONG jumpy-direct3d12: it ended by itself. Ended: 5. Its last words: K_EXT_mutable_descriptor_type.
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR support enabled.
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR 1.1 support enabled.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Remapping VKD3D_SHADER_CACHE to: vkd3d-proton.cache.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Attempting to load disk cache from: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Performing async setup of stream archive ...
+31b7:info:vkd3d_pipeline_library_disk_cache_merge: No write cache exists. No need to merge any disk caches.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Merging pipeline libraries took 0.133 ms.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Failed to map read-only cache: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Done performing async setup of stream archive.
+dxil.dll isn't here
+3196:info:dxgi_vk_swap_chain_init: Creating swapchain (1280 x 720), BufferCount = 3.
+3196:info:dxgi_vk_swap_chain_init_sync_objects: Enabling frame latency handles.
+3196:info:dxgi_vk_swap_chain_init_sleep_state: Timer interval is 0.1 ms.
+warn:  DXGI: MakeWindowAssociation: Ignoring flags
+rax 1 rbx 7fa017ef0010 rcx 1 rdx 0 rsi 0 rdi 1 r8 0 r12 7fa03411ad90 r13 8cb; 2538b10 f89a3 e7d82 15ca06b 2538b10
+jumpy.exe stopped working: it used memory at 0x1 that isn't there (0x19b91c, in our runner)
+
+jumpy-direct3d12: sound for 0.0 s of 0.3, 0.00 at the loudest
+WRONG jumpy-direct3d12: nothing was heard. Ended: 5. Its last words: K_EXT_mutable_descriptor_type.
+the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR support enabled.
+3196:info:d3d12_device_determine_ray_tracing_tier: DXR 1.1 support enabled.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Remapping VKD3D_SHADER_CACHE to: vkd3d-proton.cache.
+3196:info:vkd3d_pipeline_library_init_disk_cache: Attempting to load disk cache from: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Performing async setup of stream archive ...
+31b7:info:vkd3d_pipeline_library_disk_cache_merge: No write cache exists. No need to merge any disk caches.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Merging pipeline libraries took 0.133 ms.
+31b7:info:vkd3d_pipeline_library_disk_cache_initial_setup: Failed to map read-only cache: vkd3d-proton.cache.
+31b7:info:vkd3d_pipeline_library_disk_thread_main: Done performing async setup of stream archive.
+dxil.dll isn't here
+3196:info:dxgi_vk_swap_chain_init: Creating swapchain (1280 x 720), BufferCount = 3.
+3196:info:dxgi_vk_swap_chain_init_sync_objects: Enabling frame latency handles.
+3196:info:dxgi_vk_swap_chain_init_sleep_state: Timer interval is 0.1 ms.
+warn:  DXGI: MakeWindowAssociation: Ignoring flags
+rax 1 rbx 7fa017ef0010 rcx 1 rdx 0 rsi 0 rdi 1 r8 0 r12 7fa03411ad90 r13 8cb; 2538b10 f89a3 e7d82 15ca06b 2538b10
+jumpy.exe stopped working: it used memory at 0x1 that isn't there (0x19b91c, in our runner)
+
+NOT YET jumpy_d3d12
+ALL RIGHT
