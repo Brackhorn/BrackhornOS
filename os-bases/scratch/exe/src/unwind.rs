@@ -139,6 +139,11 @@ unsafe fn before(rec: &mut Record, ctx: &mut Context) {
     for f in all { let mut p = [rec as *mut Record as usize, ctx as *mut Context as usize]; let f: extern "win64" fn(*mut [usize; 2]) -> i32 = std::mem::transmute(f); if f(&mut p) == -1 { resume(ctx) } }
 }
 
+/// Asked when nobody took it, before the last one: how programs made with Go say what stopped them.
+static THEN: Mutex<Vec<usize>> = Mutex::new(Vec::new());
+pub fn then_word(f: usize, first: bool) -> usize { let mut v = THEN.lock().unwrap(); if first { v.insert(0, f) } else { v.push(f) } f }
+pub fn no_then_word(f: usize) -> bool { let mut v = THEN.lock().unwrap(); let n = v.len(); v.retain(|x| *x != f); v.len() < n }
+
 static LAST_WORD: AtomicUsize = AtomicUsize::new(0);
 pub fn last_word(f: usize) -> usize { LAST_WORD.swap(f, SeqCst) }
 
@@ -165,6 +170,8 @@ pub unsafe fn ask(rec: &mut Record, ctx: &mut Context) {
 }
 
 pub unsafe fn nobody(rec: &mut Record, ctx: &mut Context) -> ! {
+    let then = THEN.lock().unwrap().clone();
+    for f in then { let mut p = [rec as *mut Record as usize, ctx as *mut Context as usize]; let f: extern "win64" fn(*mut [usize; 2]) -> i32 = std::mem::transmute(f); if f(&mut p) == -1 { resume(ctx) } }
     let f = LAST_WORD.load(SeqCst);
     if f != 0 {
         let mut p = [rec as *mut Record as usize, ctx as *mut Context as usize];

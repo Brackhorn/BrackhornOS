@@ -222,6 +222,9 @@ win! {
     fn PathSkipRootW(p: *const u16) -> *const u16 { if p.is_null() { return p } let t = said(p); let r = root(&t); if r == 0 { std::ptr::null() } else { p.add(w(&t[..r]).len()) } }
     fn PathAppendW(p: *mut u16, more: *const u16) -> i32 { append(p, more) }
     fn PathAppendA(p: *mut u8, more: *const u8) -> i32 { append(p, more) }
+    fn PathCchCombineEx(to: *mut u16, n: usize, a: *const u16, b: *const u16, f: u32) -> i32 { if to.is_null() || n == 0 { return 0x8007_0057u32 as i32 } let mut t = [0u16; 1024]; if combine(t.as_mut_ptr(), a, b).is_null() { *to = 0; return 0x8007_00ceu32 as i32 } let l = t.iter().position(|c| *c == 0).unwrap_or(0); if l >= n { *to = 0; return 0x8007_007au32 as i32 } std::ptr::copy_nonoverlapping(t.as_ptr(), to, l + 1); 0 }
+    fn PathCchCombine(to: *mut u16, n: usize, a: *const u16, b: *const u16) -> i32 { PathCchCombineEx(to, n, a, b, 0) }
+    fn PathCchSkipRoot(p: *const u16, end: *mut *const u16) -> i32 { *end = PathSkipRootW(p); if (*end).is_null() { 0x8007_0057u32 as i32 } else { 0 } }
     fn PathCombineW(to: *mut u16, a: *const u16, b: *const u16) -> *mut u16 { combine(to, a, b) }
     fn PathCombineA(to: *mut u8, a: *const u8, b: *const u8) -> *mut u8 { combine(to, a, b) }
     fn PathCanonicalizeW(to: *mut u16, t: *const u16) -> i32 { cleaned(to, t) }

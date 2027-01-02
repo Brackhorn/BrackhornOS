@@ -188,6 +188,7 @@ pub fn other(n: &str) -> Option<usize> {
         // (these two change when the program changes its surroundings, so they're only filled once)
         "_environ" => { unsafe { let p = word(6) as *mut usize; if *p == 0 && run::ABOUT.get().is_some() { *p = lists().env; } } Some(word(6)) }
         "_wenviron" => { unsafe { let p = word(8) as *mut usize; if *p == 0 && run::ABOUT.get().is_some() { *p = lists().wenv; } } Some(word(8)) }
+        "__argc" => Some(if run::ABOUT.get().is_some() { unsafe { __p___argc() } } else { word(7) }),
         "__argv" => { unsafe { *(word(7) as *mut usize) = if run::ABOUT.get().is_some() { lists().argv } else { 0 }; } Some(word(7)) }
         _ => find_many(n),
     }

@@ -50,7 +50,7 @@ jobs:
           said=$(timeout 20 $r plus.exe throw 2>&1); c=$?; [ $c = 0 ] && grep -q caught <<<"$said" || { bad="$bad throw"; echo "::error title=C++ that throws ended with $c::$(one <<<"$said")"; }
           $g-gcc -O2 -o text.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/text.c -lws2_32 -ladvapi32 -lsynchronization; $g-gcc -O2 -o keys.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/keys.c
           for z in UTC America/Chicago; do fresh; said=$(TZ=$z timeout 60 $r text.exe 2>&1); c=$?; [ $c = 76 ] && grep -q "ALL RIGHT" <<<"$said" && grep -q '^"ProductName"="Windows 11 Pro"$' ~/.local/share/brackhorn/windows/text/registry/machine.reg && grep -q '^@="mine"$' ~/.local/share/brackhorn/windows/text/registry/user.reg || { bad="$bad text"; echo "::error title=text.exe ($z) ended with $c::$(one <<<"$said")"; echo; [ $c != 124 ] || { fresh; where $r text.exe; }; break; }; done
-          $g-gcc -O2 -w -o paths.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/paths.c -lshlwapi -lshell32 -lole32 -luuid -lbcrypt -liphlpapi -lrpcrt4 -ladvapi32 > c.txt 2>&1; said=$(timeout 60 $r paths.exe 2>&1); c=$?; [ $c = 78 ] && grep -q "ALL RIGHT" <<<"$said" || { bad="$bad paths"; echo "::error title=paths.exe ended with $c::$(one <<<"$said $(tail -c 1500 c.txt) $($r --can paths.exe 2>&1)")"; echo; }
+          $g-gcc -O2 -w -o paths.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/paths.c -lshlwapi -lshell32 -lole32 -luuid -lbcrypt -liphlpapi -lrpcrt4 -ladvapi32 -lws2_32 > c.txt 2>&1; said=$(timeout 60 $r paths.exe 2>&1); c=$?; [ $c = 78 ] && grep -q "ALL RIGHT" <<<"$said" || { bad="$bad paths"; echo "::error title=paths.exe ended with $c::$(one <<<"$said $(tail -c 1500 c.txt) $($r --can paths.exe 2>&1)")"; echo; }
           t=$GITHUB_WORKSPACE/os-bases/scratch/exe/tests/class.c; $g-gcc -O2 -shared -DDLL -o class.dll $t -luuid && $g-gcc -O2 -o class.exe $t -lole32 -luuid; fresh; said=$(BRACKHORN_EXE_LOG=1 timeout 20 $r class.exe 2>&1); c=$?; [ $c = 75 ] || { bad="$bad class"; echo "::error title=class.exe ended with $c::$(one <<<"$said")"; echo; }
           # Threads stopped, looked at and let go on.
           $g-gcc -O2 -w -o halt.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/halt.c > c.txt 2>&1; fresh; said=$(timeout 60 $r halt.exe 2>&1); c=$?; [ $c = 72 ] && grep -q "ALL RIGHT" <<<"$said" && echo "::notice title=Stopped threads::$(grep rounds <<<"$said")" || { bad="$bad halt"; echo "::error title=halt.exe ended with $c::$(one <<<"$said $(tail -c 900 c.txt)")"; echo; [ $c != 124 ] || where $r halt.exe; }
@@ -136,7 +136,7 @@ jobs:
           said=$(timeout 20 $r plus.exe 2>&1); c=$?; [ $c = 0 ] && grep -q "sum 5" <<<"$said" || wrong plus $c <<<"$said"
           said=$(timeout 20 $r plus.exe throw 2>&1); c=$?; [ $c = 0 ] && grep -q caught <<<"$said" || wrong throw $c <<<"$said"
           $g-gcc -O2 -o text.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/text.c -lws2_32 -ladvapi32 -lsynchronization; rm -rf space; said=$(timeout 60 $r text.exe 2>&1); c=$?; [ $c = 76 ] && grep -q "ALL RIGHT" <<<"$said" || { wrong text $c <<<"$said"; $r --can text.exe | one | sed 's/^/::error title=32 bit text.exe asks for::/'; echo; }
-          $g-gcc -O2 -w -o paths.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/paths.c -lshlwapi -lshell32 -lole32 -luuid -lbcrypt -liphlpapi -lrpcrt4 -ladvapi32 > c.txt 2>&1; said=$(timeout 60 $r paths.exe 2>&1); c=$?; [ $c = 78 ] && grep -q "ALL RIGHT" <<<"$said" || { wrong paths $c <<<"$said $(tail -c 1500 c.txt)"; $r --can paths.exe | one | sed 's/^/::error title=32 bit paths.exe asks for::/'; echo; }
+          $g-gcc -O2 -w -o paths.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/paths.c -lshlwapi -lshell32 -lole32 -luuid -lbcrypt -liphlpapi -lrpcrt4 -ladvapi32 -lws2_32 > c.txt 2>&1; said=$(timeout 60 $r paths.exe 2>&1); c=$?; [ $c = 78 ] && grep -q "ALL RIGHT" <<<"$said" || { wrong paths $c <<<"$said $(tail -c 1500 c.txt)"; $r --can paths.exe | one | sed 's/^/::error title=32 bit paths.exe asks for::/'; echo; }
           $g-gcc -O2 -w -o halt.exe $GITHUB_WORKSPACE/os-bases/scratch/exe/tests/halt.c > c.txt 2>&1; rm -rf space; said=$(timeout 60 $r halt.exe 2>&1); c=$?; [ $c = 72 ] && grep -q "ALL RIGHT" <<<"$said" || wrong halt $c <<<"$said $(tail -c 900 c.txt)"
           t=$GITHUB_WORKSPACE/os-bases/scratch/exe/tests; rm -rf space; $g-gcc -O2 -w -o secure.exe $t/secure.c -lwinhttp -lwininet -lurlmon -lcrypt32 -lsecur32 -lws2_32 > c.txt 2>&1; said=$(BRACKHORN_EXE_LOG=1 timeout 120 python3 $t/secure.py $r secure.exe 2>&1 < /dev/null); c=$?; [ $c = 74 ] && grep -q "ALL RIGHT" <<<"$said" || { wrong secure $c <<<"$said $(tail -c 900 c.txt)"; $r --can secure.exe | one | sed 's/^/::error title=32 bit secure.exe asks for::/'; echo; }
           t=$GITHUB_WORKSPACE/os-bases/scratch/exe/tests/class.c; $g-gcc -O2 -shared -DDLL -Wl,--kill-at -o class.dll $t -luuid && $g-gcc -O2 -o class.exe $t -lole32 -luuid; said=$(BRACKHORN_EXE_LOG=1 timeout 20 $r class.exe 2>&1); c=$?; [ $c = 75 ] || wrong class $c <<<"$said"
@@ -340,7 +340,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 gcc-mingw-w64-i686 binutils-mingw-w64-i686 libxkbcommon-dev fonts-inter fonts-liberation fonts-noto-core fontconfig sway grim dbus python3-dbus python3-gi pkg-config unzip mesa-vulkan-drivers libvulkan1 libegl1 libgl1-mesa-dri libwayland-egl1 >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdb gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 gcc-mingw-w64-i686 binutils-mingw-w64-i686 libxkbcommon-dev fonts-inter fonts-liberation fonts-noto-core fontconfig sway grim dbus python3-dbus python3-gi pkg-config unzip mesa-vulkan-drivers libvulkan1 libegl1 libgl1-mesa-dri libwayland-egl1 >/dev/null
       - uses: actions/cache@v4
         with: { path: os-bases/scratch/exe/target, key: "exe-windows-${{ github.sha }}", restore-keys: "exe-windows-" }
       - name: Build
@@ -380,7 +380,7 @@ jobs:
       - name: Programs
         run: |
           one() { sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}{print}'; }
-          bash os-bases/scratch/exe/tests/people/run.sh $PWD/os-bases/scratch/exe/target/release/brackhorn-exe /tmp/out > /tmp/out/said.txt 2>&1 && c=0 || c=$?; cat /tmp/out/said.txt
+          bash os-bases/scratch/exe/tests/people/run.sh $PWD/os-bases/scratch/exe/target/release/brackhorn-exe /tmp/out > /tmp/out/said.txt 2>&1 && c=0 || c=$?; cat /tmp/out/said.txt; echo; echo "---- needs"; sort -u /tmp/out/needs.txt; echo "---- wrong"; cat /tmp/out/wrong.txt
           echo "::notice title=People's programs::$(tail -n 2 /tmp/out/said.txt | one)"; echo "::notice title=What they still need::$(head -c 3800 /tmp/out/needs.txt | one)"
           [ $c = 0 ] || { echo "::error title=People's programs::$(head -c 3600 /tmp/out/wrong.txt | one)"; exit 1; }
       # Everything said, and the last calls of what went wrong: on a branch of its own, which holds only the newest.

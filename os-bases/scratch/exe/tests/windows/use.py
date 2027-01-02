@@ -68,6 +68,7 @@ def until(what, wait=20):
 
 class Program:
     def __init__(self, exe, *args, **env):
+        self.args, self.env, self.watched = args, env, False
         self.exe, self.log = exe, open(f"{out}/{os.path.splitext(os.path.basename(exe))[0]}.txt", "w+")
         self.p = subprocess.Popen([runner, exe, *args], stdout=self.log, stderr=self.log, cwd=folder, env={**os.environ, **env})
 
@@ -109,6 +110,14 @@ class Program:
         line = sys._getframe(2).f_lineno
         wrong.append(f"{os.path.basename(self.exe)}, line {line}: {why}. Its last words: {self.said()[-400:]!r}")
         print("WRONG", wrong[-1], flush=True)
+        if (self.p.poll() or 0) < 0 and not self.watched:
+            # It fell over: once more, watched, with memory that's checked.
+            self.watched = True
+            f = f"{out}/{os.path.splitext(os.path.basename(self.exe))[0]}-{'-'.join(self.args)[:20]}-fell.txt"
+            with open(f, "w") as o:
+                subprocess.run(["timeout", "60", "gdb", "-batch", "-nx", "-ex", "set width 200", "-ex", "handle SIGSEGV SIG32 SIG33 SIG34 SIG35 SIG36 SIG37 SIG38 SIG39 nostop noprint pass", "-ex", "set env LD_PRELOAD libc_malloc_debug.so.0", "-ex", "set env GLIBC_TUNABLES glibc.malloc.check=3",
+                                "-ex", "run", "-ex", "bt 30", "--args", runner, self.exe, *self.args], stdout=o, stderr=o, stdin=subprocess.DEVNULL, cwd=folder, env={**os.environ, **self.env})
+            print("It fell over:", open(f).read()[-3000:], flush=True)
 
     def end(self, code=0, wait=5):
         try:

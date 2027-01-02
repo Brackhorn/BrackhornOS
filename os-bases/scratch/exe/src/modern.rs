@@ -244,7 +244,6 @@ win! {
     // ntdll: asked by number. Only where its own block is.
     fn NtQueryInformationProcess(h: Handle, what: u32, to: *mut usize, n: u32, got: *mut u32) -> i32 { if what != 0 || !own(h) || long() == 4 { return NT_NOT_DONE } if n < 48 { return 0xc000_0004u32 as i32 } *(to as *mut [usize; 6]) = [0x103, *((run::teb() + 0x60) as *const usize), made().all as usize, 8, std::process::id() as usize, std::os::unix::process::parent_id() as usize]; if !got.is_null() { *got = 48; } 0 }
     fn NtQuerySystemInformation(what: u32, to: usize, n: u32, got: *mut u32) -> i32 { NT_NOT_DONE }
-    fn NtQueryInformationFile(h: Handle, s: usize, to: usize, n: u32, what: u32) -> i32 { NT_NOT_DONE }
 
     // advapi32
     fn CryptCreateHash(p: usize, kind: u32, key: usize, f: u32, to: *mut usize) -> i32 { if !matches!(kind, 0x8003 | 0x8004 | 0x800c..=0x800e) { set_error(0x8009_0008); return 0 } let mut s = SUMS.lock().unwrap(); let s = s.get_or_insert_with(|| (HashMap::new(), 0x100)); s.1 += 4; s.0.insert(s.1, (kind, Vec::new())); put_long(to as _, s.1); 1 }

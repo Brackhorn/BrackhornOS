@@ -227,6 +227,24 @@ unsafe fn receive(s: Handle, b: usize, n: u32, got: *mut u32, f: *mut u32, from:
     0
 }
 
+unsafe fn protocols(which: *const i32, to: *mut u8, room: *mut u32, two: bool) -> i32 {
+    let wanted = |n: i32| { let mut p = which; if p.is_null() { return true } while *p != 0 { if *p == n { return true } p = p.add(1); } false };
+    let all: Vec<(u32, u32, u32, u32, &str)> = [(2, 16, 1, 6, "MSAFD Tcpip [TCP/IP]"), (2, 16, 2, 17, "MSAFD Tcpip [UDP/IP]"), (23, 28, 1, 6, "MSAFD Tcpip [TCP/IPv6]"), (23, 28, 2, 17, "MSAFD Tcpip [UDP/IPv6]")].into_iter().filter(|p| wanted(p.3 as i32)).collect();
+    let size = if two { 628 } else { 372 };
+    let need = (size * all.len()) as u32;
+    if std::mem::replace(&mut *room, need) < need || to.is_null() { set_error(facts::WSAENOBUFS); return -1 }
+    for (i, p) in all.iter().enumerate() {
+        let at = to.add(i * size);
+        std::ptr::write_bytes(at, 0, size);
+        let n = |o: usize, v: u32| (at.add(o) as *mut u32).write_unaligned(v);
+        // (what it can do: 0x20066 a connection that's sure and in order, 0x20609 single packets; 8 it's one a program should use)
+        for (o, v) in [(0, if p.2 == 1 { 0x20066 } else { 0x20609 }), (16, 8), (36, 1001 + i as u32), (40, 1), (72, 2), (76, p.0), (80, p.1), (84, p.1), (88, p.2), (92, p.3), (108, if p.2 == 1 { 0 } else { 65507 })] { n(o, v); }
+        n(20, 0xe70f_1aa0 + i as u32);
+        if two { put(&w(p.4), at.add(116) as *mut u16, 256); } else { put(p.4.as_bytes(), at.add(116), 256); }
+    }
+    all.len() as i32
+}
+
 win! {
     fn WSAStartup(v: u16, d: *mut u8) -> i32 { let text = if old() { 4 } else { 16 }; std::ptr::write_bytes(d, 0, if old() { 400 } else { 408 }); *(d as *mut u16) = v; *(d.add(2) as *mut u16) = 0x202; put(b"WinSock 2.0", d.add(text), 257); put(b"Running", d.add(text + 257), 129); 0 }
     fn WSACleanup() -> i32 { 0 }
@@ -332,6 +350,9 @@ win! {
     fn WSAWaitForMultipleEvents(n: u32, h: *const Handle, every: i32, ms: u32, alert: i32) -> u32 { sync::WaitForMultipleObjectsEx(n, h, every, ms, alert) }
     fn WSAEventSelect(s: Handle, event: Handle, want: u32) -> i32 { look_at(s, event, None, if event == 0 { 0 } else { want }) }
     fn WSAAsyncSelect(s: Handle, h: Handle, m: u32, want: i32) -> i32 { look_at(s, 0, Some((h, m)), want as u32) }
+    // WSAPROTOCOL_INFOW: TCP and UDP, in both kinds of address. (its first number: 0x20000 files and these are the same kind of handle)
+    fn WSAEnumProtocolsW(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, true) }
+    fn WSAEnumProtocolsA(which: *const i32, to: *mut u8, room: *mut u32) -> i32 { protocols(which, to, room, false) }
     fn WSAEnumNetworkEvents(s: Handle, event: Handle, to: *mut i32) -> i32 { if fd(s).is_none() { return -1 } let mut all = LOOKS.lock().unwrap(); std::ptr::write_bytes(to, 0, 11); if let Some(l) = all.iter_mut().find(|l| l.socket == s) { *to = l.said as i32; for (i, e) in l.errors.iter().enumerate() { *to.add(1 + i) = *e; } l.said = 0; l.errors = [0; 10]; } if event != 0 { sync::ResetEvent(event); } 0 }
 
     fn getaddrinfo(n: *const u8, s: *const u8, h: *const i32, to: *mut usize) -> i32 { ask((!n.is_null()).then(|| narrow(n)), (!s.is_null()).then(|| narrow(s)), h, to, false) }

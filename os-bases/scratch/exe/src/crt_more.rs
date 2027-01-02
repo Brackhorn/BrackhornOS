@@ -90,6 +90,22 @@ pub fn find(n: &str) -> Option<usize> {
 pub fn sig(n: &str) -> Option<Sig> { rest::sig(n) }
 mod rest {
     use super::*;
+    fn in_base(v: u64, minus: bool, base: i32, bits: u32) -> String {
+        let mut v = if minus { v.wrapping_neg() } else if bits == 32 { v as u32 as u64 } else { v };
+        let (mut t, b) = (Vec::new(), base.clamp(2, 36) as u64);
+        loop { t.push(b"0123456789abcdefghijklmnopqrstuvwxyz"[(v % b) as usize]); v /= b; if v == 0 { break } }
+        if minus { t.push(b'-'); }
+        t.reverse();
+        String::from_utf8(t).unwrap_or_default()
+    }
+    /// A path in four: "C:", "\\one\\", "two", ".txt".
+    fn split_name(t: &str) -> [&str; 4] {
+        let (d, r) = if t.as_bytes().get(1) == Some(&b':') { t.split_at(2) } else { ("", t) };
+        let (f, n) = r.split_at(r.rfind(['\\', '/']).map_or(0, |i| i + 1));
+        let (n, e) = n.split_at(n.rfind('.').unwrap_or(n.len()));
+        [d, f, n, e]
+    }
+
     win! {
         fn __timezone() -> usize { zone()[0] }
         fn __daylight() -> usize { zone()[1] }
@@ -218,6 +234,25 @@ mod rest {
         fn wcsncat(a: *mut u16, b: *const u16, n: usize) -> *mut u16 { let v = crt::a16(b as u64); let k = v.len().min(n); let e = a.add(crt::a16(a as u64).len()); std::ptr::copy_nonoverlapping(v.as_ptr(), e, k); *e.add(k) = 0; a }
         fn wcsncpy_s(a: *mut u16, room: usize, b: *const u16, n: usize) -> i32 { let v = crt::a16(b as u64); let k = v.len().min(n); if k >= room { if n == usize::MAX { put(&v[..room - 1], a, room); return 80 } *a = 0; return 34 } put(&v[..k], a, room); 0 }
         fn strncpy_s(a: *mut u8, room: usize, b: *const u8, n: usize) -> i32 { let v = std::ffi::CStr::from_ptr(b as _).to_bytes(); let k = v.len().min(n); if k >= room { if n == usize::MAX { put(&v[..room - 1], a, room); return 80 } *a = 0; return 34 } put(&v[..k], a, room); 0 }
+        fn strncat_s(a: *mut u8, room: usize, b: *const u8, n: usize) -> i32 { let l = libc::strnlen(a as _, room); if l >= room { return 22 } let r = strncpy_s(a.add(l), room - l, b, n); if r == 34 { *a = 0; } r }
+        fn wcsncat_s(a: *mut u16, room: usize, b: *const u16, n: usize) -> i32 { let l = crt::a16(a as u64).len(); if l >= room { return 22 } let r = wcsncpy_s(a.add(l), room - l, b, n); if r == 34 { *a = 0; } r }
+        fn _wcserror_s(to: *mut u16, n: usize, e: i32) -> i32 { let t = w(&narrow(libc::strerror(e) as _)); put(&t[..t.len().min(n.saturating_sub(1))], to, n); 0 }
+        fn _ltow_s(v: i32, to: *mut u16, room: usize, base: i32) -> i32 { let t = in_base(v as i64 as u64, v < 0 && base == 10, base, 32); if t.len() >= room { if room > 0 { *to = 0; } return 34 } put(&w(&t), to, room); 0 }
+        fn _i64tow_s(v: i64, to: *mut u16, room: usize, base: i32) -> i32 { let t = in_base(v as u64, v < 0 && base == 10, base, 64); if t.len() >= room { if room > 0 { *to = 0; } return 34 } put(&w(&t), to, room); 0 }
+        fn __fpe_flt_rounds() -> i32 { 1 }
+        fn _heapmin() -> i32 { 0 }
+        fn _ungetwch(c: u16) -> u16 { 0xffff }
+        fn __lconv_init() -> i32 { 0 }
+        // (the texts of the errors as a list: 43 of them, as many as there ever were)
+        fn __sys_nerr() -> usize { static P: std::sync::OnceLock<usize> = std::sync::OnceLock::new(); *P.get_or_init(|| { let p = crate::old::malloc(4); *(p as *mut i32) = 43; p }) }
+        fn __sys_errlist() -> usize {
+            static P: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+            *P.get_or_init(|| { let l = crate::com::long(); let p = crate::old::malloc(44 * l); for i in 0..44 { let t = narrow(libc::strerror(i as i32) as _); let q = crate::old::malloc(t.len() + 1); put(t.as_bytes(), q as *mut u8, t.len() + 1); crate::com::set_word(p + i * l, q); } p })
+        }
+        // (one that holds part of a file is the only one that does, as far as LockFile goes here)
+        fn _locking(n: i32, how: i32, size: i32) -> i32 { if crate::fds::_get_osfhandle(n) == -1 { -1 } else { 0 } }
+        fn _wgetdcwd(d: i32, p: *mut u16, n: i32) -> *mut u16 { if d == 0 || d == _getdrive() { return _wgetcwd(p, n) } let t = format!("{}:\\", (b'A' + (d.clamp(1, 26) - 1) as u8) as char); if p.is_null() { return given_w(&t) } put(&w(&t), p, n as usize); p }
+        fn _splitpath_s(t: *const u8, d: *mut u8, dn: usize, f: *mut u8, fnn: usize, n: *mut u8, nn: usize, e: *mut u8, en: usize) -> i32 { let p = split_name(&narrow(t)); for (t, to, k) in [(p[0], d, dn), (p[1], f, fnn), (p[2], n, nn), (p[3], e, en)] { if !to.is_null() { if t.len() >= k { return 34 } put(t.as_bytes(), to, k); } } 0 }
         fn wcscoll(a: *const u16, b: *const u16) -> i32 { crt::wcscmp(a, b) }
         fn _wcsicoll(a: *const u16, b: *const u16) -> i32 { crt::_wcsicmp(a, b) }
         fn _stricoll(a: *const u8, b: *const u8) -> i32 { crt::_stricmp(a, b) }

@@ -31,6 +31,7 @@ mod modern;
 mod more;
 mod msi;
 mod net;
+mod nt_files;
 mod old;
 mod ole;
 mod opengl;

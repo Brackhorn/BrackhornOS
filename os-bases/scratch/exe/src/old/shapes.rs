@@ -126,6 +126,9 @@ pub static NMHDR: Shape = Shape { name: "NMHDR", long: 24, short: 12, parts: &[(
 /// What a message has behind lParam in a window of that kind, and whether there are as many as wParam says.
 pub fn carried(m: u32, class: &str) -> Option<(&'static Shape, bool)> {
     Some(match (m, class) {
+        (0x1018, "SysMonthCal32") => (&MCGRIDINFO, false),
+        (0x100e, "SysDateTimePick32") => (&DATETIMEPICKERINFO, false),
+        (0x1000..=0x10ff, "SysMonthCal32" | "SysDateTimePick32") => return None,
         (0x81 | 0x1, _) => (&CREATESTRUCTW, false),
         (0x46 | 0x47, _) => (&WINDOWPOS, false),
         (0x2b, _) => (&DRAWITEMSTRUCT, false),
@@ -167,8 +170,6 @@ pub fn carried(m: u32, class: &str) -> Option<(&'static Shape, bool)> {
         (0x47b, "RichEdit20W") => (&FINDTEXTW, false),
         (0x401 | 0x40a | 0x406 | 0x40b | 0x41d | 0x41c, "ReBarWindow32") => (&REBARBANDINFOW, false),
         (0x403 | 0x404, "ReBarWindow32") => (&REBARINFO, false),
-        (0x1018, "SysMonthCal32") => (&MCGRIDINFO, false),
-        (0x100e, "SysDateTimePick32") => (&DATETIMEPICKERINFO, false),
         _ => return None,
     })
 }

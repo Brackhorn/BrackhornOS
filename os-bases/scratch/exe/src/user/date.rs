@@ -170,6 +170,8 @@ unsafe fn own_key(h: usize, p: &Part, k: u32) {
     struct Key { key: i32, gap: u32, what: usize, t: Parts }
     let mut a = Key { key: k as i32, gap: 0, what: what.at(), t: get(h, |x| x.t) };
     note(h, if two { DTN_WMKEYDOWNW } else { DTN_WMKEYDOWNA }, &mut a);
+    // (a month on from the 31st: the last day there is)
+    if (1..=12).contains(&a.t[1]) && (1601..=9999).contains(&a.t[0]) { a.t[3] = a.t[3].min(super::month::month_days(a.t[0] as i32, a.t[1] as i32) as u16); }
     if exists(h) && good(&a.t) { put(h, a.t, false, true); }
 }
 /// A text typed whole, where the program reads it itself (DTS_APPCANPARSE).

@@ -228,7 +228,12 @@ for n in dict.fromkeys(need):
     print('pub static %s: Shape = Shape { name: "%s", long: %d, short: %d, parts: &[%s] };' % (n, n, a, b, ', '.join('(%d, %d, %s)' % (x, y, hex(k) if k >= LONG else k) for x, y, k in p)))
 print('\n/// What a message has behind lParam in a window of that kind, and whether there are as many as wParam says.')
 print('pub fn carried(m: u32, class: &str) -> Option<(&\'static Shape, bool)> {\n    Some(match (m, class) {')
-for c, s, many, m in rows:
+# (a list, a month and a field for a date use the same numbers for different things: those two come first, and end there)
+own = ('SysMonthCal32', 'SysDateTimePick32')
+for c, s, many, m in sorted(rows, key=lambda r: r[0] not in own):
+    if own and c not in own:
+        print('        (0x1000..=0x10ff, %s) => return None,' % ' | '.join('"%s"' % k for k in own))
+        own = ()
     print('        (%s, %s) => (&%s, %s),' % (' | '.join(map(hex, m)), '_' if c == '-' else '"%s"' % c, s, str(many).lower()))
 print('        _ => return None,\n    })\n}')
 print('\n/// What comes with a notice (WM_NOTIFY): by its code, and by which kind of window tells.')

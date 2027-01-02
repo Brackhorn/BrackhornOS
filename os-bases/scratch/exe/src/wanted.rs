@@ -166,6 +166,20 @@ win! {
 
     fn ProcessIdToSessionId(pid: u32, out: *mut u32) -> i32 { *out = 1; 1 }
     fn SetLocalTime(t: usize) -> i32 { set_error(err::DENIED); 0 }
+    fn WerGetFlags(p: Handle, f: *mut u32) -> Hr { *f = 0; OK }
+    fn WerSetFlags(f: u32) -> Hr { OK }
+    fn CopyFile2(a: *const u16, b: *const u16, p: *const u32) -> Hr { if crate::filing::CopyFileExW(a, b, 0, 0, 0, if p.is_null() { 0 } else { *p.add(1) & 1 }) != 0 { OK } else { bad(0x8007_0000 | last_error() & 0xffff) } }
+    fn NeedCurrentDirectoryForExePathW(n: *const u16) -> i32 { (wide(n).contains('\\') || std::env::var_os("NoDefaultCurrentDirectoryInExePath").is_none()) as i32 }
+    fn PssCaptureSnapshot(p: Handle, f: u32, c: u32, out: *mut usize) -> u32 { *out = 0; 50 }
+    fn PssQuerySnapshot(s: usize, k: i32, to: usize, n: u32) -> u32 { 50 }
+    fn PssFreeSnapshot(p: Handle, s: usize) -> u32 { err::HANDLE }
+    fn RegConnectRegistryW(pc: *const u16, h: usize, out: *mut usize) -> u32 { if !pc.is_null() && *pc != 0 { *out = 0; return 53 } registry::RegOpenKeyExW(h, std::ptr::null(), 0, 0xf003f, out) }
+    // (whole keys out of files and into them: an administrator's with a right that even they have to ask for, and here nobody has it)
+    fn RegLoadKeyW(k: usize, n: *const u16, f: *const u16) -> u32 { 1314 }
+    fn RegSaveKeyW(k: usize, f: *const u16, s: usize) -> u32 { 1314 }
+    fn ProgIDFromCLSID(c: *const Guid, out: *mut usize) -> Hr { *out = 0; bad(0x8004_0154) }
+    // (who may do what is Linux's to keep: an empty one, whole and in one piece)
+    fn ConvertStringSecurityDescriptorToSecurityDescriptorW(t: *const u16, v: u32, out: *mut usize, n: *mut u32) -> i32 { let p = k32::LocalAlloc(0x40, 20); if p == 0 { return 0 } *(p as *mut u32) = 0x8000_0001; *out = p; if !n.is_null() { *n = 20; } 1 }
     fn SHDeleteKeyW(k: usize, n: *const u16) -> u32 { registry::RegDeleteTreeW(k, n) }
     fn SHDeleteKeyA(k: usize, n: *const u8) -> u32 { registry::RegDeleteTreeA(k, n) }
     // (QITAB: for each face its id and how far into the object it is, until one without)

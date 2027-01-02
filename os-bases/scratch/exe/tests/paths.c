@@ -83,7 +83,20 @@ int main(void) {
     for (IP_ADAPTER_ADDRESSES *x = all; x; x = x->Next) { CHECK(x->Length == sizeof *x && x->AdapterName[0] == '{' && x->FriendlyName[0] && x->Mtu); if (x->IfType == IF_TYPE_SOFTWARE_LOOPBACK) { struct sockaddr_in *sa = (void *)x->FirstUnicastAddress->Address.lpSockaddr; own = sa->sin_family == AF_INET && sa->sin_addr.S_un.S_un_b.s_b1 == 127 && x->OperStatus == IfOperStatusUp && x->FirstUnicastAddress->OnLinkPrefixLength == 8; } }
     CHECK(own); free(all);
     UUID id; RPC_WSTR said = 0; RPC_STATUS st2; CHECK(!UuidFromStringW((RPC_WSTR)L"00112233-4455-6677-8899-aabbccddeeff", &id) && id.Data1 == 0x112233 && id.Data4[7] == 0xff && !UuidToStringW(&id, &said)); if (said) { IS((WCHAR *)said, L"00112233-4455-6677-8899-aabbccddeeff"); RpcStringFreeW(&said); } CHECK(!said && !UuidIsNil(&id, &st2) && UuidCompare(&id, &id, &st2) == 0);
+    WSADATA wd; CHECK(!WSAStartup(0x202, &wd)); DWORD pr = 0; WSAPROTOCOL_INFOW info[8]; CHECK(WSAEnumProtocolsW(0, 0, &pr) == SOCKET_ERROR && WSAGetLastError() == WSAENOBUFS && pr == 4 * sizeof *info); pr = sizeof info; CHECK(WSAEnumProtocolsW(0, info, &pr) == 4 && info[0].iProtocol == IPPROTO_TCP && info[0].dwServiceFlags1 & XP1_IFS_HANDLES && info[3].iAddressFamily == AF_INET6 && info[3].iSocketType == SOCK_DGRAM);
     printf("network cards, ids\n");
+
+    // (as libuv asks: everything about a file, and what's in a folder)
+    typedef struct { union { LONG Status; void *P; } u; ULONG_PTR Information; } IO; typedef struct { USHORT Length, MaximumLength; PWSTR Buffer; } US;
+    HMODULE nt = GetModuleHandleW(L"ntdll.dll"); LONG (WINAPI *ask)(HANDLE, IO *, void *, ULONG, int) = (void *)GetProcAddress(nt, "NtQueryInformationFile"), (WINAPI *tell)(HANDLE, IO *, void *, ULONG, int) = (void *)GetProcAddress(nt, "NtSetInformationFile"), (WINAPI *drive)(HANDLE, IO *, void *, ULONG, int) = (void *)GetProcAddress(nt, "NtQueryVolumeInformationFile");
+    LONG (WINAPI *list)(HANDLE, HANDLE, void *, void *, IO *, void *, ULONG, int, BOOLEAN, US *, BOOLEAN) = (void *)GetProcAddress(nt, "NtQueryDirectoryFile"); CHECK(ask && tell && drive && list);
+    CreateDirectoryW(L"listed", 0); f = fopen("listed/one.txt", "wb"); fwrite("12345", 1, 5, f); fclose(f); CreateDirectoryW(L"listed\\two", 0); IO io; char room2[2048];
+    HANDLE one = CreateFileW(L"listed\\one.txt", GENERIC_READ | GENERIC_WRITE | DELETE, 7, 0, OPEN_EXISTING, 0, 0); memset(room2, 0, sizeof room2); CHECK(ask(one, &io, room2, sizeof room2, 18) == 0 && *(LONGLONG *)(room2 + 48) == 5 && *(DWORD *)(room2 + 96) && wcsstr((WCHAR *)(room2 + 100), L"\\listed\\one.txt")); CHECK(ask(one, &io, room2, 100, 18) == (LONG)0x80000005);
+    LONGLONG end2 = 2; CHECK(tell(one, &io, &end2, 8, 20) == 0 && GetFileSize(one, 0) == 2); DWORD dev[2]; CHECK(drive(one, &io, dev, 8, 4) == 0 && dev[0] == 7); BOOLEAN gone = 1; CHECK(tell(one, &io, &gone, 1, 13) == 0);
+    HANDLE dir = CreateFileW(L"listed", GENERIC_READ, 7, 0, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, 0); int seen = 0, rounds = 0; LONG r2;
+    while ((r2 = list(dir, 0, 0, 0, &io, room2, sizeof room2, 1, FALSE, 0, rounds++ == 0)) == 0) for (char *e2 = room2;; e2 += *(DWORD *)e2) { WCHAR nm[64] = {0}; memcpy(nm, e2 + 64, *(DWORD *)(e2 + 60)); if (!wcscmp(nm, L"one.txt")) seen |= 1; if (!wcscmp(nm, L"two") && *(DWORD *)(e2 + 56) & FILE_ATTRIBUTE_DIRECTORY) seen |= 2; if (!wcscmp(nm, L"..")) seen |= 4; if (!*(DWORD *)e2) break; }
+    CHECK(r2 == (LONG)0x80000006 && seen == 7 && rounds == 2); CloseHandle(one); CHECK(GetFileAttributesW(L"listed\\one.txt") == INVALID_FILE_ATTRIBUTES); CloseHandle(dir); RemoveDirectoryW(L"listed\\two"); CHECK(RemoveDirectoryW(L"listed"));
+    printf("files, ntdll's way\n");
     if (wrong) { printf("%d WRONG\n", wrong); return 1; }
     printf("ALL RIGHT\n"); return 78;
 }

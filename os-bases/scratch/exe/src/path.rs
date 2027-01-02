@@ -9,7 +9,7 @@ static PLACES: OnceLock<Places> = OnceLock::new();
 pub fn set_up(program: &Path) {
     let home = PathBuf::from(std::env::var_os("HOME").filter(|h| !h.is_empty()).unwrap_or_else(|| "/".into()));
     let space = std::env::var_os("BRACKHORN_SPACE").map(PathBuf::from).unwrap_or_else(|| home.join(".local/share/brackhorn/windows").join(program.file_stem().unwrap_or_default()));
-    for d in ["C/Windows/System32", "C/Windows/Temp", "C/Program Files/Common Files", "C/Program Files (x86)", "C/ProgramData", "AppData/Roaming", "AppData/Local/Temp", "AppData/LocalLow"] { let _ = std::fs::create_dir_all(space.join(d)); }
+    for d in ["C/Windows/System32", "C/Windows/Temp", "C/Program Files/Common Files", "C/Program Files (x86)", "C/ProgramData/Microsoft/Windows/Start Menu/Programs", "AppData/Roaming/Microsoft/Windows/Start Menu/Programs", "AppData/Local/Temp", "AppData/LocalLow"] { let _ = std::fs::create_dir_all(space.join(d)); }
     crate::cmd::put_in(&space);
     let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".config"));
     let v: serde_json::Value = std::fs::read_to_string(config.join("hearth/drive-letters.json")).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();

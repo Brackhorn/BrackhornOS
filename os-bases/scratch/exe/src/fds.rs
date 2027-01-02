@@ -158,6 +158,8 @@ win! {
     fn _sopen(n: *const u8, how: i32, share: i32, mode: i32) -> i32 { open(&narrow(n), how) }
     fn _wsopen(n: *const u16, how: i32, share: i32, mode: i32) -> i32 { open(&wide(n), how) }
     fn _sopen_s(to: *mut i32, n: *const u8, how: i32, share: i32, mode: i32) -> i32 { *to = open(&narrow(n), how); if *to < 0 { *crt::errno_at() } else { 0 } }
+    fn _wsopen_dispatch(n: *const u16, how: i32, share: i32, mode: i32, to: *mut i32, safe: i32) -> i32 { _wsopen_s(to, n, how, share, mode) }
+    fn _sopen_dispatch(n: *const u8, how: i32, share: i32, mode: i32, to: *mut i32, safe: i32) -> i32 { _sopen_s(to, n, how, share, mode) }
     fn _wsopen_s(to: *mut i32, n: *const u16, how: i32, share: i32, mode: i32) -> i32 { *to = open(&wide(n), how); if *to < 0 { *crt::errno_at() } else { 0 } }
     fn _creat(n: *const u8, mode: i32) -> i32 { open(&narrow(n), 0x301) }
     fn _dup(n: i32) -> i32 { dup(n, None) }
@@ -202,6 +204,8 @@ win! {
     fn _spawnvp(mode: i32, n: *const u8, a: usize) -> isize { spawn(mode, &along(&narrow(n)), list(a), None) }
     fn _spawnvpe(mode: i32, n: *const u8, a: usize, e: usize) -> isize { spawn(mode, &along(&narrow(n)), list(a), (e != 0).then(|| list(e))) }
     fn _wspawnve(mode: i32, n: *const u16, a: usize, e: usize) -> isize { spawn(mode, &wide(n), wide_list(a), (e != 0).then(|| wide_list(e))) }
+    fn _wexecv(n: *const u16, a: usize) -> isize { spawn(2, &wide(n), wide_list(a), None) }
+    fn _wexecve(n: *const u16, a: usize, e: usize) -> isize { spawn(2, &wide(n), wide_list(a), (e != 0).then(|| wide_list(e))) }
     fn _wspawnv(mode: i32, n: *const u16, a: usize) -> isize { spawn(mode, &wide(n), wide_list(a), None) }
     fn _wspawnvp(mode: i32, n: *const u16, a: usize) -> isize { spawn(mode, &along(&wide(n)), wide_list(a), None) }
     fn _wspawnvpe(mode: i32, n: *const u16, a: usize, e: usize) -> isize { spawn(mode, &along(&wide(n)), wide_list(a), (e != 0).then(|| wide_list(e))) }

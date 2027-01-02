@@ -92,7 +92,7 @@ def ours(bits, dll):
         c = s.msiexec(f"/i one{bits}.msi /qn {a}")
         now = s.files()
         back = now.pop("C/ProgramData/went back.txt", None)
-        check(n(f"{how}, nothing is left"), c == 1603 and back and now == empty and s.registry() == blank, (c, set(now) ^ set(empty), s.last()))
+        check(n(f"{how}, nothing is left"), c == 1603 and back and now == empty and s.registry() == blank, (c, back, {k for k in set(now) | set(empty) if now.get(k) != empty.get(k)}, [l for l in s.registry().splitlines() if l not in blank.splitlines()][:20], s.last()[-300:]))
         if back:
             os.remove(s.c("ProgramData/went back.txt"))
     c = s.msiexec(f"/i one{bits}.msi /qn")

@@ -162,8 +162,12 @@ impl Work {
                 if value.is_none() && !there || only_new && had.is_some() { return Ok(()) }
                 if let Some(d) = path::real(&file).parent() { self.dir(d).map_err(|e| why(&e, &called(&file)))?; }
                 if !there { self.undo.push(Undo::Made(path::real(&file))); }
+                let off = value.is_none();
                 if said::write(&section, Some(key.clone()), value, &file) == 0 { return super::fail(format!("{} couldn’t be written.", called(&file))) }
-                self.undo.push(Undo::Ini(file, section, key, had));
+                self.undo.push(Undo::Ini(file.clone(), section, key, had));
+                // (a file that says nothing any more goes too)
+                let p = path::real(&file);
+                if off && std::fs::read_to_string(&p).is_ok_and(|t| t.trim_start_matches('\u{feff}').lines().all(|l| l.trim().is_empty() || l.trim().starts_with('['))) { self.aside(&p).map_err(|e| why(&e, &called(&file)))?; }
             }
             Op::Register(dll, on) => { self.tell(&called(&dll), 0); let r = own::register(s, &dll, on); if let Err(e) = r { if on { return Err(e) } super::log(&e.said); } }
             Op::Own(c) => match c.when {

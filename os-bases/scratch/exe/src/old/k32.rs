@@ -173,6 +173,9 @@ win! {
 
     fn SetUnhandledExceptionFilter(f: u32) -> u32 { seh::last_word(f) }
     fn AddVectoredExceptionHandler(first: u32, f: u32) -> u32 { seh::first_word(f, first != 0) }
+    // (Go asks for these only in 64 bit: kept in mind is enough)
+    fn AddVectoredContinueHandler(first: u32, f: u32) -> u32 { f }
+    fn RemoveVectoredContinueHandler(f: u32) -> u32 { 1 }
     fn RemoveVectoredExceptionHandler(f: u32) -> u32 { seh::no_first_word(f) as u32 }
     fn RtlPcToFileHeader(pc: usize, base: *mut u32) -> usize { let b = crate::pe::module_at(pc).map_or(0, |m| m.0); *base = b as u32; b }
 

@@ -326,6 +326,8 @@ win! {
     fn UpdateProcThreadAttribute(l: usize, f: u32, what: usize, v: usize, n: usize, a: usize, b: usize) -> i32 { if matches!(what, 0x20002 | 0x20007) { 1 } else { set_error(facts::ERROR_NOT_SUPPORTED); 0 } }
     fn DeleteProcThreadAttributeList(l: usize) {}
     fn AddVectoredExceptionHandler(first: u32, f: Back) -> usize { unwind::first_word(f, first != 0) }
+    fn AddVectoredContinueHandler(first: u32, f: Back) -> usize { unwind::then_word(f, first != 0) }
+    fn RemoveVectoredContinueHandler(f: usize) -> u32 { unwind::no_then_word(f) as u32 }
     fn RemoveVectoredExceptionHandler(f: usize) -> u32 { unwind::no_first_word(f) as u32 }
     fn IsBadStringPtrA(p: usize, n: usize) -> i32 { IsBadReadPtr(p, 1) }
     fn IsBadStringPtrW(p: usize, n: usize) -> i32 { IsBadReadPtr(p, 2) }
