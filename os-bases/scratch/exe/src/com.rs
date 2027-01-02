@@ -63,7 +63,7 @@ impl std::fmt::Display for Guid {
         write!(f, "{{{:08X}-{:04X}-{:04X}-{:02X}{:02X}-{:02X}{:02X}{:02X}{:02X}{:02X}{:02X}}}", self.0, self.1, self.2, b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7])
     }
 }
-fn parsed(t: &str) -> Option<Guid> {
+pub fn parsed(t: &str) -> Option<Guid> {
     let b = t.as_bytes();
     let right = b.len() == 38 && b.iter().enumerate().all(|(i, c)| match i { 0 => *c == b'{', 37 => *c == b'}', 9 | 14 | 19 | 24 => *c == b'-', _ => c.is_ascii_hexdigit() });
     right.then(|| guid(t))

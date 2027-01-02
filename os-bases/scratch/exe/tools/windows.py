@@ -13,7 +13,7 @@ import re
 import sys
 
 ROOT = os.path.join(sys.argv[1], 'src/Windows/Win32')
-FILES = ['Foundation', 'Graphics/Direct3D', 'Devices/HumanInterfaceDevice', 'Devices/FunctionDiscovery', 'Media', 'Media/Audio', 'Media/Audio/DirectSound', 'Media/Audio/Endpoints', 'Media/Audio/XAudio2',
+FILES = ['Foundation', 'NetworkManagement/IpHelper', 'NetworkManagement/Ndis', 'Graphics/Direct3D', 'Devices/HumanInterfaceDevice', 'Devices/FunctionDiscovery', 'Media', 'Media/Audio', 'Media/Audio/DirectSound', 'Media/Audio/Endpoints', 'Media/Audio/XAudio2',
          'Media/KernelStreaming', 'Media/Multimedia', 'System/Com', 'System/Com/StructuredStorage', 'System/Variant', 'UI/Input/XboxController', 'UI/Shell/PropertiesSystem',
          'Networking/WinSock', 'Security', 'Security/Authorization', 'Storage/FileSystem', 'System/Console', 'System/Diagnostics/ToolHelp', 'System/IO', 'System/Ioctl', 'System/JobObjects', 'System/Pipes', 'System/Registry',
          'System/SystemInformation', 'System/SystemServices', 'System/Threading', 'System/Time', 'UI/Shell', '../Wdk/Graphics/Direct3D', 'Graphics/Gdi', 'UI/Controls', 'UI/Controls/Dialogs', 'UI/Shell/Common', 'Graphics/Printing', 'Storage/Xps', 'UI/Input', 'UI/WindowsAndMessaging', 'Security/Authentication/Identity', 'Security/Credentials', 'Security/Cryptography', 'Networking/WinHttp', 'Networking/WinInet', 'System/Com/Urlmon', 'System/WindowsProgramming', 'System/Diagnostics/Debug', 'System/Kernel']
@@ -53,7 +53,7 @@ INTERNET_PROXY_INFO SCHANNEL_CRED SCH_CREDENTIALS SecBuffer SecBufferDesc SecPkg
 SecPkgContext_ConnectionInfo SecPkgContext_Sizes SecPkgContext_StreamSizes SecPkgInfoW SecurityFunctionTableW TLS_PARAMETERS URL_COMPONENTS URL_COMPONENTSW
 WINHTTP_ASYNC_RESULT WINHTTP_CURRENT_USER_IE_PROXY_CONFIG WINHTTP_PROXY_INFO
 CRYPTPROTECT_PROMPTSTRUCT
-CONTEXT WOW64_CONTEXT STATSTG TASKDIALOGCONFIG TASKDIALOG_BUTTON MODULEENTRY32 MODULEENTRY32W THREADENTRY32'''.split()
+CONTEXT WOW64_CONTEXT STATSTG TASKDIALOGCONFIG TASKDIALOG_BUTTON MODULEENTRY32 MODULEENTRY32W THREADENTRY32 IP_ADAPTER_ADDRESSES_LH IP_ADAPTER_UNICAST_ADDRESS_LH IP_ADAPTER_GATEWAY_ADDRESS_LH IP_ADAPTER_DNS_SERVER_ADDRESS_XP SOCKET_ADDRESS'''.split()
 CONSTANTS = '''CALG_MD5 FileOpenDialog FileSaveDialog MM_MOM_OPEN MM_MOM_CLOSE MM_MOM_DONE MM_MOM_POSITIONCB MIDIERR_UNPREPARED MIDIERR_STILLPLAYING MIDIERR_NODEVICE MIDIERR_INVALIDSETUP MIDIERR_NOMAP MOD_SWSYNTH MIDICAPS_VOLUME MIDICAPS_LRVOLUME MIDICAPS_CACHE MIDICAPS_STREAM
 MHDR_DONE MHDR_PREPARED MHDR_INQUEUE MHDR_ISSTRM MIDIPROP_SET MIDIPROP_GET MIDIPROP_TIMEDIV MIDIPROP_TEMPO TIME_TICKS TIME_MIDI MEVT_F_CALLBACK
 GUID_ConstantForce GUID_RampForce GUID_Square GUID_Sine GUID_Triangle GUID_SawtoothUp GUID_SawtoothDown GUID_Spring GUID_Damper GUID_Inertia GUID_Friction DIEFT_ALL DIEFT_CONSTANTFORCE DIEFT_RAMPFORCE DIEFT_PERIODIC DIEFT_CONDITION DIEFT_FFATTACK

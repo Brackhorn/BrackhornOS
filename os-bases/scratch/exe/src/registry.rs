@@ -103,6 +103,9 @@ const FILES: [&str; 2] = ["user.reg", "machine.reg"];
 fn stamp(f: &Path) -> Stamp { std::fs::metadata(f).ok().map(|m| (m.ino(), m.len(), m.mtime(), m.mtime_nsec())) }
 fn stamps() -> [Stamp; 2] { FILES.map(|n| stamp(&folder().join(n))) }
 
+/// When its files were last written: another one means something may have changed.
+pub fn when() -> impl PartialEq { stamps() }
+
 /// (what isn't the registry itself is in folders of its own: whoever reads user*.reg finds only the one that counts)
 fn before(d: &Path, n: &str) -> PathBuf { d.join("before").join(n) }
 fn load(d: &Path, n: &str) -> (Key, bool) {
@@ -173,7 +176,7 @@ static OPEN: Mutex<Vec<Option<String>>> = Mutex::new(Vec::new());
 const OURS: usize = 0x4000_0000;
 fn give(p: String) -> usize { let mut o = OPEN.lock().unwrap(); let i = o.iter().position(Option::is_none).unwrap_or(o.len()); if i == o.len() { o.push(Some(p)); } else { o[i] = Some(p); } OURS + i * 4 + 4 }
 /// (the five that are always open also come as a 32 bit number that's been made longer with its sign)
-fn name_of(h: usize) -> Option<String> { match h as u32 { facts::HKEY_CLASSES_ROOT => return Some(CLASSES.into()), facts::HKEY_CURRENT_USER => return Some(USER.into()), facts::HKEY_LOCAL_MACHINE => return Some(MACHINE.into()), facts::HKEY_USERS => return Some(USERS.into()), facts::HKEY_CURRENT_CONFIG => return Some(CONFIG.into()), _ => {} } if h < OURS { return None } OPEN.lock().unwrap().get((h - OURS) / 4 - 1)?.clone() }
+pub fn name_of(h: usize) -> Option<String> { match h as u32 { facts::HKEY_CLASSES_ROOT => return Some(CLASSES.into()), facts::HKEY_CURRENT_USER => return Some(USER.into()), facts::HKEY_LOCAL_MACHINE => return Some(MACHINE.into()), facts::HKEY_USERS => return Some(USERS.into()), facts::HKEY_CURRENT_CONFIG => return Some(CONFIG.into()), _ => {} } if h < OURS { return None } OPEN.lock().unwrap().get((h - OURS) / 4 - 1)?.clone() }
 fn join(a: &str, b: &str) -> String { let b = b.trim_matches('\\'); if b.is_empty() { a.into() } else { format!("{a}\\{b}") } }
 fn begins<'a>(p: &'a str, with: &str) -> Option<&'a str> { let h = p.get(..with.len())?; (h.eq_ignore_ascii_case(with) && matches!(p.as_bytes().get(with.len()), None | Some(b'\\'))).then(|| p[with.len()..].trim_start_matches('\\')) }
 /// Where a key really is: HKEY_CLASSES_ROOT is what you have and what the PC has together, yours first.

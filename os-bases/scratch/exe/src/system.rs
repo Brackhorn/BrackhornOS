@@ -116,7 +116,7 @@ unsafe extern "win64" fn worker(_: usize) -> u32 {
         if r.timed_out() && p.work.is_empty() { p.all -= 1; return 0 }
     }
 }
-fn give_away(w: Box<dyn FnOnce() + Send>) {
+pub fn give_away(w: Box<dyn FnOnce() + Send>) {
     let mut p = POOL.0.lock().unwrap();
     p.work.push_back(w);
     if p.idle < p.work.len() && p.all < 500 { p.all += 1; drop(p); let _ = run::thread(worker as *const () as usize, 0, 1 << 20, |_| {}, |_| {}); } else { POOL.1.notify_one(); }

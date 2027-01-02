@@ -3,7 +3,7 @@
 
 use std::{collections::HashMap, path::PathBuf, sync::{atomic::{AtomicUsize, Ordering::SeqCst}, Mutex}};
 
-use crate::{com::{bad, long, set_word, word, Hr, OK}, facts, gdi::region::Rect, k32, links, path, registry, user::{self, input, look}, win::*};
+use crate::{com::{bad, long, set_word, word, Guid, Hr, OK}, facts, gdi::region::Rect, k32, links, path, registry, user::{self, input, look}, win::*};
 
 // ---- hashes (the old CryptoAPI, and bcrypt's)
 fn md5(b: &[u8]) -> [u8; 16] {
@@ -51,6 +51,8 @@ unsafe fn thread(h: Handle, to: *mut u32, begin: bool) -> i32 {
     for (k, v) in [(1, 0), (2, *t), (3, std::process::id()), (4, 8), (5, 0), (6, 0)] { *to.add(k) = v; }
     1
 }
+
+unsafe fn id_text(g: *const Guid) -> String { (if g.is_null() { Guid::default() } else { *g }).to_string().trim_matches(['{', '}']).to_lowercase() }
 
 /// Whether bytes look like wide letters. What was looked for and found: 8 they begin the way such a file does, 2 and 1 most of them are plain ones.
 unsafe fn wide_ones(p: *const u8, n: i32, want: *mut u32) -> bool {
@@ -150,7 +152,45 @@ win! {
     fn RegQueryValueW(k: usize, sub: *const u16, to: *mut u16, n: *mut i32) -> u32 { let mut room = if n.is_null() { 0 } else { (*n).max(0) as u32 }; let r = registry::RegGetValueW(k, sub, std::ptr::null(), 2, std::ptr::null_mut(), to as _, &mut room); if !n.is_null() { *n = room as i32; } r }
     fn RegSetValueW(k: usize, sub: *const u16, kind: u32, t: *const u16, n: u32) -> u32 { let mut h = 0; let r = registry::RegCreateKeyExW(k, sub, 0, 0, 0, 0x2001f, 0, &mut h, std::ptr::null_mut()); if r != 0 { return r } let v = user::convert::w0(&wide(t)); let r = registry::RegSetValueExW(h, std::ptr::null(), 0, 1, v.as_ptr() as _, v.len() as u32 * 2); registry::RegCloseKey(h); r }
 
+    // ---- rpcrt4: ids as texts (without the brackets others put around them)
+    fn UuidToStringW(g: *const Guid, out: *mut usize) -> u32 { let t = w(&id_text(g)); *out = crate::com::CoTaskMemAlloc(t.len() * 2 + 2); if *out == 0 { return 14 } put(&t, *out as *mut u16, t.len() + 1); 0 }
+    fn UuidToStringA(g: *const Guid, out: *mut usize) -> u32 { let t = id_text(g); *out = crate::com::CoTaskMemAlloc(t.len() + 1); if *out == 0 { return 14 } put(t.as_bytes(), *out as *mut u8, t.len() + 1); 0 }
+    fn RpcStringFreeW(p: *mut usize) -> u32 { crate::com::CoTaskMemFree(*p); *p = 0; 0 }
+    fn RpcStringFreeA(p: *mut usize) -> u32 { crate::com::CoTaskMemFree(*p); *p = 0; 0 }
+    fn UuidFromStringW(t: *const u16, g: *mut Guid) -> u32 { *g = Guid::default(); if t.is_null() { return 0 } match crate::com::parsed(&format!("{{{}}}", wide(t))) { Some(v) => { *g = v; 0 } None => 1705 } }
+    fn UuidFromStringA(t: *const u8, g: *mut Guid) -> u32 { *g = Guid::default(); if t.is_null() { return 0 } match crate::com::parsed(&format!("{{{}}}", narrow(t))) { Some(v) => { *g = v; 0 } None => 1705 } }
+    fn UuidCompare(a: *const Guid, b: *const Guid, s: *mut u32) -> i32 { *s = 0; let k = |g: *const Guid| if g.is_null() { Guid::default() } else { *g }; let (a, b) = (k(a), k(b)); (a.0, a.1, a.2, a.3).cmp(&(b.0, b.1, b.2, b.3)) as i32 }
+    fn UuidEqual(a: *const Guid, b: *const Guid, s: *mut u32) -> i32 { (UuidCompare(a, b, s) == 0) as i32 }
+    fn UuidIsNil(g: *const Guid, s: *mut u32) -> i32 { *s = 0; (g.is_null() || *g == Guid::default()) as i32 }
+    fn UuidCreateNil(g: *mut Guid) -> u32 { *g = Guid::default(); 0 }
+
+    fn ProcessIdToSessionId(pid: u32, out: *mut u32) -> i32 { *out = 1; 1 }
+    fn SetLocalTime(t: usize) -> i32 { set_error(err::DENIED); 0 }
+    fn SHDeleteKeyW(k: usize, n: *const u16) -> u32 { registry::RegDeleteTreeW(k, n) }
+    fn SHDeleteKeyA(k: usize, n: *const u8) -> u32 { registry::RegDeleteTreeA(k, n) }
+    // (QITAB: for each face its id and how far into the object it is, until one without)
+    fn QISearch(p: usize, t: usize, iid: *const Guid, out: *mut usize) -> Hr {
+        *out = 0;
+        let (mut at, step, unknown) = (t, if long() == 8 { 16 } else { 8 }, Guid(0, 0, 0, [0xc0, 0, 0, 0, 0, 0, 0, 0x46]));
+        while word(at) != 0 {
+            let id = *(word(at) as *const Guid);
+            if id == *iid || *iid == unknown { let o = p + *((at + long()) as *const u32) as usize; let add: extern "win64" fn(usize) -> u32 = std::mem::transmute(crate::old::back(word(word(o) + long()))); add(o); *out = o; return OK }
+            at += step;
+        }
+        bad(0x8000_4002)
+    }
+
     // ---- user32
+    fn GetUserObjectInformationA(h: usize, k: i32, p: *mut u8, n: u32, need: *mut u32) -> i32 {
+        if k != 2 && k != 3 { return user::misc::GetUserObjectInformationW(h, k, p, n, need) }
+        let (mut b, mut k2) = ([0u16; 64], 0);
+        if user::misc::GetUserObjectInformationW(h, k, b.as_mut_ptr() as _, 128, &mut k2) == 0 { return 0 }
+        let t: Vec<u8> = b.iter().take_while(|c| **c != 0).map(|c| *c as u8).chain([0]).collect();
+        if !need.is_null() { *need = t.len() as u32; }
+        if n < t.len() as u32 { set_error(err::ROOM); return 0 }
+        std::ptr::copy_nonoverlapping(t.as_ptr(), p, t.len());
+        1
+    }
     fn _TrackMouseEvent(p: *const u32) -> i32 { input::TrackMouseEvent(p) }
     // (nobody reads windows aloud through this yet: whoever tells it loses nothing)
     fn NotifyWinEvent(what: u32, h: usize, part: i32, of: i32) {}

@@ -31,11 +31,11 @@ type Handler = extern "win64" fn(*mut Record, u64, *mut Context, *mut Dispatch) 
 static MADE: Mutex<Vec<(usize, usize, usize)>> = Mutex::new(Vec::new());
 /// Code a program makes all the time (Mono's, .NET's), whose notes it gives when asked: its name for it, where it is and how long, whom to ask and with what.
 type Asked = extern "win64" fn(u64, usize) -> *const [u32; 3];
-static ASKED: Mutex<Vec<(usize, u64, u32, Asked, usize)>> = Mutex::new(Vec::new());
+static ASKS: Mutex<Vec<(usize, u64, u32, Asked, usize)>> = Mutex::new(Vec::new());
 
 /// The note of the function an address is in: begins, ends, what it put on the stack (each counted from the program's beginning).
 unsafe fn function(pc: u64) -> Option<(u64, *const [u32; 3])> {
-    let asked = ASKED.lock().unwrap().iter().find(|a| pc >= a.1 && pc - a.1 < a.2 as u64).map(|a| (a.1, a.3, a.4));
+    let asked = ASKS.lock().unwrap().iter().find(|a| pc >= a.1 && pc - a.1 < a.2 as u64).map(|a| (a.1, a.3, a.4));
     if let Some((base, ask, with)) = asked { let f = ask(pc, with); return (!f.is_null()).then_some((base, f)) }
     let (base, table, n) = pe::notes(pc as usize).or_else(|| MADE.lock().unwrap().iter().find(|m| (0..m.1).any(|i| { let f = *(m.0 as *const [u32; 3]).add(i); pc >= m.2 as u64 + f[0] as u64 && pc < m.2 as u64 + f[1] as u64 })).map(|m| (m.2, m.0, m.1)))?;
     let (at, t) = ((pc - base as u64) as u32, table as *const [u32; 3]);
@@ -303,8 +303,8 @@ mod rest {
         fn RtlVirtualUnwind(kind: u32, base: u64, pc: u64, f: *const [u32; 3], c: *mut Context, data: *mut u64, frame: *mut u64, x: usize) -> u64 { let (h, d, fr) = up(base, pc, f, &mut *c, kind as u8); *data = d; *frame = fr; h }
         fn RtlPcToFileHeader(pc: usize, base: *mut usize) -> usize { let b = pe::module_at(pc).map_or(0, |m| m.0); *base = b; b }
         fn RtlAddFunctionTable(t: usize, n: u32, base: usize) -> u8 { MADE.lock().unwrap().push((t, n as usize, base)); 1 }
-        fn RtlDeleteFunctionTable(t: usize) -> u8 { MADE.lock().unwrap().retain(|m| m.0 != t); ASKED.lock().unwrap().retain(|a| a.0 != t); 1 }
-        fn RtlInstallFunctionTableCallback(id: usize, base: u64, n: u32, ask: crate::win::Back, with: usize, dll: *const u16) -> u8 { if ask == 0 || id & 3 != 3 { return 0 } ASKED.lock().unwrap().push((id, base, n, std::mem::transmute::<usize, Asked>(ask), with)); 1 }
+        fn RtlDeleteFunctionTable(t: usize) -> u8 { MADE.lock().unwrap().retain(|m| m.0 != t); ASKS.lock().unwrap().retain(|a| a.0 != t); 1 }
+        fn RtlInstallFunctionTableCallback(id: usize, base: u64, n: u32, ask: crate::win::Back, with: usize, dll: *const u16) -> u8 { if ask == 0 || id & 3 != 3 { return 0 } ASKS.lock().unwrap().push((id, base, n, std::mem::transmute::<usize, Asked>(ask), with)); 1 }
         fn SetUnhandledExceptionFilter(f: usize) -> usize { last_word(f) }
     }
 }
