@@ -171,3 +171,4 @@ Interlocked…, `_ftol`) never leave 32 bit. What's left of a call is mostly the
 
 What can stand in the way: a processor or Linux without `wrfsbase`, a system that forbids memory that's written and run, a limit on addresses
 (`ulimit -v`). Each is said in words. A program that puts something in `fs` itself (`mov fs, ax`) loses its thread block: no ordinary one does.
+
