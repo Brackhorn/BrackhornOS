@@ -1,0 +1,59 @@
+The games for Linux weren't made:
+[01m[K/tmp/games/SDL2-2.30.5/src/audio/pipewire/SDL_pipewire.c:593:37:[m[K [01;31m[Kerror: [m[Kpassing argument 1 of ‘[01m[Kpw_node_enum_params[m[K’ from incompatible pointer type [[01;31m[K-Wincompatible-pointer-types[m[K]
+  593 |             pw_node_enum_params([01;34m[Kn[m[K[01;34m[Ko[m[K[01;34m[Kd[m[K[01;34m[Ke[m[K[01;34m[K-[m[K[01;34m[K>[m[K[01;34m[Kp[m[K[01;34m[Kr[m[K[01;34m[Ko[m[K[01;34m[Kx[m[K[01;34m[Ky[m[K, 0, info->params[i].id, 0, 0, NULL);
+      |                                 [01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K^[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K[01;34m[K~[m[K
+      |                                     [01;34m[K|[m[K
+      |                                     [01;34m[Kstruct pw_proxy *[m[K
+In file included from [01m[K/usr/include/pipewire-0.3/pipewire/pipewire.h:27[m[K,
+                 from [01m[K/tmp/games/SDL2-2.30.5/src/audio/pipewire/SDL_pipewire.h:28[m[K,
+                 from [01m[K/tmp/games/SDL2-2.30.5/src/audio/pipewire/SDL_pipewire.c:29[m[K:
+[01m[K/usr/include/pipewire-0.3/pipewire/node.h:208:58:[m[K [01;36m[Knote: [m[Kexpected ‘[01m[K[01;32m[Kstruct pw_node *[m[K[m[K’ but argument is of type ‘[01m[K[01;34m[Kstruct pw_proxy *[m[K[m[K’
+  208 | PW_API_NODE_IMPL int pw_node_enum_params([01;32m[Ks[m[K[01;32m[Kt[m[K[01;32m[Kr[m[K[01;32m[Ku[m[K[01;32m[Kc[m[K[01;32m[Kt[m[K[01;32m[K [m[K[01;32m[Kp[m[K[01;32m[Kw[m[K[01;32m[K_[m[K[01;32m[Kn[m[K[01;32m[Ko[m[K[01;32m[Kd[m[K[01;32m[Ke[m[K[01;32m[K [m[K[01;32m[K*[m[K[01;32m[Ko[m[K[01;32m[Kb[m[K[01;32m[Kj[m[K[01;32m[Ke[m[K[01;32m[Kc[m[K[01;32m[Kt[m[K,
+      |                                          [01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K^[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K[01;32m[K~[m[K
+gmake[2]: *** [CMakeFiles/SDL2.dir/build.make:2165: CMakeFiles/SDL2.dir/src/audio/pipewire/SDL_pipewire.c.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:156: CMakeFiles/SDL2.dir/all] Error 2
+gmake: *** [Makefile:136: all] Error 2
+chocolate-doom.exe needs: advapi32: RegLoadMUIStringW  | imm32: ImmGetCandidateListW ImmGetIMEFileNameA ImmSetCompositionStringW  | iphlpapi: GetAdaptersInfo  | kernel32: EnumResourceLanguagesA EnumSystemLocalesA GetComputerNameA GetSystemTimeAdjustment GetThreadContext Module32FirstW Module32NextW SetThreadContext SuspendThread TerminateThread  | ole32: CoGetInterfaceAndReleaseStream CoMarshalInterThreadInterfaceInStream  | setupapi: CM_Get_Device_IDA CM_Get_Parent CM_Locate_DevNodeA SetupDiGetDeviceInterfaceAlias SetupDiGetDeviceInterfaceDetailA SetupDiGetDeviceInterfaceDetailW SetupDiGetDeviceRegistryPropertyA SetupDiGetDeviceRegistryPropertyW SetupDiOpenDeviceInterfaceRegKey  | shlwapi: PathCombineW PathIsUNCW  | winmm: midiInGetErrorTextA  | ws2_32: WSADuplicateSocketW 
+chocolate-doom.exe needs: advapi32: RegLoadMUIStringW  | imm32: ImmGetCandidateListW ImmGetIMEFileNameA ImmSetCompositionStringW  | iphlpapi: GetAdaptersInfo  | kernel32: EnumResourceLanguagesA EnumSystemLocalesA GetComputerNameA GetSystemTimeAdjustment GetThreadContext Module32FirstW Module32NextW SetThreadContext SuspendThread TerminateThread  | ole32: CoGetInterfaceAndReleaseStream CoMarshalInterThreadInterfaceInStream  | setupapi: CM_Get_Device_IDA CM_Get_Parent CM_Locate_DevNodeA SetupDiGetDeviceInterfaceAlias SetupDiGetDeviceInterfaceDetailA SetupDiGetDeviceInterfaceDetailW SetupDiGetDeviceRegistryPropertyA SetupDiGetDeviceRegistryPropertyW SetupDiOpenDeviceInterfaceRegKey  | shlwapi: PathCombineW PathIsUNCW  | winmm: midiInGetErrorTextA  | ws2_32: WSADuplicateSocketW 
+gzdoom.exe needs: comctl32: #345 
+libsndfile-1.dll needs: everything: it 
+openal32.dll needs: kernel32: GetSystemTimeAdjustment GetThreadContext SetThreadContext SuspendThread 
+zmusic.dll needs: everything: it 
+chocolate-doom: the mouse turns the player (0.219 of the picture)
+chocolate-doom: sound for 13.3 s of 13.7, 0.32 at the loudest
+chocolate-doom-32-bit: the mouse turns the player (0.227 of the picture)
+chocolate-doom-32-bit: sound for 13.3 s of 13.7, 0.32 at the loudest
+WRONG gzdoom: walked: only 0.000 of the picture is another one. Ended: None. Its last words: the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+
+WRONG gzdoom: turned: only 0.000 of the picture is another one. Ended: None. Its last words: the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+
+WRONG gzdoom: turned-back: only 0.000 of the picture is another one. Ended: None. Its last words: the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+
+WRONG gzdoom: a shot took no ammunition. Ended: None. Its last words: the sound system takes nothing: it has room for 0, 25ms until it's heard, 9600 went
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+MESA-EGL: warning: failed to get driver name for fd -1
+MESA: error: ZINK: failed to choose pdev
+MESA-EGL: warning: egl: failed to create dri2 screen
+
+gzdoom: the mouse does not turn the player (0.000 of the picture)
+gzdoom: sound for 10.0 s of 13.5, 0.40 at the loudest
+NOT YET gzdoom
+TIMED went wrong: FileNotFoundError(2, 'No such file or directory')
+ALL RIGHT

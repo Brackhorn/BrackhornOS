@@ -1,0 +1,3 @@
+00:00:00.127 [ERROR] [wlr] [xwayland/server.c:472] Cannot find Xwayland binary "/usr/bin/Xwayland"
+00:00:00.127 [ERROR] [sway/server.c:517] Failed to start Xwayland
+2027-01-02 12:47:34 - [main.c:282] Found config * for output HEADLESS-1 ((null))
