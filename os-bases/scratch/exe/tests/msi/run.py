@@ -51,7 +51,8 @@ class Space:
             r = os.path.relpath(d, self.at)
             if re.match(r"C/Windows/(Temp|System32|SysWOW64)|registry|keys|AppData/Local/Temp", r):
                 continue
-            out[r + "/"] = ""
+            if r != "C/Windows/Installer":  # (where what's installed is written down: it stays, also empty)
+                out[r + "/"] = ""
             for f in fs:
                 if f != "lock":
                     out[f"{r}/{f}"] = hashlib.sha256(open(f"{d}/{f}", "rb").read()).hexdigest()

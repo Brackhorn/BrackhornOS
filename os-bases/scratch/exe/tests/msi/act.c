@@ -9,7 +9,7 @@ static void put(const WCHAR *f, const WCHAR *t) { char b[600]; DWORD k, n = Wide
 __declspec(dllexport) UINT __stdcall Look(MSIHANDLE m) {
     WCHAR t[600]; DWORD n = 600; INSTALLSTATE was, to; MSIHANDLE d, v, r, q;
     CHECK(!MsiGetPropertyW(m, L"ProductName", t, &n) && !wcscmp(t, L"North Sketcher") && n == 14); n = 3; CHECK(MsiGetPropertyW(m, L"ProductName", t, &n) == ERROR_MORE_DATA && n == 14 && !wcscmp(t, L"No"));
-    n = 600; CHECK(!MsiGetPropertyW(m, L"NoSuchThing", t, &n) && !n && !*t); char a[60]; n = 60; CHECK(!MsiGetPropertyA(m, "NOTE", a, &n) && !strncmp(a, "North Sketcher in C:\\", 21));
+    n = 600; CHECK(!MsiGetPropertyW(m, L"NoSuchThing", t, &n) && !n && !*t); char a[90]; n = 90; CHECK(!MsiGetPropertyA(m, "NOTE", a, &n) && !strncmp(a, "North Sketcher in C:\\", 21));
     n = 600; CHECK(!MsiGetTargetPathW(m, L"INSTALLDIR", t, &n) && n > 10 && t[n - 1] == '\\');
     CHECK(!MsiGetFeatureStateW(m, L"Main", &was, &to) && was == INSTALLSTATE_ABSENT && to == INSTALLSTATE_LOCAL && !MsiGetComponentStateW(m, L"App", &was, &to) && to == INSTALLSTATE_LOCAL && MsiGetFeatureStateW(m, L"None", &was, &to) == ERROR_UNKNOWN_FEATURE);
     CHECK(!MsiGetMode(m, MSIRUNMODE_SCHEDULED) && MsiEvaluateConditionW(m, L"NOT Installed AND &Main = 3") == MSICONDITION_TRUE && MsiEvaluateConditionW(m, L"a b") == MSICONDITION_ERROR);
