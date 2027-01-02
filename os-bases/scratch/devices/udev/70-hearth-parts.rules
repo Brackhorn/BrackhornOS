@@ -1,0 +1,9 @@
+# Hearth's own, for what systemd's rules leave out on a system without systemd.
+# Virtual keyboards, mice and pads (Hearth's own, Steam's) and pads' raw side: for whoever is at the PC.
+KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", TAG+="uaccess", OPTIONS+="static_node=uinput"
+KERNEL=="uhid", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uhid"
+# (Controllers' raw side: 60-hearth-controllers.rules, by the controllers' own numbers. Never by maker alone: Microsoft, Asus and
+# Lenovo make keyboards too.)
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="28de", MODE="0660", TAG+="uaccess"
+# Proton's faster waiting (ntsync)
+KERNEL=="ntsync", MODE="0666"
