@@ -1,0 +1,37 @@
+card0
+card1
+total 0
+crw-rw-rw- 1 root video 226, 0 Jan  2 12:55 card0
+crw-rw-rw- 1 root video 226, 1 Jan  2 12:46 card1
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activating service name='org.freedesktop.systemd1' requested by ':1.0' (uid=1001 pid=13406 comm="systemctl --user import-environment WAYLAND_DISPLA" label="unconfined")
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=13412 comm="/tmp/desk-bin/brackhorn-portal --start-frontend" label="unconfined")
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activating service name='org.freedesktop.portal.Documents' requested by ':1.6' (uid=1001 pid=13420 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.9' (uid=1001 pid=13442 comm="/usr/libexec/xdg-document-portal" label="unconfined")
+dbus-daemon[13390]: [session uid=1001 pid=13390] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[13390]: [session uid=1001 pid=13390] Successfully activated service 'org.freedesktop.portal.Documents'
+Ignoring invalid max threads value 4294967295 > max (100000).
+
+(/usr/libexec/xdg-desktop-portal:13420): xdg-desktop-portal-WARNING **: 12:56:02.234: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+
+(/usr/libexec/xdg-desktop-portal:13420): xdg-desktop-portal-WARNING **: 12:56:02.235: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+
+(/usr/libexec/xdg-desktop-portal:13420): xdg-desktop-portal-WARNING **: 12:56:02.235: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+
+(/usr/libexec/xdg-desktop-portal:13420): xdg-desktop-portal-WARNING **: 12:56:02.235: No skeleton to export
+dbus-daemon[13390]: [session uid=1001 pid=13390] Activating service name='org.freedesktop.impl.portal.desktop.brackhorn' requested by ':1.6' (uid=1001 pid=13420 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+dbus-daemon[13390]: [session uid=1001 pid=13390] Successfully activated service 'org.freedesktop.impl.portal.desktop.brackhorn'
+dbus-daemon[13390]: [session uid=1001 pid=13390] Successfully activated service 'org.freedesktop.portal.Desktop'
+ok    the screen is 1920 x 1080 
+ok    Files is there 
+ok    Sketcher is there 
+ok    it counts in the screen's own dots 
+ok    a click arrives where it is 
+window [110, 34, 1060, 608] said [(1590, 807)] [('795', '351')]
+ok    the menu's first line is where it's seen 
+ok    and its question ends 
+ok    its dialog is there 
+ok    and ends 
+ok    PuTTY's settings are there 
+ALL RIGHT
+Brackhorn portal: display disconnected; releasing backend bus name

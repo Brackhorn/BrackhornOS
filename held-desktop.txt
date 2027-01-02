@@ -1,0 +1,51 @@
+ INFO starting Brackhorn version="0.1.0" nested=false
+ INFO loaded config file="/tmp/held/.config/brackhorn/config.toml"
+ INFO using GPU primary=card0
+ WARN Unable to become drm master, assuming unprivileged mode
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to retrieve device information
+ WARN Erroneous EGL call didn't set EGLError
+ INFO listening on wayland socket socket="wayland-1"
+ INFO generated palette seed="#3c1c1b" primary="#f7630c"
+ INFO connecting output name="Virtual-2" make="" model="" mode=(1920, 1080) refresh=60.0
+ WARN failed to create signaled syncobj err=Os { code: 95, kind: Unsupported, message: "Operation not supported" }
+ INFO output ready name="Virtual-2" format=DrmFourcc(XR24) hdr=false scale=1.5
+Failed to import environment: Process org.freedesktop.systemd1 exited with status 1
+ INFO exported session environment vars=["WAYLAND_DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP", "XDG_SESSION_TYPE", "PATH", "GTK_USE_PORTAL", "XCURSOR_THEME"]
+ WARN failed to start Xwayland, X11 apps won't work: No such file or directory (os error 2)
+ WARN polkit agent disabled: not in a login session
+ INFO notification server running
+ WARN Failed to destroy old mode property blob: No such file or directory (os error 2)
+ INFO the screen stood still for a moment scene_time=7.550257ms rest=103.903759ms elements=2 animating=false window= size=Some(Size<smithay::utils::geometry::Physical> { w: 1920, h: 1080 })
+ WARN the desktop stood still for a moment took=100.937543ms what="what a program asked for"
+ INFO Wayland client disconnected client_id=InnerClientId { id: 2, serial: 3 } reason=ConnectionClosed
+ INFO window mapped title="Documents — Files" frame=Some(Rectangle<smithay::utils::geometry::Logical> { x: 90, y: 34, width: 1100, height: 738 }) geometry=Rectangle<smithay::utils::geometry::Logical> { x: 0, y: 0, width: 1100, height: 700 } ssd=true
+ INFO the screen stood still for a moment scene_time=19.513268ms rest=63.458057ms elements=16 animating=true window=brackhorn-files size=Some(Size<smithay::utils::geometry::Physical> { w: 1920, h: 1080 })
+ INFO window mapped title="River house.skt - Sketcher" frame=Some(Rectangle<smithay::utils::geometry::Logical> { x: 110, y: 34, width: 1060, height: 700 }) geometry=Rectangle<smithay::utils::geometry::Logical> { x: 0, y: 0, width: 1060, height: 662 } ssd=true
+ INFO animation pacing frames=5 late=4 worst_gap=34.794434ms slowest_render=39.569521ms vrr=false
+ WARN the desktop stood still for a moment took=101.562322ms what="what a program asked for"
+ INFO Wayland client disconnected client_id=InnerClientId { id: 4, serial: 6 } reason=ConnectionClosed
+ WARN the desktop stood still for a moment took=53.209151ms what="what a program asked for"
+ INFO Wayland client disconnected client_id=InnerClientId { id: 4, serial: 7 } reason=ConnectionClosed
+ INFO window mapped title="Sketcher" frame=Some(Rectangle<smithay::utils::geometry::Logical> { x: 398, y: 254, width: 483, height: 168 }) geometry=Rectangle<smithay::utils::geometry::Logical> { x: 0, y: 0, width: 483, height: 130 } ssd=true
+ INFO animation pacing frames=9 late=1 worst_gap=34.192129ms slowest_render=31.208391ms vrr=false
+ WARN the desktop stood still for a moment took=55.541967ms what="what a program asked for"
+ INFO Wayland client disconnected client_id=InnerClientId { id: 4, serial: 8 } reason=ConnectionClosed
+ INFO animation pacing frames=5 late=3 worst_gap=36.317547ms slowest_render=47.240718ms vrr=false
+ INFO window mapped title="Drawing settings" frame=Some(Rectangle<smithay::utils::geometry::Logical> { x: 401, y: 147, width: 477, height: 381 }) geometry=Rectangle<smithay::utils::geometry::Logical> { x: 0, y: 0, width: 477, height: 343 } ssd=true
+ INFO animation pacing frames=9 late=1 worst_gap=33.014141ms slowest_render=29.59713ms vrr=false
+ WARN the desktop stood still for a moment took=52.689569ms what="what a program asked for"
+ INFO Wayland client disconnected client_id=InnerClientId { id: 4, serial: 9 } reason=ConnectionClosed
+ INFO Wayland client disconnected client_id=InnerClientId { id: 3, serial: 5 } reason=ConnectionClosed
+ INFO animation pacing frames=9 late=7 worst_gap=33.729675ms slowest_render=26.354582ms vrr=false
+ INFO window mapped title="PuTTY Configuration" frame=Some(Rectangle<smithay::utils::geometry::Logical> { x: 390, y: 109, width: 500, height: 458 }) geometry=Rectangle<smithay::utils::geometry::Logical> { x: 0, y: 0, width: 500, height: 420 } ssd=true
+ INFO animation pacing frames=8 late=2 worst_gap=27.440766ms slowest_render=32.380088ms vrr=false
+ INFO Wayland client disconnected client_id=InnerClientId { id: 4, serial: 11 } reason=ConnectionClosed
+Io error: Broken pipe (os error 32)
