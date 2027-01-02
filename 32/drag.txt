@@ -1,0 +1,4 @@
+ready
+pressed 0
+enter files may 3 keys 1
+drag.exe stopped working: it used memory at 0x7f8dd0d0 that isn't there (0x7f8dd0d0, in our runner)
