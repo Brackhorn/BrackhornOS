@@ -1,0 +1,1 @@
+dotnet.exe asked for something our runner doesn't have yet: _get_stream_buffer_pointers (api-ms-win-crt-stdio-l1-1-0.dll)

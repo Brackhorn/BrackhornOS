@@ -1,0 +1,1 @@
+python.exe asked for something our runner doesn't have yet: PathCchSkipRoot (api-ms-win-core-path-l1-1-0.dll)

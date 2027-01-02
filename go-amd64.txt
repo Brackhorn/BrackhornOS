@@ -1,0 +1,1 @@
+go-amd64.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)

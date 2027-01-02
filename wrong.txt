@@ -1,0 +1,150 @@
+== go-amd64-quick ended with 120, not 0 with '^quick'
+go-amd64.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-amd64 ended with 120, not 0 with 'ALL RIGHT'
+go-amd64.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-amd64-panics ended with 120, not 2 with 'as it should'
+go-amd64.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-amd64 quick went wrong 20 of 20 times
+== go-386-quick ended with 120, not 0 with '^quick'
+go-386.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-386 ended with 120, not 0 with 'ALL RIGHT'
+go-386.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-386-panics ended with 120, not 2 with 'as it should'
+go-386.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== go-386 quick went wrong 20 of 20 times
+== gh-version ended with 120, not 0 with '^gh version 2'
+gh.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== gh-not-signed-in ended with 120, not 4 with 'gh auth login'
+gh.exe asked for something our runner doesn't have yet: WerGetFlags (kernel32.dll)
+
+== py-sum ended with 120, not 0 with '^42$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-json ended with 120, not 0 with 'é.: \[1, 2'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-files ended with 120, not 0 with '^same$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-math ended with 120, not 0 with '^1.4142135623730951 3.141592653589793 1e-05$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-sqlite ended with 120, not 0 with '^\[\(1, .é.\)\]$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-threads ended with 120, not 0 with '^40000 True'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-programs ended with 120, not 0 with '^7 .child'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-shell ended with 120, not 0 with '^.hello'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-sums ended with 120, not 0 with '^4bf5122f.* 3610a686$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-sockets ended with 120, not 0 with '^ping$'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-asyncio ended with 120, not 0 with '^pong '
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-ssl ended with 120, not 0 with 'OpenSSL 3'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-https ended with 120, not 0 with '^200'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-ctypes ended with 120, not 0 with '^5 .C:'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-many ended with 120, not 0 with '^\[0, 1, 4, 9\]'
+python.exe asked for something our runner doesn't have yet: PathCchSkipRoot (api-ms-win-core-path-l1-1-0.dll)
+
+== py-wrong ended with 120, not 1 with 'ZeroDivisionError'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-in ended with 120, not 0 with '^from in'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== py-system ended with 120, not 0 with 'Windows-1'
+python.exe asked for something our runner doesn't have yet: __fpe_flt_rounds (api-ms-win-crt-runtime-l1-1-0.dll)
+
+== git-version ended with 120, not 0 with '^git version 2.47'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-init ended with 120, not 0 with 'Initialized empty'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-status ended with 120, not 0 with 'many.txt'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-add ended with 120, not 0 with '^'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-commit ended with 120, not 0 with '3 files changed'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== Linux' git says of it: fatal: not a git repository (or any of the parent directories): .git
+== git-diff ended with 120, not 0 with '^\+changed'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-commit-2 ended with 120, not 0 with '1 file changed'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-log ended with 120, not 0 with 'first é'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-branch ended with 120, not 0 with 'other'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-clone ended with 120, not 0 with 'done|Cloning'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-gc ended with 120, not 0 with '^'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-blame ended with 120, not 0 with 'changed'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-grep ended with 120, not 0 with 'many.txt'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-stash ended with 120, not 0 with 'Saved|No local'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-none ended with 120, not 128 with 'not a git repository'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== git-https ended with 120, not 0 with 'Cloning'
+git.exe asked for something our runner doesn't have yet: PathRemoveFileSpecW (SHLWAPI.dll)
+
+== ffmpeg-version ended with 120, not 0 with '^ffmpeg version 7'
+ffmpeg.exe asked for something our runner doesn't have yet: BCryptOpenAlgorithmProvider (bcrypt.dll)
+
+== ffmpeg-makes ended with 127, not 0 with 'video:.*audio:'
+timeout: failed to run command ‘ffprobe.exe’: No such file or directory
+
+== ffprobe ended with 120, not 0 with 'h264'
+ffprobe.exe asked for something our runner doesn't have yet: BCryptOpenAlgorithmProvider (bcrypt.dll)
+
+== ffmpeg-turns ended with 127, not 0 with 'video:'
+timeout: failed to run command ‘ffprobe.exe’: No such file or directory
+
+== ffmpeg-picture ended with 127, not 0 with 'video:'
+timeout: failed to run command ‘ffprobe.exe’: No such file or directory
+
+== dotnet-hello ended with 120, not 0 with 'hello from .NET 8'
+dotnet.exe asked for something our runner doesn't have yet: _get_stream_buffer_pointers (api-ms-win-crt-stdio-l1-1-0.dll)
+
+== dotnet ended with 120, not 0 with 'ALL RIGHT'
+dotnet.exe asked for something our runner doesn't have yet: _get_stream_buffer_pointers (api-ms-win-crt-stdio-l1-1-0.dll)
+
