@@ -1,0 +1,19 @@
+# Fetched, and nothing of it ends up in the system by that address (the address, then why)
+https://repo.steampowered.com/steam/archive/stable/steam_1.0.0.87.tar.gz the person's own PC gets it from Valve
+https://sourceware.org/pub/binutils/releases/binutils-2.44.tar.xz only builds
+https://curl.se/ca/cacert-2026-12-03.pem the web's certificates (Mozilla, MPL-2.0): a list, kept with its own words at its top
+https://github.com/Hearth-Organization/Hearth-AI/releases/download/v1.18.1/Hearth-AI-1.18.1-amd64.deb the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://github.com/mgoltzsche/podman-static/releases/download/v6.2.1/podman-linux-amd64.tar.gz the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://github.com/mtkennerly/ludusavi/releases/download/v0.32.1/ludusavi-v0.32.1-linux.tar.gz the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-amd64.zip the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-amd64-v2.2.0.tar.gz the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://pkgs.tailscale.com/stable/tailscale_1.106.6_amd64.tgz the Hearth Store's, got from its maker by the person's own PC when they ask for it
+https://static.crates.io/crates/windows/windows-0.101.0.crate only read for facts about Windows by exe/tools/windows.py, by hand; nothing of it is in the system
+https://x/t.tgz a test's pretend address
+https://example.invalid/bad.tar.gz a test's pretend address
+https://github.com/Dragongamer9/hearth-os/releases/download/developer-tools-1.0.1/developer-tools-1.0.1.tar.gz the Developer tools, got by the person's own PC when they ask for them; their parts and where each is from are in devtools/SOURCES, inside it
+https://distfiles.ariadne.space/pkgconf/pkgconf-2.3.0.tar.xz the Developer tools' (devtools/SOURCES), not the system's
+https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz the Developer tools' (devtools/SOURCES), not the system's
+https://ftpmirror.gnu.org/make/make-4.4.1.tar.gz the Developer tools' (devtools/SOURCES), not the system's
+https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-x86_64.tar.gz the Developer tools' (devtools/SOURCES), not the system's
+https://github.com/ninja-build/ninja/archive/refs/tags/v1.12.1.tar.gz the Developer tools' (devtools/SOURCES), not the system's
