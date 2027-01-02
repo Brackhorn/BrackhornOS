@@ -1,0 +1,20 @@
+[package]
+name = "hearth-boot"
+version = "0.0.0"  # the owner picks version numbers; this one isn't shipped
+description = "Hearth's boot loader (UEFI): two system slots, updates get one try, one that doesn't start falls back, and a start menu when it's needed"
+edition = "2024"
+license = "Apache-2.0 OR MIT"
+publish = false
+
+[dependencies]
+hearth-bootstate = { path = "../state" }
+uefi = { version = "0.41", features = ["alloc", "global_allocator"] }
+
+# (tests.d/76-start-program.sh only: one that panics where \hearth\panic on its disk says)
+[features]
+test-panic = []
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
